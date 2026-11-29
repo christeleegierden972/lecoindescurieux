@@ -984,7 +984,7 @@ const AVIS=[
 document.getElementById('avis').innerHTML=AVIS.map((v,i)=>({...v,i})).map(v=>`<blockquote ${v.i>=6?'class="more" hidden':''}><span class="stars">${'★'.repeat(v.n)+'☆'.repeat(5-v.n)}</span><b>${v.titre}</b><q>${v.t}</q><cite>Avis Amazon, ${v.d} — sur <a href="${A(v.a)}" target="_blank" rel="noopener">${ALL[v.a].t}</a></cite></blockquote>`).join('');
 
 // ===== organigrammes enseignants
-const ORGAS=[ {a:"B0DF5TTQTD",cy:["Cycle 2"]}, {a:"B0D8BVZ36F",cy:["Cycle 1"]}, {a:"B0DV3SR37H",cy:["Cycle 2","Cycle 3"]}, {a:"B0DWLNX1PJ",cy:["Cycle 2","Cycle 3"]}, {a:"B0DLBVXS27",cy:["Cycle 1","Cycle 2"]}, {a:"B0DMT1QX3R",cy:["Cycle 1"]}, {a:"B0DKJNB688",cy:["Cycle 2","Cycle 3"]}, {a:"B0DCSX6PPF",cy:["Cycle 2","Cycle 3"]}, {a:"B0FX6Q8M94",cy:["Cycle 2","Cycle 3"]}, {a:"B0FX6BSLJP",cy:["Cycle 1"]} ];
+const ORGAS=[ {a:"B0DF5TTQTD",cy:["Cycle 2"]}, {a:"EMOTIONS",cy:["Cycle 1"]}, {a:"B0D8BVZ36F",cy:["Cycle 1"]}, {a:"B0DV3SR37H",cy:["Cycle 2","Cycle 3"]}, {a:"B0DWLNX1PJ",cy:["Cycle 2","Cycle 3"]}, {a:"B0DLBVXS27",cy:["Cycle 1","Cycle 2"]}, {a:"B0DMT1QX3R",cy:["Cycle 1"]}, {a:"B0DKJNB688",cy:["Cycle 2","Cycle 3"]}, {a:"B0DCSX6PPF",cy:["Cycle 2","Cycle 3"]}, {a:"B0FX6Q8M94",cy:["Cycle 2","Cycle 3"]}, {a:"B0FX6BSLJP",cy:["Cycle 1"]} ];
 const CYCLES=["Tous","Cycle 1","Cycle 2","Cycle 3"]; let cyc="Tous";
 function og(o){const b=ALL[o.a];return `<div class="og"><div class="thumb" data-o="${o.a}"><img src="orgas/${o.a}.jpg" alt="Organigramme pluridisciplinaire : ${b.t}" loading="lazy"></div><div class="meta2"><img src="covers/${o.a}.jpg" alt=""><div><b>${b.t}</b><br><small>${o.cy.join(" · ")}</small></div></div><a class="btn amz" href="${A(o.a)}" target="_blank" rel="noopener">La séquence complète est dans le livre →</a></div>`;}
 function drawGal(){
