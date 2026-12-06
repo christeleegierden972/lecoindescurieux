@@ -167,7 +167,7 @@ footer a:hover{color:var(--gold-l)}
 .res a{text-decoration:none;color:inherit}.res .rl{display:flex;flex-direction:column;gap:6px}.res .rd{color:var(--green-d);font-size:.84rem}.res .ra{color:var(--green-d)}.res a:hover{text-decoration:underline}
 .empty{color:var(--muted);margin-top:16px}
 /* NOEL GUIDE */
-.budgets{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.budgets{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.budget.wide{grid-column:1/-1}
 @media(max-width:860px){.budgets{grid-template-columns:1fr}}
 .budget{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.28);border-radius:18px;padding:16px}
 .budget h3{font-family:Fredoka;font-size:1.15rem;margin-bottom:10px}
@@ -292,7 +292,7 @@ footer h4{color:var(--gold-l)}
 .lb button{position:absolute;top:14px;right:20px;font-size:2.4rem;background:none;border:0;color:#fff;cursor:pointer}
 .voix{font-family:'Caveat',cursive;font-size:1.55rem;line-height:1.3;color:#3a2f1a;margin:14px 0 12px;padding:4px 0 4px 16px;border-left:3px solid var(--gold,#c9a24a);transform:rotate(-.6deg)}
 .plume.sci .voix{transform:rotate(.5deg);color:#f3e4b9}
-.vidlink{display:flex;gap:18px;align-items:center;max-width:640px;margin:18px auto 26px;background:rgba(255,255,255,.08);border:1px solid rgba(247,221,143,.45);border-radius:16px;padding:12px;text-decoration:none;color:inherit}.vidlink img{width:200px;border-radius:10px;flex:none}.vidlink small{display:block;color:#e5a913;font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:.75rem}.vidlink strong{display:block;font-size:1.1rem;line-height:1.25;margin:2px 0}.vidlink em{font-style:normal;opacity:.8;font-size:.92rem}@media(max-width:560px){.vidlink{flex-direction:column;align-items:flex-start}.vidlink img{width:100%}}
+.best-door{display:inline-block;margin:4px 0 10px;font-size:.85rem;font-weight:700;color:var(--sgold)}.nouveau.best{animation:none;margin-bottom:6px}.kidvid{background:#fff8e6;border-color:#e5a913;box-shadow:0 10px 24px -16px rgba(0,0,0,.35)}.vidlink{display:flex;gap:18px;align-items:center;max-width:640px;margin:18px auto 26px;background:rgba(255,255,255,.08);border:1px solid rgba(247,221,143,.45);border-radius:16px;padding:12px;text-decoration:none;color:inherit}.vidlink img{width:200px;border-radius:10px;flex:none}.vidlink small{display:block;color:#e5a913;font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:.75rem}.vidlink strong{display:block;font-size:1.1rem;line-height:1.25;margin:2px 0}.vidlink em{font-style:normal;opacity:.8;font-size:.92rem}@media(max-width:560px){.vidlink{flex-direction:column;align-items:flex-start}.vidlink img{width:100%}}
 
 /* NOUVEAUTÉ */
 .nouveau{align-self:flex-start;transform-origin:left center;background:linear-gradient(135deg,#e5a913,#f7dd8f);color:#2b1d00;font-weight:800;letter-spacing:.14em;font-size:.78rem;border-radius:999px;padding:6px 12px;box-shadow:0 6px 18px -6px rgba(229,169,19,.9);animation:pulse 2.2s ease-in-out infinite}
@@ -315,10 +315,10 @@ footer h4{color:var(--gold-l)}
     <a class="logo" href="#top"><img src="logo.png" alt="" width="26" height="38" decoding="async">Le coin des curieux</a>
     <div class="links">
       <a href="#trouver">Trouver un livre</a>
+      <a href="#grandes-questions">Les grandes questions</a>
       <a href="#noel">Idées cadeaux</a>
       <a href="#lily-et-teo">Lily et Téo</a>
       <a href="#enseignants">Enseignants</a>
-      <a href="#grandes-questions">Les grandes questions</a>
       <a href="#autrice">L'autrice</a>
       <a href="#quiz">Quiz</a>
     </div>
@@ -348,6 +348,7 @@ footer h4{color:var(--gold-l)}
         <span class="tag">Christèle Gierden · dès 13 ans</span>
         <h2>Les grandes questions à la portée de tous</h2>
         <p>L'Univers, les trous noirs, la physique quantique, le cerveau… expliqués simplement.</p>
+        <span class="best-door">★ Meilleure vente : Les trous noirs à la portée de tous</span>
         <span class="go">Explorer la collection →</span>
       </a>
     </div>
@@ -369,7 +370,7 @@ footer h4{color:var(--gold-l)}
   <div class="noel">
     <div>
       <h2>Idées cadeaux de Noël</h2>
-      <p>Un livre qui fait grandir, à glisser sous le sapin. À chaque budget son cadeau.</p>
+      <p>Un livre qui fait grandir, à glisser sous le sapin : pour les petits comme pour les grands curieux.</p>
     </div>
     <div class="budgets" id="budgets"><div class="budget"><h3>Moins de 12 €</h3><div class="mini"><a href="livres/coloriage-animaux-du-monde.html"><img src="covers/B0G6Z4HQQ7.jpg" alt="Coloriage animaux du monde" loading="lazy" decoding="async">Coloriage animaux du monde</a></div></div><div class="budget"><h3>Moins de 15 €</h3><div class="mini"><a href="livres/lily-et-teo-sauvent-noel.html"><img src="covers/B0DLBVXS27.jpg" alt="Lily et Téo sauvent Noël" loading="lazy" decoding="async">Lily et Téo sauvent Noël</a><a href="livres/foret-des-murmures.html"><img src="covers/B0D8BVZ36F.jpg" alt="La Forêt des Murmures" loading="lazy" decoding="async">La Forêt des Murmures</a><a href="livres/univers-a-la-portee-de-tous.html"><img src="covers/B0FHL1MT2D.jpg" alt="L'Univers à la portée de tous" loading="lazy" decoding="async">L'Univers à la portée de tous</a></div></div><div class="budget"><h3>Un beau cadeau</h3><div class="mini"><a href="livres/contes-de-la-foret.html"><img src="covers/B0DJ3R165T.jpg" alt="Contes de la forêt" loading="lazy" decoding="async">Contes de la forêt</a><a href="livres/20-histoires-vraies.html"><img src="covers/B0DS8L5WXB.jpg" alt="20 histoires vraies" loading="lazy" decoding="async">20 histoires vraies</a></div></div></div><!--/budgets-->
   </div>
@@ -391,6 +392,104 @@ footer h4{color:var(--gold-l)}
   </div>
 </section>
 
+<!-- SCIENCE -->
+<section class="block sci-block" id="grandes-questions">
+  <div class="wrap">
+    <div class="head">
+      <h2>Les grandes questions à la portée de tous</h2>
+    </div>
+    <p class="tagline">Parce que les grandes questions méritent des réponses claires.</p>
+    <div class="hookq">
+      <div>Peut-on voir dans le passé ?</div>
+      <div>Comment naît un trou noir ?</div>
+      <div>Une particule peut-elle être à deux endroits à la fois ?</div>
+      <div>Comment le cerveau invente-t-il ce que l'on voit ?</div>
+    </div>
+    <a class="vidlink" href="videos/big-bang.html"><img src="videos/big-bang.jpg" alt="" width="220" loading="lazy"><span><small>Nouveau · en vidéo</small><strong>Le Big Bang était-il vraiment une explosion ?</strong><em>4 minutes pour comprendre, racontées par l'autrice →</em></span></a>
+    <div class="grid" id="sci"><article class="card" data-f="">
+    <a class="cover" style="--c:#e0702c" href="livres/gravite-a-la-portee-de-tous.html" aria-label="La gravité à la portée de tous : présentation du livre">
+      <img src="covers/B0HSYJGJKV.jpg" alt="Couverture : La gravité à la portée de tous" loading="lazy" onerror="this.remove()">
+      <div class="ph"><small>Christèle Gierden</small><strong>La gravité à la portée de tous</strong><i>Couverture à venir</i></div>
+    </a>
+    <div class="body">
+      <h3><a class="tl" href="livres/gravite-a-la-portee-de-tous.html">La gravité à la portée de tous</a></h3>
+      <div class="meta">Nouveau · De Newton à Einstein, la force qui tient l'Univers</div>
+      <a class="more-l" href="livres/gravite-a-la-portee-de-tous.html">Découvrir le livre →</a>
+      <a class="btn amz" href="https://www.amazon.fr/dp/B0HSYJGJKV" target="_blank" rel="noopener">Disponible sur Amazon</a>
+    </div>
+  </article><article class="card" data-f="">
+    <a class="cover" style="--c:#d9b25f" href="livres/univers-a-la-portee-de-tous.html" aria-label="L'Univers à la portée de tous : présentation du livre">
+      <img src="covers/B0FHL1MT2D.jpg" alt="Couverture : L'Univers à la portée de tous" loading="lazy" onerror="this.remove()">
+      <div class="ph"><small>Christèle Gierden</small><strong>L'Univers à la portée de tous</strong><i>Couverture à venir</i></div>
+    </a>
+    <div class="body">
+      <h3><a class="tl" href="livres/univers-a-la-portee-de-tous.html">L'Univers à la portée de tous</a></h3>
+      <div class="meta">Du Big Bang aux confins du système solaire</div>
+      <a class="more-l" href="livres/univers-a-la-portee-de-tous.html">Découvrir le livre →</a>
+      <a class="btn amz" href="https://www.amazon.fr/dp/B0FHL1MT2D" target="_blank" rel="noopener">Disponible sur Amazon</a>
+    </div>
+  </article><article class="card" data-f="">
+    <a class="cover" style="--c:#b88a3a" href="livres/trous-noirs-a-la-portee-de-tous.html" aria-label="Les trous noirs à la portée de tous : présentation du livre">
+      <img src="covers/B0GZF3FF1W.jpg" alt="Couverture : Les trous noirs à la portée de tous" loading="lazy" onerror="this.remove()">
+      <div class="ph"><small>Christèle Gierden</small><strong>Les trous noirs à la portée de tous</strong><i>Couverture à venir</i></div>
+    </a>
+    <div class="body">
+      <h3><a class="tl" href="livres/trous-noirs-a-la-portee-de-tous.html">Les trous noirs à la portée de tous</a></h3>
+      <div class="meta">Espace-temps et secrets de l'Univers</div>
+      <a class="more-l" href="livres/trous-noirs-a-la-portee-de-tous.html">Découvrir le livre →</a>
+      <a class="btn amz" href="https://www.amazon.fr/dp/B0GZF3FF1W" target="_blank" rel="noopener">Disponible sur Amazon</a>
+    </div>
+  </article><article class="card" data-f="">
+    <a class="cover" style="--c:#7f8fe0" href="livres/physique-quantique-a-la-portee-de-tous.html" aria-label="La physique quantique à la portée de tous : présentation du livre">
+      <img src="covers/B0GNN53Q3K.jpg" alt="Couverture : La physique quantique à la portée de tous" loading="lazy" onerror="this.remove()">
+      <div class="ph"><small>Christèle Gierden</small><strong>La physique quantique à la portée de tous</strong><i>Couverture à venir</i></div>
+    </a>
+    <div class="body">
+      <h3><a class="tl" href="livres/physique-quantique-a-la-portee-de-tous.html">La physique quantique à la portée de tous</a></h3>
+      <div class="meta">Superposition, intrication, Schrödinger</div>
+      <a class="more-l" href="livres/physique-quantique-a-la-portee-de-tous.html">Découvrir le livre →</a>
+      <a class="btn amz" href="https://www.amazon.fr/dp/B0GNN53Q3K" target="_blank" rel="noopener">Disponible sur Amazon</a>
+    </div>
+  </article><article class="card" data-f="">
+    <a class="cover" style="--c:#d07aa0" href="livres/cerveau-a-la-portee-de-tous.html" aria-label="Le cerveau à la portée de tous : présentation du livre">
+      <img src="covers/B0GVYJKSJF.jpg" alt="Couverture : Le cerveau à la portée de tous" loading="lazy" onerror="this.remove()">
+      <div class="ph"><small>Christèle Gierden</small><strong>Le cerveau à la portée de tous</strong><i>Couverture à venir</i></div>
+    </a>
+    <div class="body">
+      <h3><a class="tl" href="livres/cerveau-a-la-portee-de-tous.html">Le cerveau à la portée de tous</a></h3>
+      <div class="meta">Comprendre ses pensées et ses émotions</div>
+      <a class="more-l" href="livres/cerveau-a-la-portee-de-tous.html">Découvrir le livre →</a>
+      <a class="btn amz" href="https://www.amazon.fr/dp/B0GVYJKSJF" target="_blank" rel="noopener">Disponible sur Amazon</a>
+    </div>
+  </article></div><!--/sci-->
+
+    <h3 class="subhead">Nouvelles mystérieuses inspirées de faits scientifiques</h3>
+    <div class="grid" id="myst"><article class="card" data-f="">
+    <a class="cover" style="--c:#6a8fb0" href="livres/nouvelles-mysterieuses-tome-1.html" aria-label="Nouvelles mystérieuses — Tome 1 : présentation du livre">
+      <img src="covers/B0FVLH7M4H.jpg" alt="Couverture : Nouvelles mystérieuses — Tome 1" loading="lazy" onerror="this.remove()">
+      <div class="ph"><small>Christèle Gierden</small><strong>Nouvelles mystérieuses — Tome 1</strong><i>Couverture à venir</i></div>
+    </a>
+    <div class="body">
+      <h3><a class="tl" href="livres/nouvelles-mysterieuses-tome-1.html">Nouvelles mystérieuses — Tome 1</a></h3>
+      <div class="meta">8 nouvelles à la limite de nos sciences</div>
+      <a class="more-l" href="livres/nouvelles-mysterieuses-tome-1.html">Découvrir le livre →</a>
+      <a class="btn amz" href="https://www.amazon.fr/dp/B0FVLH7M4H" target="_blank" rel="noopener">Disponible sur Amazon</a>
+    </div>
+  </article><article class="card" data-f="">
+    <a class="cover" style="--c:#8a6ab0" href="livres/nouvelles-mysterieuses-tome-2.html" aria-label="Nouvelles mystérieuses — Tome 2 : présentation du livre">
+      <img src="covers/B0FVLSBX71.jpg" alt="Couverture : Nouvelles mystérieuses — Tome 2" loading="lazy" onerror="this.remove()">
+      <div class="ph"><small>Christèle Gierden</small><strong>Nouvelles mystérieuses — Tome 2</strong><i>Couverture à venir</i></div>
+    </a>
+    <div class="body">
+      <h3><a class="tl" href="livres/nouvelles-mysterieuses-tome-2.html">Nouvelles mystérieuses — Tome 2</a></h3>
+      <div class="meta">Nouvelles inspirées de faits scientifiques</div>
+      <a class="more-l" href="livres/nouvelles-mysterieuses-tome-2.html">Découvrir le livre →</a>
+      <a class="btn amz" href="https://www.amazon.fr/dp/B0FVLSBX71" target="_blank" rel="noopener">Disponible sur Amazon</a>
+    </div>
+  </article></div><!--/myst-->
+  </div>
+</section>
+
 <!-- LILY ET TEO -->
 <section class="block" id="lily-et-teo">
   <div class="wrap">
@@ -398,6 +497,7 @@ footer h4{color:var(--gold-l)}
       <img class="medal-s" src="medaillon.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"><h2>La collection Lily et Téo</h2>
       <p>Chaque album raconte une aventure et transmet de vraies connaissances. À lire en famille ou à exploiter en classe.<br><a class="yt" href="https://www.youtube.com/@lecoindescurieux.officiel" target="_blank" rel="noopener">▶ Voir les vidéos de Lily et Téo sur YouTube</a></p>
     </div>
+    <a class="vidlink kidvid" href="livres/prehistoire.html"><img src="videos/prehistoire.jpg" alt="" width="220" loading="lazy"><span><small>Nouveau · en vidéo</small><strong>Lily et Téo remontent le temps</strong><em>2 minutes 30 pour traverser toute la préhistoire, avec un quiz à la fin →</em></span></a>
     <div class="chips" id="chips">
       <button class="chip on" data-f="all">Tous</button>
       <button class="chip" data-f="vivant">Le vivant</button>
@@ -623,103 +723,7 @@ footer h4{color:var(--gold-l)}
 </section>
 <div class="lb" id="lb" hidden><button aria-label="Fermer">×</button><img alt="" loading="lazy" decoding="async"><p></p></div>
 
-<!-- SCIENCE -->
-<section class="block sci-block" id="grandes-questions">
-  <div class="wrap">
-    <div class="head">
-      <h2>Les grandes questions à la portée de tous</h2>
-    </div>
-    <p class="tagline">Parce que les grandes questions méritent des réponses claires.</p>
-    <div class="hookq">
-      <div>Peut-on voir dans le passé ?</div>
-      <div>Comment naît un trou noir ?</div>
-      <div>Une particule peut-elle être à deux endroits à la fois ?</div>
-      <div>Comment le cerveau invente-t-il ce que l'on voit ?</div>
-    </div>
-    <a class="vidlink" href="videos/big-bang.html"><img src="videos/big-bang.jpg" alt="" width="220" loading="lazy"><span><small>Nouveau · en vidéo</small><strong>Le Big Bang était-il vraiment une explosion ?</strong><em>4 minutes pour comprendre, racontées par l'autrice →</em></span></a>
-    <div class="grid" id="sci"><article class="card" data-f="">
-    <a class="cover" style="--c:#e0702c" href="livres/gravite-a-la-portee-de-tous.html" aria-label="La gravité à la portée de tous : présentation du livre">
-      <img src="covers/B0HSYJGJKV.jpg" alt="Couverture : La gravité à la portée de tous" loading="lazy" onerror="this.remove()">
-      <div class="ph"><small>Christèle Gierden</small><strong>La gravité à la portée de tous</strong><i>Couverture à venir</i></div>
-    </a>
-    <div class="body">
-      <h3><a class="tl" href="livres/gravite-a-la-portee-de-tous.html">La gravité à la portée de tous</a></h3>
-      <div class="meta">Nouveau · De Newton à Einstein, la force qui tient l'Univers</div>
-      <a class="more-l" href="livres/gravite-a-la-portee-de-tous.html">Découvrir le livre →</a>
-      <a class="btn amz" href="https://www.amazon.fr/dp/B0HSYJGJKV" target="_blank" rel="noopener">Disponible sur Amazon</a>
-    </div>
-  </article><article class="card" data-f="">
-    <a class="cover" style="--c:#d9b25f" href="livres/univers-a-la-portee-de-tous.html" aria-label="L'Univers à la portée de tous : présentation du livre">
-      <img src="covers/B0FHL1MT2D.jpg" alt="Couverture : L'Univers à la portée de tous" loading="lazy" onerror="this.remove()">
-      <div class="ph"><small>Christèle Gierden</small><strong>L'Univers à la portée de tous</strong><i>Couverture à venir</i></div>
-    </a>
-    <div class="body">
-      <h3><a class="tl" href="livres/univers-a-la-portee-de-tous.html">L'Univers à la portée de tous</a></h3>
-      <div class="meta">Du Big Bang aux confins du système solaire</div>
-      <a class="more-l" href="livres/univers-a-la-portee-de-tous.html">Découvrir le livre →</a>
-      <a class="btn amz" href="https://www.amazon.fr/dp/B0FHL1MT2D" target="_blank" rel="noopener">Disponible sur Amazon</a>
-    </div>
-  </article><article class="card" data-f="">
-    <a class="cover" style="--c:#b88a3a" href="livres/trous-noirs-a-la-portee-de-tous.html" aria-label="Les trous noirs à la portée de tous : présentation du livre">
-      <img src="covers/B0GZF3FF1W.jpg" alt="Couverture : Les trous noirs à la portée de tous" loading="lazy" onerror="this.remove()">
-      <div class="ph"><small>Christèle Gierden</small><strong>Les trous noirs à la portée de tous</strong><i>Couverture à venir</i></div>
-    </a>
-    <div class="body">
-      <h3><a class="tl" href="livres/trous-noirs-a-la-portee-de-tous.html">Les trous noirs à la portée de tous</a></h3>
-      <div class="meta">Espace-temps et secrets de l'Univers</div>
-      <a class="more-l" href="livres/trous-noirs-a-la-portee-de-tous.html">Découvrir le livre →</a>
-      <a class="btn amz" href="https://www.amazon.fr/dp/B0GZF3FF1W" target="_blank" rel="noopener">Disponible sur Amazon</a>
-    </div>
-  </article><article class="card" data-f="">
-    <a class="cover" style="--c:#7f8fe0" href="livres/physique-quantique-a-la-portee-de-tous.html" aria-label="La physique quantique à la portée de tous : présentation du livre">
-      <img src="covers/B0GNN53Q3K.jpg" alt="Couverture : La physique quantique à la portée de tous" loading="lazy" onerror="this.remove()">
-      <div class="ph"><small>Christèle Gierden</small><strong>La physique quantique à la portée de tous</strong><i>Couverture à venir</i></div>
-    </a>
-    <div class="body">
-      <h3><a class="tl" href="livres/physique-quantique-a-la-portee-de-tous.html">La physique quantique à la portée de tous</a></h3>
-      <div class="meta">Superposition, intrication, Schrödinger</div>
-      <a class="more-l" href="livres/physique-quantique-a-la-portee-de-tous.html">Découvrir le livre →</a>
-      <a class="btn amz" href="https://www.amazon.fr/dp/B0GNN53Q3K" target="_blank" rel="noopener">Disponible sur Amazon</a>
-    </div>
-  </article><article class="card" data-f="">
-    <a class="cover" style="--c:#d07aa0" href="livres/cerveau-a-la-portee-de-tous.html" aria-label="Le cerveau à la portée de tous : présentation du livre">
-      <img src="covers/B0GVYJKSJF.jpg" alt="Couverture : Le cerveau à la portée de tous" loading="lazy" onerror="this.remove()">
-      <div class="ph"><small>Christèle Gierden</small><strong>Le cerveau à la portée de tous</strong><i>Couverture à venir</i></div>
-    </a>
-    <div class="body">
-      <h3><a class="tl" href="livres/cerveau-a-la-portee-de-tous.html">Le cerveau à la portée de tous</a></h3>
-      <div class="meta">Comprendre ses pensées et ses émotions</div>
-      <a class="more-l" href="livres/cerveau-a-la-portee-de-tous.html">Découvrir le livre →</a>
-      <a class="btn amz" href="https://www.amazon.fr/dp/B0GVYJKSJF" target="_blank" rel="noopener">Disponible sur Amazon</a>
-    </div>
-  </article></div><!--/sci-->
 
-    <h3 class="subhead">Nouvelles mystérieuses inspirées de faits scientifiques</h3>
-    <div class="grid" id="myst"><article class="card" data-f="">
-    <a class="cover" style="--c:#6a8fb0" href="livres/nouvelles-mysterieuses-tome-1.html" aria-label="Nouvelles mystérieuses — Tome 1 : présentation du livre">
-      <img src="covers/B0FVLH7M4H.jpg" alt="Couverture : Nouvelles mystérieuses — Tome 1" loading="lazy" onerror="this.remove()">
-      <div class="ph"><small>Christèle Gierden</small><strong>Nouvelles mystérieuses — Tome 1</strong><i>Couverture à venir</i></div>
-    </a>
-    <div class="body">
-      <h3><a class="tl" href="livres/nouvelles-mysterieuses-tome-1.html">Nouvelles mystérieuses — Tome 1</a></h3>
-      <div class="meta">8 nouvelles à la limite de nos sciences</div>
-      <a class="more-l" href="livres/nouvelles-mysterieuses-tome-1.html">Découvrir le livre →</a>
-      <a class="btn amz" href="https://www.amazon.fr/dp/B0FVLH7M4H" target="_blank" rel="noopener">Disponible sur Amazon</a>
-    </div>
-  </article><article class="card" data-f="">
-    <a class="cover" style="--c:#8a6ab0" href="livres/nouvelles-mysterieuses-tome-2.html" aria-label="Nouvelles mystérieuses — Tome 2 : présentation du livre">
-      <img src="covers/B0FVLSBX71.jpg" alt="Couverture : Nouvelles mystérieuses — Tome 2" loading="lazy" onerror="this.remove()">
-      <div class="ph"><small>Christèle Gierden</small><strong>Nouvelles mystérieuses — Tome 2</strong><i>Couverture à venir</i></div>
-    </a>
-    <div class="body">
-      <h3><a class="tl" href="livres/nouvelles-mysterieuses-tome-2.html">Nouvelles mystérieuses — Tome 2</a></h3>
-      <div class="meta">Nouvelles inspirées de faits scientifiques</div>
-      <a class="more-l" href="livres/nouvelles-mysterieuses-tome-2.html">Découvrir le livre →</a>
-      <a class="btn amz" href="https://www.amazon.fr/dp/B0FVLSBX71" target="_blank" rel="noopener">Disponible sur Amazon</a>
-    </div>
-  </article></div><!--/myst-->
-  </div>
-</section>
 
 
 <section class="block autrice" id="autrice">
@@ -838,9 +842,9 @@ const kids = [
   {a:"B0DS8L5WXB",tall:1,t:"20 Histoires vraies pour enfants",d:"Des aventures réelles qui font rêver",age:"7⁠–⁠12 ans",f:"histoire",c:"#2f6f9a"}
 ];
 const sci = [
+  {a:"B0GZF3FF1W",t:"Les trous noirs à la portée de tous",d:"Espace-temps et secrets de l'Univers",c:"#b88a3a",best:1},
   {a:"B0HSYJGJKV",t:"La gravité à la portée de tous",d:"Nouveau · De Newton à Einstein, la force qui tient l'Univers",c:"#e0702c"},
   {a:"B0FHL1MT2D",t:"L'Univers à la portée de tous",d:"Du Big Bang aux confins du système solaire",c:"#d9b25f"},
-  {a:"B0GZF3FF1W",t:"Les trous noirs à la portée de tous",d:"Espace-temps et secrets de l'Univers",c:"#b88a3a"},
   {a:"B0GNN53Q3K",t:"La physique quantique à la portée de tous",d:"Superposition, intrication, Schrödinger",c:"#7f8fe0"},
   {a:"B0GVYJKSJF",t:"Le cerveau à la portée de tous",d:"Comprendre ses pensées et ses émotions",c:"#d07aa0"}
 ];
@@ -855,7 +859,7 @@ function card(b, label, btn){
       <div class="ph"><small>${label}</small><strong>${b.t}</strong><i>Couverture à venir</i></div>
     </a>
     <div class="body">
-      ${b.nouveau?'<span class="nouveau">NOUVEAU</span>':''}
+      ${b.nouveau?'<span class="nouveau">NOUVEAU</span>':''}${b.best?'<span class="nouveau best">MEILLEURE VENTE</span>':''}
       <h3><a class="tl" href="${P(b.a)}">${b.t}</a></h3>
       <div class="meta">${b.d}${b.age?' · '+b.age:''}</div>
       <a class="more-l" href="${P(b.a)}">Découvrir le livre →</a>
@@ -904,7 +908,7 @@ const ALL = {
 const img = a => `covers/${a}.jpg`;
 
 // fan
-const fanList=["B0D8BVZ36F","B0FX6Q8M94","B0DLBVXS27","B0DCSX6PPF","B0HSYJGJKV","B0FHL1MT2D","B0GZF3FF1W"];
+const fanList=["B0D8BVZ36F","B0HSYJGJKV","B0DLBVXS27","B0GZF3FF1W","B0DCSX6PPF","B0GNN53Q3K","B0FHL1MT2D"];
 document.getElementById('fan').innerHTML = fanList.map((a,i)=>{
   const r=(i-(fanList.length-1)/2)*5, y=Math.abs(i-(fanList.length-1)/2)*10;
   return `<a href="${A(a)}" target="_blank" rel="noopener" style="transform:translateY(${y}px) rotate(${r}deg);z-index:${10-Math.abs(i-3)}" aria-label="${ALL[a].t}"><img src="${img(a)}" alt="${ALL[a].t}"></a>`;
@@ -935,8 +939,8 @@ document.getElementById('trouver').addEventListener('click',e=>{const b=e.target
 runFinder();
 
 // Noël par budget
-const budgets=[["Moins de 12 €",["B0G6Z4HQQ7"]],["Moins de 15 €",["B0DLBVXS27","B0D8BVZ36F","B0FHL1MT2D"]],["Un beau cadeau",["B0DJ3R165T","B0DS8L5WXB"]]];
-document.getElementById('budgets').innerHTML=budgets.map(([t,l])=>`<div class="budget"><h3>${t}</h3><div class="mini">${l.map(a=>`<a href="${P(a)}"><img src="${img(a)}" alt="${ALL[a].t}">${ALL[a].t}</a>`).join('')}</div></div>`).join('');
+const budgets=[["Pour un ado ou un adulte curieux",["B0GZF3FF1W","B0GNN53Q3K","B0HSYJGJKV"]],["Moins de 12 €",["B0G6Z4HQQ7"]],["Moins de 15 €",["B0DLBVXS27","B0D8BVZ36F","B0FHL1MT2D"]],["Un beau cadeau",["B0DJ3R165T","B0DS8L5WXB"]]];
+document.getElementById('budgets').innerHTML=budgets.map(([t,l],i)=>`<div class="budget${i===0?' wide':''}"><h3>${t}</h3><div class="mini">${l.map(a=>`<a href="${P(a)}"><img src="${img(a)}" alt="${ALL[a].t}">${ALL[a].t}</a>`).join('')}</div></div>`).join('');
 
 // coups de coeur
 const coeur=[["B0DS8L5WXB","Dès 8 ans","20 héros réels, d'Einstein à Malala"],["B0FVLH7M4H","Ados & adultes","8 nouvelles aux frontières de la science"],["B0GNN53Q3K","Dès 13 ans","La quantique sans une seule équation"],["B0FVLSBX71","Ados & adultes","La suite des mystères"]];
