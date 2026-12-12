@@ -96,6 +96,7 @@
   /* ---------- Prix des livres (broché, relevés sur Amazon) ----------
      Pour ajouter ou changer un prix : une ligne par livre, ASIN Amazon → prix. */
   var PRIX = {
+    /* Christèle Gierden */
     'B0HSYJGJKV': '14,99 €', /* La gravité à la portée de tous */
     'B0FHL1MT2D': '14,99 €', /* L'Univers à la portée de tous */
     'B0GZF3FF1W': '14,99 €', /* Les trous noirs à la portée de tous */
@@ -103,9 +104,29 @@
     'B0GVYJKSJF': '14,99 €', /* Le cerveau à la portée de tous */
     'B0FVLH7M4H': '13,50 €', /* Nouvelles mystérieuses — Tome 1 */
     'B0FVLSBX71': '13,50 €', /* Nouvelles mystérieuses — Tome 2 */
+    /* Lily et Téo : tous à 14,99 € */
+    'B0HTTG21Q3': '14,99 €', /* Un week-end plein d'émotions */
     'B0D8BVZ36F': '14,99 €', /* La Forêt des Murmures */
+    'B0FX6BSLJP': '14,99 €', /* La classification des animaux */
+    'B0DMT1QX3R': '14,99 €', /* Le corps et les 5 sens */
+    'B0DF5TTQTD': '14,99 €', /* Le cycle de l'eau */
+    'B0FX6Q8M94': '14,99 €', /* La gravité */
+    'B0DWLNX1PJ': '14,99 €', /* Mission climat */
+    'B0FX739PDH': '14,99 €', /* La préhistoire */
+    'B0DCSX6PPF': '14,99 €', /* La préhistoire (autre édition) */
+    'B0DKJNB688': '14,99 €', /* Rome et les Romains */
+    'B0DV3SR37H': '14,99 €', /* Le tour du monde */
+    'B0D9C14T4W': '14,99 €', /* Les métiers */
+    'B0F4MWLZY4': '14,99 €', /* Contre le harcèlement */
+    'B0DLBVXS27': '14,99 €', /* Lily et Téo sauvent Noël */
+    /* Autres livres de Maîtresse Christèle */
     'B0G6Z4HQQ7': '11,50 €', /* Coloriage les animaux du monde */
-    'B0DS8L5WXB': '20,00 €'  /* 20 histoires vraies pour enfants */
+    'B0DS8L5WXB': '20,00 €', /* 20 histoires vraies pour enfants */
+    'B0DJ3R165T': '24,40 €'  /* Contes de la forêt (broché) */
+  };
+  /* Précision affichée après « broché » pour certains livres */
+  var PRECISION = {
+    'B0DJ3R165T': ' · 32 € en relié'
   };
   var cssPrix = doc.createElement('style');
   cssPrix.textContent = ''
@@ -122,7 +143,7 @@
     if (!p || b.previousElementSibling && b.previousElementSibling.classList.contains('cc-prix')) return;
     var el = doc.createElement('p');
     el.className = 'cc-prix';
-    el.innerHTML = p + '<small>broché</small>';
+    el.innerHTML = p + '<small>broché' + (PRECISION[asinDe(b)] || '') + '</small>';
     b.parentNode.insertBefore(el, b);
   });
   var actions = doc.querySelector('.hero .actions');
@@ -130,7 +151,7 @@
   if (bAmz && PRIX[asinDe(bAmz)]) {
     var pl = doc.createElement('p');
     pl.className = 'cc-prix cc-prix-l';
-    pl.innerHTML = PRIX[asinDe(bAmz)] + '<small>broché · prix indicatif, le prix exact est sur Amazon</small>';
+    pl.innerHTML = PRIX[asinDe(bAmz)] + '<small>broché' + (PRECISION[asinDe(bAmz)] || '') + ' · prix indicatif, le prix exact est sur Amazon</small>';
     actions.parentNode.insertBefore(pl, actions);
   }
 
