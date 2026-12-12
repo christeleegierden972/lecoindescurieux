@@ -93,6 +93,47 @@
   addEventListener('scroll', majHaut, { passive: true });
   majHaut();
 
+  /* ---------- Prix des livres (broché, relevés sur Amazon) ----------
+     Pour ajouter ou changer un prix : une ligne par livre, ASIN Amazon → prix. */
+  var PRIX = {
+    'B0HSYJGJKV': '14,99 €', /* La gravité à la portée de tous */
+    'B0FHL1MT2D': '14,99 €', /* L'Univers à la portée de tous */
+    'B0GZF3FF1W': '14,99 €', /* Les trous noirs à la portée de tous */
+    'B0GNN53Q3K': '14,99 €', /* La physique quantique à la portée de tous */
+    'B0GVYJKSJF': '14,99 €', /* Le cerveau à la portée de tous */
+    'B0FVLH7M4H': '13,50 €', /* Nouvelles mystérieuses — Tome 1 */
+    'B0FVLSBX71': '13,50 €', /* Nouvelles mystérieuses — Tome 2 */
+    'B0D8BVZ36F': '14,99 €', /* La Forêt des Murmures */
+    'B0G6Z4HQQ7': '11,50 €', /* Coloriage les animaux du monde */
+    'B0DS8L5WXB': '20,00 €'  /* 20 histoires vraies pour enfants */
+  };
+  var cssPrix = doc.createElement('style');
+  cssPrix.textContent = ''
+    + '.cc-prix{margin:auto 0 8px;font-weight:800;font-size:1.08rem;color:#1f1f22}'
+    + '.cc-prix small{font-weight:600;font-size:.8rem;color:#5f5d66;margin-left:4px}'
+    + '.card .cc-prix + .btn{margin-top:0}'
+    + '.sci-block .cc-prix,.plume.sci .cc-prix{color:#f3e4b9}.sci-block .cc-prix small{color:#a49cbc}'
+    + '.cc-prix-l{margin:0 0 14px;font-size:1.35rem}'
+    + '.cc-prix-l small{font-size:.85rem}';
+  doc.head.appendChild(cssPrix);
+  var asinDe = function (a) { var m = a.href.match(/\/dp\/([A-Z0-9]{10})/); return m && m[1]; };
+  doc.querySelectorAll('.card .btn[href*="amazon."]').forEach(function (b) {
+    var p = PRIX[asinDe(b)];
+    if (!p || b.previousElementSibling && b.previousElementSibling.classList.contains('cc-prix')) return;
+    var el = doc.createElement('p');
+    el.className = 'cc-prix';
+    el.innerHTML = p + '<small>broché</small>';
+    b.parentNode.insertBefore(el, b);
+  });
+  var actions = doc.querySelector('.hero .actions');
+  var bAmz = actions && actions.querySelector('.btn[href*="amazon."]');
+  if (bAmz && PRIX[asinDe(bAmz)]) {
+    var pl = doc.createElement('p');
+    pl.className = 'cc-prix cc-prix-l';
+    pl.innerHTML = PRIX[asinDe(bAmz)] + '<small>broché · prix indicatif, le prix exact est sur Amazon</small>';
+    actions.parentNode.insertBefore(pl, actions);
+  }
+
   if (calme) return;
 
   /* ---------- Apparition au défilement ---------- */
