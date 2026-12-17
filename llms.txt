@@ -33,7 +33,9 @@ L'autrice a passé plus de vingt ans dans l'Éducation nationale. Les albums Lil
 - [L'Univers à la portée de tous](https://lecoindescurieux.eu/livres/univers-a-la-portee-de-tous.html) : Du Big Bang aux confins du Système solaire, ce livre explique l'Univers à tous ceux qui se posent des questions, sans équation et sans jargon. Achat : https://www.amazon.fr/dp/B0FHL1MT2D
 
 ## Articles de vulgarisation (Christèle Gierden)
-- [Pourquoi la lumière ne peut-elle pas s'échapper d'un trou noir ?](https://lecoindescurieux.eu/articles/pourquoi-la-lumiere-ne-peut-pas-s-echapper-d-un-trou-noir.html) : vitesse de libération, déformation de l'espace, horizon des événements, dilatation du temps et image de M87*, expliqués sans équation. Liste des articles : https://lecoindescurieux.eu/articles/
+- [Pourquoi la lumière ne peut-elle pas s'échapper d'un trou noir ?](https://lecoindescurieux.eu/articles/pourquoi-la-lumiere-ne-peut-pas-s-echapper-d-un-trou-noir.html) : vitesse de libération, déformation de l'espace, horizon des événements, dilatation du temps et image de M87*, expliqués sans équation.
+- [Pourquoi notre cerveau nous joue-t-il parfois des tours ?](https://lecoindescurieux.eu/articles/pourquoi-notre-cerveau-nous-joue-t-il-des-tours.html) : perception, illusions, cécité attentionnelle, faux souvenirs et biais cognitifs, expliqués simplement.
+Liste des articles : https://lecoindescurieux.eu/articles/
 
 ## Pages utiles
 - [Accueil et guide pour choisir un livre selon l'âge](https://lecoindescurieux.eu/)
