@@ -129,6 +129,7 @@
   var PRECISION = {
     'B0DJ3R165T': ' · 32 € en relié',
     /* Livres qui existent aussi en ebook Kindle */
+    'B0HVZ2BBCL': ' · aussi en ebook Kindle', /* Le temps */
     'B0FHL1MT2D': ' · aussi en ebook Kindle', /* L'Univers */
     'B0GZF3FF1W': ' · aussi en ebook Kindle', /* Les trous noirs */
     'B0GVYJKSJF': ' · aussi en ebook Kindle', /* Le cerveau */
