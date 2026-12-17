@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comment fonctionne la gravité ? De Newton à Einstein</title>
+<meta name="description" content="Pourquoi les objets tombent-ils ? Pourquoi la Lune ne s'écrase-t-elle pas sur la Terre ? La gravité expliquée simplement, de Newton à Einstein.">
+<meta property="og:type" content="article"><meta property="og:title" content="Comment fonctionne la gravité ? De Newton à Einstein"><meta property="og:description" content="Pourquoi les objets tombent-ils ? Pourquoi la Lune ne s'écrase-t-elle pas sur la Terre ? La gravité expliquée simplement, de Newton à Einstein."><meta property="og:image" content="https://lecoindescurieux.eu/articles/comment-fonctionne-la-gravite-espace-temps.jpg">
+<link rel="canonical" href="https://lecoindescurieux.eu/articles/comment-fonctionne-la-gravite.html"><meta property="og:url" content="https://lecoindescurieux.eu/articles/comment-fonctionne-la-gravite.html"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="Le coin des curieux"><meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Les articles du Coin des curieux" href="https://lecoindescurieux.eu/articles/rss.xml">
+<link rel="icon" type="image/png" href="../logo.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@600&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#fffdf8;--ink:#1f1f22;--muted:#5f5d66;--gold:#e5a913;--gold-l:#f7dd8f;--green-d:#8a6303;--card:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Nunito,system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6}
+img{max-width:100%;display:block}a{color:var(--green-d)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;background:rgba(255,253,248,.95);backdrop-filter:blur(6px);border-bottom:1px solid #f0e6c8;z-index:5}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:62px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;color:var(--ink);text-decoration:none}
+header nav{display:flex;gap:18px;flex-wrap:wrap}header nav a{color:var(--muted);text-decoration:none;font-weight:700;font-size:.92rem}
+header nav a:hover{color:var(--ink)}
+@media(max-width:640px){header nav{display:none}}
+.crumb{font-size:.86rem;color:var(--muted);margin:22px 0 0}.crumb a{color:var(--muted)}
+.hero{display:grid;grid-template-columns:300px 1fr;gap:40px;align-items:start;margin:22px 0 10px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hero .cov{max-width:260px;margin:0 auto}}
+.cov img{border-radius:14px;box-shadow:0 22px 40px -22px rgba(0,0,0,.5)}
+h1{font-family:Andika,Fredoka,sans-serif;font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.15;margin:0 0 8px}
+.sub{font-size:1.15rem;color:var(--muted);margin:0 0 16px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.tags span{background:#fff3cf;color:#6b4d00;border-radius:999px;padding:5px 12px;font-weight:700;font-size:.85rem}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;border-radius:12px;padding:12px 20px;background:var(--gold);color:#2b1d00}
+.btn:hover{background:#f0b632}.btn.ghost{background:none;border:2px solid var(--gold);color:#6b4d00}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+section{margin:46px 0}h2{font-family:Andika,Fredoka,sans-serif;font-size:1.55rem;margin:0 0 14px}
+.box{background:#fff;border-radius:18px;padding:24px 26px;box-shadow:0 2px 0 #efe4c8}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px}@media(max-width:760px){.cols{grid-template-columns:1fr}}
+ul.ck{list-style:none;padding:0;margin:0}ul.ck li{padding:6px 0 6px 30px;position:relative}
+ul.ck li::before{content:"✦";position:absolute;left:4px;color:var(--gold)}
+figure{margin:0}figure img{border-radius:14px;box-shadow:0 10px 30px -18px rgba(0,0,0,.4)}figcaption{color:var(--muted);font-size:.9rem;margin-top:8px}
+.rev{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.rev blockquote{margin:0;background:#fff;border-radius:16px;padding:18px 20px;box-shadow:0 2px 0 #efe4c8}
+.rev .st{color:var(--gold);letter-spacing:2px}.rev b{display:block;margin:4px 0}.rev small{color:var(--muted)}
+.rel{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}@media(max-width:760px){.rel{grid-template-columns:repeat(2,1fr)}}
+.rel a{text-decoration:none;color:var(--ink);font-weight:700;font-size:.92rem;line-height:1.3}.rel img{border-radius:10px;margin-bottom:8px;aspect-ratio:auto}
+.cta{text-align:center;background:linear-gradient(135deg,#fff3cf,#fffdf8);border-radius:22px;padding:34px 22px}
+footer{background:#1f1f22;color:#cfcbd6;margin-top:60px;padding:30px 0;font-size:.9rem}footer a{color:#f7dd8f}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-between}
+.vid{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;box-shadow:0 22px 40px -24px rgba(0,0,0,.5);background:#000}.vid video{position:absolute;inset:0;width:100%;height:100%}
+
+article{max-width:760px;margin:0 auto}article p,article li{font-size:1.08rem}
+.byline{color:var(--muted);font-size:.95rem;margin:0 0 22px}.byline a{color:var(--muted)}
+.bref{background:#fff;border-left:5px solid var(--gold);border-radius:12px;padding:18px 22px;margin:0 0 30px;box-shadow:0 2px 0 #efe4c8}
+.bref strong{display:block;font-family:Andika,Fredoka,sans-serif;margin-bottom:4px}
+article h2{margin-top:40px}article figure{margin:28px 0}
+.retenir{background:#fff3cf;border-radius:18px;padding:22px 26px;margin:40px 0}
+.plus{background:#fff;border-radius:18px;padding:22px 26px;box-shadow:0 2px 0 #efe4c8}
+.livre{display:grid;grid-template-columns:110px 1fr;gap:20px;align-items:center;margin:18px 0}.livre img{border-radius:8px}
+.suivre a{margin-right:14px;font-weight:700}
+article img,.box img{height:auto}
+</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "@id": "https://lecoindescurieux.eu/articles/comment-fonctionne-la-gravite.html#article", "headline": "Comment fonctionne la gravité ? De Newton à Einstein", "description": "Pourquoi les objets tombent-ils ? Pourquoi la Lune ne s'écrase-t-elle pas sur la Terre ? La gravité expliquée simplement, de Newton à Einstein.", "image": "https://lecoindescurieux.eu/articles/comment-fonctionne-la-gravite-espace-temps.jpg", "datePublished": "2026-12-17", "dateModified": "2026-12-17", "inLanguage": "fr", "author": {"@type": "Person", "@id": "https://lecoindescurieux.eu/#autrice", "name": "Christèle Gierden", "url": "https://lecoindescurieux.eu/"}, "publisher": {"@type": "Organization", "name": "Le coin des curieux", "url": "https://lecoindescurieux.eu/", "logo": {"@type": "ImageObject", "url": "https://lecoindescurieux.eu/logo.png"}}, "mainEntityOfPage": "https://lecoindescurieux.eu/articles/comment-fonctionne-la-gravite.html", "isPartOf": {"@id": "https://lecoindescurieux.eu/articles/#blog"}, "keywords": "comment fonctionne la gravité, pourquoi les objets tombent, gravitation universelle, relativité générale, espace-temps", "about": [{"@type": "Thing", "name": "Gravitation"}, {"@type": "Thing", "name": "Relativité générale"}, {"@type": "Thing", "name": "Espace-temps"}], "citation": [{"@id": "https://lecoindescurieux.eu/livres/gravite-a-la-portee-de-tous.html#livre"}, "https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_15_feather_drop.html"]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://lecoindescurieux.eu/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://lecoindescurieux.eu/articles/"}, {"@type": "ListItem", "position": 3, "name": "Comment fonctionne la gravité ?", "item": "https://lecoindescurieux.eu/articles/comment-fonctionne-la-gravite.html"}]}]</script>
+</head><body><header><div class="wrap"><a class="logo" href="../index.html"><img src="../logo.png" alt="" width="22" height="32">Le coin des curieux</a>
+<nav><a href="../index.html#grandes-questions">Les grandes questions</a><a href="index.html">Articles</a><a href="../index.html#lily-et-teo">Lily et Téo</a><a href="../index.html#trouver">Trouver un livre</a></nav></div></header><main class="wrap"><p class="crumb"><a href="../index.html">Accueil</a> › <a href="index.html">Articles</a> › Gravité</p>
+<article><h1>Comment fonctionne la gravité ?</h1>
+<p class="sub" style="margin-top:-4px">De Newton à Einstein, une découverte fascinante</p>
+<p class="byline">Par <a href="../index.html#autrice">Christèle Gierden</a>, autrice de <a href="../livres/gravite-a-la-portee-de-tous.html">La gravité à la portée de tous</a> · 17 décembre 2026 · 6 min de lecture</p>
+<div class="bref"><strong>En bref</strong>Pour Newton, la gravité est une force : tous les objets qui ont une masse s'attirent, d'autant plus qu'ils sont massifs et proches. Pour Einstein, c'est plus étonnant encore : la matière déforme l'espace-temps, et les objets suivent simplement les pentes de cette déformation. C'est pour cela qu'une pomme tombe et que la Lune tourne autour de la Terre.</div>
+<p>Tu lâches une pomme. Elle tombe. Tu sautes en l'air. Tu reviens au sol. La Lune, elle, tourne autour de la Terre sans jamais s'écraser dessus.</p>
+<p>Ces phénomènes ont un point commun : la gravité.</p>
+<p>Mais sais-tu vraiment pourquoi les objets tombent ? Comment la Terre peut-elle attirer la Lune à près de 400 000 kilomètres de distance ? Et pourquoi Albert Einstein a-t-il bouleversé notre compréhension de ce phénomène pourtant si familier ?</p>
+<p>Pour comprendre comment fonctionne la gravité, partons d'une expérience toute simple : faire tomber un objet.</p>
+
+<h2>Pourquoi les objets tombent-ils vers le sol ?</h2>
+<p>Prends une balle dans ta main et lâche-la. Elle tombe immédiatement vers le sol. Ce phénomène est dû à la gravité terrestre.</p>
+<p>La Terre possède une masse considérable. Elle exerce une attraction gravitationnelle sur les objets qui se trouvent autour d'elle. Cette attraction les attire vers son centre. C'est pour cette raison que nous restons sur le sol et que les objets que nous lâchons tombent.</p>
+<p>Mais attention : un objet lourd ne tombe pas plus vite qu'un objet léger !</p>
+<p>Lâchées au même moment dans un endroit sans air, une plume et une boule de métal atteindraient le sol ensemble. Et ce n'est pas qu'une idée : en 1971, sur la Lune, où il n'y a pas d'air, l'astronaute David Scott de la mission Apollo 15 a lâché en même temps un marteau et une plume devant les caméras. Les deux sont arrivés au sol exactement au même moment.</p>
+<p>Sur Terre, la plume tombe plus lentement parce que sa forme la rend beaucoup plus sensible à la résistance de l'air. La gravité agit donc sur les deux objets de la même manière, même si leur chute semble différente.</p>
+<p>Cette observation a longtemps intrigué les scientifiques. Comment expliquer cette attraction qui agit entre des objets sans qu'ils aient besoin de se toucher ?</p>
+
+<h2>Comment Newton a-t-il expliqué la gravité ?</h2>
+<p>Au XVIIe siècle, un scientifique anglais nommé Isaac Newton propose une explication révolutionnaire. En 1687, il publie sa théorie de la <b>gravitation universelle</b>.</p>
+<p>Son idée est simple : tous les objets qui possèdent une masse s'attirent mutuellement. Plus leur masse est importante, plus leur attraction gravitationnelle est forte. Et plus ils sont éloignés, plus cette attraction diminue.</p>
+<p>Cette découverte permet de comprendre aussi bien la chute d'une pomme que le mouvement de la Lune autour de la Terre ou celui des planètes autour du Soleil. Newton avait réussi à expliquer des phénomènes terrestres et célestes avec une même loi physique.</p>
+
+<h2>Pourquoi la Lune ne tombe-t-elle pas sur la Terre ?</h2>
+<p>Si la Terre attire la Lune, pourquoi la Lune ne s'écrase-t-elle pas sur nous ?</p>
+<p>La réponse est surprenante : la Lune tombe vraiment vers la Terre, en permanence ! Mais elle avance aussi très vite sur le côté, à environ un kilomètre par seconde. Pendant qu'elle tombe, la surface de la Terre « s'éloigne » sous elle, à cause de la courbure de notre planète. Elle rate donc sans cesse la Terre.</p>
+<p>Ce mouvement, à la fois une chute et un déplacement sur le côté, dessine un cercle presque parfait autour de la Terre : c'est ce qu'on appelle une <b>orbite</b>. Les satellites et la Station spatiale internationale tournent autour de la Terre exactement de la même manière.</p>
+<p>Newton savait donc calculer les effets de la gravité avec une grande précision. Mais une question demeurait : comment deux objets peuvent-ils s'attirer à distance, sans aucun contact ? Newton n'en expliquait pas véritablement le mécanisme.</p>
+<p>Plus de deux siècles après lui, Albert Einstein allait proposer une vision totalement différente. En 1915, il présente sa théorie de la <b>relativité générale</b>. Et si la gravité n'était pas simplement une force qui attire les objets ?</p>
+
+<h2>Einstein : et si la gravité déformait l'espace-temps ?</h2>
+<p>Pour comprendre la découverte d'Einstein, il faut d'abord découvrir une notion étonnante : l'<b>espace-temps</b>.</p>
+<p>Nous avons l'habitude de considérer l'espace et le temps comme deux choses séparées. L'espace indique où se trouvent les objets, tandis que le temps permet de situer les événements. Einstein a montré que ces deux notions sont liées. Elles forment ensemble une seule structure : l'espace-temps.</p>
+<p>Selon la relativité générale, la matière et l'énergie déforment cette structure.</p>
+<p>Imagine une grande toile élastique bien tendue. Si tu poses une boule lourde au milieu, la toile se creuse autour d'elle. Plus la boule est massive, plus la déformation est importante. Cette image est une simplification, mais elle permet de visualiser l'idée principale.</p>
+<figure><picture><source srcset="comment-fonctionne-la-gravite-espace-temps.webp" type="image/webp"><img src="comment-fonctionne-la-gravite-espace-temps.jpg" width="1200" height="800" alt="Illustration de la gravité selon Einstein : la Terre creuse l'espace-temps, représenté par une grille dorée en entonnoir, et la Lune suit une orbite autour d'elle." loading="lazy"></picture>
+<figcaption>La Terre déforme l'espace-temps autour d'elle, et la Lune suit cette déformation en tournant autour de notre planète.</figcaption></figure>
+<p>La Terre déforme l'espace-temps autour d'elle. Le Soleil, beaucoup plus massif, provoque une déformation bien plus importante. Les objets qui se déplacent dans cet espace-temps suivent alors des trajectoires influencées par cette déformation : la Lune, par exemple, suit la « pente » creusée par la Terre.</p>
+<p>La gravité prend ainsi un sens nouveau : elle n'est plus simplement décrite comme une attraction entre deux objets, mais comme une conséquence de la <b>géométrie de l'espace-temps</b>.</p>
+<p>Une découverte qui a profondément changé notre manière de comprendre l'Univers.</p>
+
+<div class="retenir"><h2 style="margin-top:0">Ce qu'il faut retenir</h2><ul class="ck">
+<li>Sans air, tous les objets tombent à la même vitesse, qu'ils soient lourds ou légers.</li>
+<li>Pour Newton (1687), la gravité est une attraction entre tous les objets qui ont une masse.</li>
+<li>La Lune tombe en permanence vers la Terre, mais elle avance si vite sur le côté qu'elle la rate sans cesse : c'est une orbite.</li>
+<li>Pour Einstein (1915), la matière déforme l'espace-temps, et les objets suivent cette déformation.</li></ul></div>
+
+<section class="plus"><h2 style="margin-top:0">Et si la gravité cachait encore d'autres mystères ?</h2>
+<p>Savais-tu que la gravité peut également modifier le passage du temps ? Que deux horloges placées à des altitudes différentes ne mesurent pas exactement la même durée ? C'est tout le sujet de <a href="../livres/temps-a-la-portee-de-tous.html">Le temps à la portée de tous</a>.</p>
+<p>Et que dire des trous noirs, ces objets extraordinaires dont la gravité est si intense que même la lumière ne peut pas s'en échapper ? <a href="pourquoi-la-lumiere-ne-peut-pas-s-echapper-d-un-trou-noir.html">Découvre pourquoi dans cet article</a>.</p>
+<p>La gravité est loin d'avoir livré tous ses secrets. C'est justement ce qui rend la physique si fascinante : derrière les phénomènes les plus familiers se cachent parfois les plus grandes énigmes de l'Univers.</p>
+<div class="livre"><a href="../livres/gravite-a-la-portee-de-tous.html"><img src="../covers/B0HSYJGJKV.jpg" alt="Couverture du livre La gravité à la portée de tous" width="110" height="170" loading="lazy"></a>
+<div><p style="margin:0 0 10px">Pour tout comprendre de la gravité, de Newton à Einstein, sans équations et sans connaissances préalables : <b>La gravité à la portée de tous</b>, dans la collection Les grandes questions à la portée de tous.</p>
+<a class="btn" href="https://www.amazon.fr/dp/B0HSYJGJKV" target="_blank" rel="noopener">Voir le livre sur Amazon →</a></div></div>
+<p style="font-size:.95rem;color:var(--muted)">Sources : <a href="https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_15_feather_drop.html" target="_blank" rel="noopener">NASA, l'expérience du marteau et de la plume d'Apollo 15</a> (vidéo) · <a href="https://www.futura-sciences.com/sciences/dossiers/physique-relativite-generale-espace-temps-devint-dynamique-510/" target="_blank" rel="noopener">Futura, la relativité générale</a></p>
+<p class="suivre">Suivre Le coin des curieux : <a href="https://www.instagram.com/coindescurieux.officiel" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/lecoindescurieux" target="_blank" rel="noopener">Facebook</a><a href="https://www.youtube.com/@lecoindescurieux.officiel" target="_blank" rel="noopener">YouTube</a></p>
+</section></article></main><footer><div class="wrap"><span>© Le coin des curieux — Maîtresse Christèle · Christèle Gierden. Les commandes se font sur Amazon.</span>
+<span><a href="../index.html">Accueil</a> · <a href="mailto:contact@lecoindescurieux.eu">contact@lecoindescurieux.eu</a> · <a href="../mentions-legales.html">Mentions légales</a></span></div></footer><script data-goatcounter="https://lecoindescurieux.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>(function(){var L={"B0HTTG21Q3":"Un week-end plein d'émotions","B0D8BVZ36F":"La Forêt des Murmures","B0FX6BSLJP":"La classification des animaux","B0DMT1QX3R":"Le corps et les 5 sens","B0DF5TTQTD":"Le cycle de l'eau","B0FX6Q8M94":"La gravité","B0DWLNX1PJ":"Mission climat","B0DCSX6PPF":"La préhistoire","B0DKJNB688":"Rome et les Romains","B0DV3SR37H":"Le tour du monde","B0D9C14T4W":"Les métiers","B0F4MWLZY4":"Contre le harcèlement","B0DLBVXS27":"Lily et Téo sauvent Noël","B0G6Z4HQQ7":"Coloriage animaux du monde","B0DJ3R165T":"Contes de la forêt","B0DS8L5WXB":"20 histoires vraies","B0FHL1MT2D":"L'Univers à la portée de tous","B0GZF3FF1W":"Les trous noirs à la portée de tous","B0GNN53Q3K":"La physique quantique à la portée de tous","B0GVYJKSJF":"Le cerveau à la portée de tous","B0FVLH7M4H":"Nouvelles mystérieuses — Tome 1","B0FVLSBX71":"Nouvelles mystérieuses — Tome 2","B0HSYJGJKV":"La gravité à la portée de tous","B0HVZ2BBCL":"Le temps à la portée de tous"};document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="amazon."]');if(!a||!window.goatcounter||!goatcounter.count)return;var h=a.href,m=h.match(/\/dp\/([A-Z0-9]{10})/),p,t;if(m){p='amazon/'+m[1];t='Amazon : '+(L[m[1]]||m[1]);}else if(/stores\/author\/B0GZL1WYBG/.test(h)){p='amazon/page-auteur-maitresse-christele';t='Amazon : page auteur Maîtresse Christèle';}else if(/stores\/author/.test(h)){p='amazon/page-auteur-christele-gierden';t='Amazon : page auteur Christèle Gierden';}else{p='amazon/recherche';t='Amazon : recherche';}goatcounter.count({path:p,title:t,event:true});});})();</script>
+<script src="/effets.js" defer></script>
+</body></html>

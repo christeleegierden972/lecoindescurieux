@@ -36,6 +36,7 @@ L'autrice a passé plus de vingt ans dans l'Éducation nationale. Les albums Lil
 - [Pourquoi la lumière ne peut-elle pas s'échapper d'un trou noir ?](https://lecoindescurieux.eu/articles/pourquoi-la-lumiere-ne-peut-pas-s-echapper-d-un-trou-noir.html) : vitesse de libération, déformation de l'espace, horizon des événements, dilatation du temps et image de M87*, expliqués sans équation.
 - [Pourquoi notre cerveau nous joue-t-il parfois des tours ?](https://lecoindescurieux.eu/articles/pourquoi-notre-cerveau-nous-joue-t-il-des-tours.html) : perception, illusions, cécité attentionnelle, faux souvenirs et biais cognitifs, expliqués simplement.
 - [Une particule peut-elle être à deux endroits à la fois ?](https://lecoindescurieux.eu/articles/une-particule-peut-elle-etre-a-deux-endroits-a-la-fois.html) : la superposition quantique, l'expérience des deux fentes, le rôle de la mesure et les qubits, expliqués sans équation.
+- [Comment fonctionne la gravité ? De Newton à Einstein](https://lecoindescurieux.eu/articles/comment-fonctionne-la-gravite.html) : pourquoi les objets tombent, l'expérience du marteau et de la plume sur la Lune, pourquoi la Lune ne tombe pas sur la Terre, la gravitation de Newton et l'espace-temps d'Einstein.
 Liste des articles : https://lecoindescurieux.eu/articles/
 
 ## Pages utiles
