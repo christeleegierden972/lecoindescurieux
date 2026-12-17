@@ -97,6 +97,7 @@
      Pour ajouter ou changer un prix : une ligne par livre, ASIN Amazon → prix. */
   var PRIX = {
     /* Christèle Gierden */
+    'B0HVZ2BBCL': '14,99 €', /* Le temps à la portée de tous */
     'B0HSYJGJKV': '14,99 €', /* La gravité à la portée de tous */
     'B0FHL1MT2D': '14,99 €', /* L'Univers à la portée de tous */
     'B0GZF3FF1W': '14,99 €', /* Les trous noirs à la portée de tous */
@@ -126,7 +127,13 @@
   };
   /* Précision affichée après « broché » pour certains livres */
   var PRECISION = {
-    'B0DJ3R165T': ' · 32 € en relié'
+    'B0DJ3R165T': ' · 32 € en relié',
+    /* Livres qui existent aussi en ebook Kindle */
+    'B0FHL1MT2D': ' · aussi en ebook Kindle', /* L'Univers */
+    'B0GZF3FF1W': ' · aussi en ebook Kindle', /* Les trous noirs */
+    'B0GVYJKSJF': ' · aussi en ebook Kindle', /* Le cerveau */
+    'B0FVLH7M4H': ' · aussi en ebook Kindle', /* Nouvelles mystérieuses T1 */
+    'B0FVLSBX71': ' · aussi en ebook Kindle'  /* Nouvelles mystérieuses T2 */
   };
   var cssPrix = doc.createElement('style');
   cssPrix.textContent = ''
