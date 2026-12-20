@@ -154,6 +154,33 @@
     el.innerHTML = p + '<small>broché' + (PRECISION[asinDe(b)] || '') + '</small>';
     b.parentNode.insertBefore(el, b);
   });
+  /* Articles et vidéos : prix dans les encadrés « Pour aller plus loin » */
+  var cssPrix2 = doc.createElement('style');
+  cssPrix2.textContent = ''
+    + '.cc-prix-m{margin:0 0 10px;font-size:1.15rem;margin-top:0}'
+    + '.box.book .cc-prix-m{margin:4px 0 12px}'
+    + '.lie .cc-prix-lie{font-weight:800;white-space:nowrap}';
+  doc.head.appendChild(cssPrix2);
+  doc.querySelectorAll('.livre .btn[href*="amazon."], .box.book .actions .btn[href*="amazon."]').forEach(function (b) {
+    var p = PRIX[asinDe(b)];
+    var avant = b.closest('.actions') || b;
+    if (!p || (avant.previousElementSibling && avant.previousElementSibling.classList.contains('cc-prix'))) return;
+    var el = doc.createElement('p');
+    el.className = 'cc-prix cc-prix-m';
+    el.innerHTML = p + '<small>broché</small>';
+    avant.parentNode.insertBefore(el, avant);
+  });
+  doc.querySelectorAll('.lie').forEach(function (box) {
+    var b = box.querySelector('.btn[href*="amazon."]');
+    var titre = box.querySelector('p b');
+    var p = b && PRIX[asinDe(b)];
+    if (!p || !titre || box.querySelector('.cc-prix-lie')) return;
+    var s = doc.createElement('span');
+    s.className = 'cc-prix-lie';
+    s.textContent = ' · ' + p;
+    titre.parentNode.parentNode.insertBefore(s, titre.parentNode.nextSibling);
+  });
+
   var actions = doc.querySelector('.hero .actions');
   var bAmz = actions && actions.querySelector('.btn[href*="amazon."]');
   if (bAmz && PRIX[asinDe(bAmz)]) {
