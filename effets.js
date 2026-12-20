@@ -25,7 +25,7 @@
     + '.cc-ouvert .cc-menu span::before{transform:translateY(7px) rotate(45deg)}'
     + '.cc-ouvert .cc-menu span::after{transform:translateY(-7px) rotate(-45deg)}'
     + '.cc-liens-ouverts{display:flex!important;flex-direction:column;gap:0!important;position:absolute;top:100%;left:0;right:0;margin:0!important;padding:8px 22px 14px;background:#fffdf8;border-bottom:1px solid #f0e6c8;box-shadow:0 16px 30px -20px rgba(0,0,0,.35);animation:cc-dep .2s ease-out}'
-    + '.cc-liens-ouverts a{padding:12px 0;border-bottom:1px solid #f4ecd6;font-size:1rem!important}'
+    + '.cc-liens-ouverts a{display:block!important;padding:12px 0;border-bottom:1px solid #f4ecd6;font-size:1rem!important}'
     + '.cc-liens-ouverts a:last-child{border-bottom:0}'
     + '@keyframes cc-dep{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}'
     + '@media (max-width:820px){body>nav .cc-menu{display:flex}}'
@@ -77,6 +77,43 @@
     doc.addEventListener('click', function (e) { if (!barre.contains(e.target)) fermer(); });
     doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') fermer(); });
     addEventListener('resize', function () { if (getComputedStyle(bouton).display === 'none') fermer(); });
+  }
+
+  /* ---------- Liens internes (#autrice, #enseignants…) ----------
+     Les images chargées pendant le défilement font bouger la page :
+     on recale la position jusqu'à ce que la section soit bien en haut. */
+  var allerA = function (cible, doux) {
+    var essais = 0, stop = false;
+    var arreter = function () { stop = true; };
+    addEventListener('wheel', arreter, { once: true, passive: true });
+    addEventListener('touchstart', arreter, { once: true, passive: true });
+    addEventListener('keydown', arreter, { once: true });
+    var marge = function () { return parseFloat(getComputedStyle(cible).scrollMarginTop) || 0; };
+    var aller = function (d) { cible.scrollIntoView({ behavior: d && !calme ? 'smooth' : 'auto', block: 'start' }); };
+    aller(doux);
+    var verifier = function () {
+      if (stop) return;
+      essais++;
+      var ecart = cible.getBoundingClientRect().top - marge();
+      if (Math.abs(ecart) > 8) aller(false);
+      if (essais < 6) setTimeout(verifier, 450);
+    };
+    setTimeout(verifier, doux && !calme ? 800 : 300);
+  };
+  doc.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="#"]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey) return;
+    var url = new URL(a.href, location.href);
+    if (url.pathname !== location.pathname || !url.hash || url.hash === '#') return;
+    var cible = doc.getElementById(decodeURIComponent(url.hash.slice(1)));
+    if (!cible) return;
+    e.preventDefault();
+    history.pushState(null, '', url.hash);
+    allerA(cible, true);
+  });
+  if (location.hash.length > 1) {
+    var cibleDepart = doc.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (cibleDepart) addEventListener('load', function () { allerA(cibleDepart, false); });
   }
 
   /* ---------- Bouton haut de page ---------- */
