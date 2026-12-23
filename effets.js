@@ -173,6 +173,31 @@
     'B0FVLH7M4H': ' · aussi en ebook Kindle', /* Nouvelles mystérieuses T1 */
     'B0FVLSBX71': ' · aussi en ebook Kindle'  /* Nouvelles mystérieuses T2 */
   };
+
+  /* ---------- Bonne boutique Amazon selon le pays du visiteur ----------
+     Les livres KDP sont en vente partout avec le même ASIN.
+     États-Unis (et Porto Rico) -> amazon.com, Canada -> amazon.ca, sinon amazon.fr.
+     Le pays est déduit du fuseau horaire de l'appareil (la Martinique et la
+     Guadeloupe restent sur amazon.fr). Test : ?amazon=com / ?amazon=ca / ?amazon=fr */
+  var MARCHE = (function () {
+    var force = (location.search.match(/[?&]amazon=(fr|com|ca)\b/) || [])[1];
+    try { if (force) localStorage.setItem('cc-amazon', force); else force = localStorage.getItem('cc-amazon'); } catch (e) {}
+    if (force) return force;
+    var tz = '';
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    var CA = /^(Canada\/|America\/(Toronto|Montreal|Vancouver|Halifax|Winnipeg|Edmonton|Regina|St_Johns|Moncton|Glace_Bay|Goose_Bay|Iqaluit|Whitehorse|Dawson|Dawson_Creek|Fort_Nelson|Creston|Swift_Current|Rankin_Inlet|Resolute|Cambridge_Bay|Inuvik|Atikokan|Blanc-Sablon|Thunder_Bay|Nipigon|Rainy_River|Yellowknife|Pangnirtung|Coral_Harbour)$)/;
+    var US = /^(US\/|America\/(New_York|Detroit|Kentucky\/|Indiana\/|Chicago|Menominee|North_Dakota\/|Denver|Boise|Phoenix|Los_Angeles|Anchorage|Juneau|Sitka|Metlakatla|Yakutat|Nome|Adak|Puerto_Rico|Louisville|Indianapolis|Fort_Wayne|Shiprock)|Pacific\/Honolulu$)/;
+    if (CA.test(tz)) return 'ca';
+    if (US.test(tz)) return 'com';
+    return 'fr';
+  })();
+  if (MARCHE !== 'fr') {
+    doc.querySelectorAll('a[href*="amazon.fr/"]').forEach(function (a) {
+      a.href = a.href.replace(/\/\/(www\.)?amazon\.fr\//, '//www.amazon.' + MARCHE + '/');
+      a.innerHTML = a.innerHTML.replace(/Amazon\.fr/g, 'Amazon.' + MARCHE);
+    });
+  }
+  var LIB_MARCHE = { com: 'en dollars US sur Amazon.com', ca: 'en dollars canadiens sur Amazon.ca' };
   var cssPrix = doc.createElement('style');
   cssPrix.textContent = ''
     + '.cc-prix{margin:auto 0 8px;font-weight:800;font-size:1.08rem;color:#1f1f22}'
@@ -188,7 +213,8 @@
     if (!p || b.previousElementSibling && b.previousElementSibling.classList.contains('cc-prix')) return;
     var el = doc.createElement('p');
     el.className = 'cc-prix';
-    el.innerHTML = p + '<small>broché' + (PRECISION[asinDe(b)] || '') + '</small>';
+    el.innerHTML = MARCHE === 'fr' ? p + '<small>broché' + (PRECISION[asinDe(b)] || '') + '</small>'
+      : 'Broché<small>prix ' + LIB_MARCHE[MARCHE] + '</small>';
     b.parentNode.insertBefore(el, b);
   });
   /* Articles et vidéos : prix dans les encadrés « Pour aller plus loin » */
@@ -204,14 +230,14 @@
     if (!p || (avant.previousElementSibling && avant.previousElementSibling.classList.contains('cc-prix'))) return;
     var el = doc.createElement('p');
     el.className = 'cc-prix cc-prix-m';
-    el.innerHTML = p + '<small>broché</small>';
+    el.innerHTML = MARCHE === 'fr' ? p + '<small>broché</small>' : 'Broché<small>prix ' + LIB_MARCHE[MARCHE] + '</small>';
     avant.parentNode.insertBefore(el, avant);
   });
   doc.querySelectorAll('.lie').forEach(function (box) {
     var b = box.querySelector('.btn[href*="amazon."]');
     var titre = box.querySelector('p b');
     var p = b && PRIX[asinDe(b)];
-    if (!p || !titre || box.querySelector('.cc-prix-lie')) return;
+    if (!p || !titre || box.querySelector('.cc-prix-lie') || MARCHE !== 'fr') return;
     var s = doc.createElement('span');
     s.className = 'cc-prix-lie';
     s.textContent = ' · ' + p;
@@ -223,7 +249,9 @@
   if (bAmz && PRIX[asinDe(bAmz)]) {
     var pl = doc.createElement('p');
     pl.className = 'cc-prix cc-prix-l';
-    pl.innerHTML = PRIX[asinDe(bAmz)] + '<small>broché' + (PRECISION[asinDe(bAmz)] || '') + ' · prix indicatif, le prix exact est sur Amazon</small>';
+    pl.innerHTML = MARCHE === 'fr'
+      ? PRIX[asinDe(bAmz)] + '<small>broché' + (PRECISION[asinDe(bAmz)] || '') + ' · prix indicatif, le prix exact est sur Amazon</small>'
+      : 'Broché<small>' + (/€/.test(PRECISION[asinDe(bAmz)] || '') ? '' : (PRECISION[asinDe(bAmz)] || '').replace(/^ · /, '') + (PRECISION[asinDe(bAmz)] ? ' · ' : '')) + 'prix ' + LIB_MARCHE[MARCHE] + '</small>';
     actions.parentNode.insertBefore(pl, actions);
   }
 
