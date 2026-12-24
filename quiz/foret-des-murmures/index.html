@@ -1,0 +1,262 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Quiz nature : vivant, papillon et graine | Lily et Téo</title>
+<meta name="description" content="Quiz gratuit sur la nature avec Lily et Téo : le vivant et le non-vivant, le papillon, la graine. En ligne, sans inscription, à la maison ou en classe.">
+<link rel="canonical" href="https://lecoindescurieux.eu/quiz/foret-des-murmures/">
+<link rel="icon" type="image/png" href="/logo.png">
+<meta property="og:title" content="Quiz : La Forêt des Murmures"><meta property="og:description" content="Quiz gratuit sur la nature avec Lily et Téo : le vivant et le non-vivant, le papillon, la graine. En ligne, sans inscription, à la maison ou en classe."><meta property="og:image" content="https://lecoindescurieux.eu/covers/B0D8BVZ36F.jpg"><meta property="og:url" content="https://lecoindescurieux.eu/quiz/foret-des-murmures/"><meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="Le coin des curieux"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/quiz/quiz.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["Quiz", "LearningResource"], "name": "Quiz : La Forêt des Murmures", "url": "https://lecoindescurieux.eu/quiz/foret-des-murmures/", "description": "Quiz gratuit sur la nature avec Lily et Téo : le vivant et le non-vivant, le papillon, la graine. En ligne, sans inscription, à la maison ou en classe.", "inLanguage": "fr", "isAccessibleForFree": true, "learningResourceType": "Quiz", "about": "Le vivant et le non-vivant, la vie du papillon, la graine qui pousse", "author": {"@type": "Person", "@id": "https://lecoindescurieux.eu/#autrice", "name": "Maîtresse Christèle"}}</script>
+</head><body>
+<nav class="cq-haut" aria-label="Le coin des curieux"><a href="/"><img src="/logo.png" alt="" width="16" height="23">Le coin des curieux</a><a href="/quiz/">Tous les quiz</a></nav>
+
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&family=Andika:wght@400;700&display=swap">
+<style>
+/* Layout : un carnet d'explorateur à une colonne — une question par page, illustration du livre en haut, réponses en grosses étiquettes */
+:root{
+  --bg:#eaf3e2;          /* vert tendre de la forêt */
+  --paper:#fffdf6;       /* page du carnet */
+  --ink:#24331f;         /* texte */
+  --muted:#5c6b55;
+  --forest:#2f6b3a;      /* vert sapin, accent principal */
+  --sun:#f2b632;         /* jaune soleil */
+  --sky:#3d8fc4;         /* bleu ruisseau */
+  --good:#2e8b4a; --good-bg:#dff3e3;
+  --bad:#c4532f;  --bad-bg:#fbe5dc;
+  --line:#d6e0cc;
+  --display:"Grandstander","Comic Sans MS","Trebuchet MS",system-ui,sans-serif;
+  --body:"Andika","Trebuchet MS",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#152015;--paper:#1f2b1e;--ink:#eef3e6;--muted:#aebaa5;--forest:#7cc58a;--sun:#f5c552;--sky:#7bbbe6;
+  --good:#7fd497;--good-bg:#1f3a26;--bad:#f19a7a;--bad-bg:#3d2219;--line:#34452f;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#152015;--paper:#1f2b1e;--ink:#eef3e6;--muted:#aebaa5;--forest:#7cc58a;--sun:#f5c552;--sky:#7bbbe6;
+  --good:#7fd497;--good-bg:#1f3a26;--bad:#f19a7a;--bad-bg:#3d2219;--line:#34452f;color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1.15rem;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 32px}
+.book{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-weight:800;color:var(--forest);font-size:1.05rem;letter-spacing:.01em}
+.brand small{display:block;font-family:var(--body);font-weight:400;color:var(--muted);font-size:.85rem}
+.leaves{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.leaf{width:18px;height:18px;border-radius:0 70% 0 70%;background:var(--line);transform:rotate(-10deg);transition:background .3s}
+.leaf.ok{background:var(--forest)} .leaf.ko{background:var(--sun);opacity:.55} .leaf.now{outline:2px solid var(--sky);outline-offset:2px}
+
+.page{background:var(--paper);border-radius:18px;border:2px solid var(--line);overflow:hidden;box-shadow:0 10px 30px -18px rgba(30,60,30,.45)}
+.pic{position:relative;aspect-ratio:4/3;max-width:100%;background:var(--line);overflow:hidden}
+.pic.cover{aspect-ratio:1/1.03}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.chap{position:absolute;left:12px;top:12px;background:var(--paper);color:var(--forest);font-family:var(--display);font-weight:600;font-size:.85rem;padding:4px 12px;border-radius:999px}
+.inner{padding:20px 20px 24px;display:flex;flex-direction:column;gap:16px}
+.who{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:600;color:var(--sky);font-size:1rem}
+.who .dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--paper);background:var(--sky);font-size:.95rem}
+.who.lily .dot{background:#d9708f} .who.lily{color:#c25576}
+.who.zigzag .dot{background:var(--forest)} .who.zigzag{color:var(--forest)}
+h1,h2{font-family:var(--display);font-weight:800;line-height:1.2;text-wrap:balance;margin:0}
+h2.q{font-size:1.45rem}
+.listen{align-self:flex-start;font:inherit;font-size:.95rem;border:2px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:4px 14px;cursor:pointer}
+.listen:hover{border-color:var(--sky);color:var(--sky)}
+.answers{display:grid;gap:10px}
+.ans{font:inherit;font-size:1.15rem;text-align:left;padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;display:flex;gap:12px;align-items:center;min-height:56px;transition:transform .12s,border-color .12s}
+.ans:hover:not(:disabled){border-color:var(--sun);transform:translateY(-2px)}
+.ans .k{flex:none;width:30px;height:30px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:.95rem;color:var(--forest)}
+.ans:disabled{cursor:default}
+.ans.right{border-color:var(--good);background:var(--good-bg)} .ans.right .k{background:var(--good);color:var(--paper)}
+.ans.wrong{border-color:var(--bad);background:var(--bad-bg)} .ans.wrong .k{background:var(--bad);color:var(--paper)}
+.ans.dim{opacity:.5}
+.fb{border-radius:14px;padding:14px 16px;border:2px dashed var(--line)}
+.fb strong{font-family:var(--display);font-size:1.15rem;display:block;margin-bottom:4px}
+.fb.good strong{color:var(--good)} .fb.bad strong{color:var(--bad)}
+.next,.go{font-family:var(--display);font-weight:800;font-size:1.2rem;border:none;border-radius:999px;padding:14px 26px;background:var(--forest);color:var(--paper);cursor:pointer;align-self:flex-end}
+.next:hover,.go:hover{filter:brightness(1.08)}
+button:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.start h1{font-size:2rem;color:var(--forest)}
+.start p{margin:0}
+.levels{display:flex;gap:8px;flex-wrap:wrap}
+.tag{font-size:.9rem;background:var(--bg);border-radius:999px;padding:4px 12px;color:var(--muted)}
+.end h1{font-size:1.9rem;color:var(--forest)}
+.score{font-family:var(--display);font-weight:800;font-size:3.2rem;color:var(--sun);line-height:1;font-variant-numeric:tabular-nums}
+.badge{display:flex;gap:14px;align-items:center;background:var(--bg);border-radius:16px;padding:14px}
+.badge .medal{flex:none;width:64px;height:64px;border-radius:50%;background:var(--sun);display:grid;place-items:center;font-family:var(--display);font-weight:800;color:#5a3d00;font-size:1.6rem;border:4px solid var(--paper);box-shadow:0 0 0 3px var(--sun)}
+.recap{display:grid;gap:6px;font-size:1rem;margin:0;padding:0;list-style:none}
+.recap li{display:flex;gap:8px}
+.recap .m{flex:none;font-weight:700;width:22px}
+.recap .m.ok{color:var(--good)} .recap .m.ko{color:var(--bad)}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.ghost{font:inherit;font-weight:700;border:2px solid var(--forest);background:transparent;color:var(--forest);border-radius:999px;padding:12px 22px;cursor:pointer}
+.buy{display:flex;gap:16px;align-items:center;border:2px solid var(--sun);border-radius:16px;padding:14px;flex-wrap:wrap}
+.buy img{width:96px;height:auto;border-radius:8px;flex:none;box-shadow:0 6px 14px -8px rgba(0,0,0,.5)}
+.buy .t{flex:1 1 200px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.buy p{margin:0;font-size:1.05rem}
+.buy a{align-self:flex-start;font-family:var(--display);font-weight:800;text-decoration:none;background:var(--sun);color:#3d2a00;border-radius:999px;padding:10px 20px}
+.buy a:hover{filter:brightness(1.05)}
+.buy a:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+footer{font-size:.85rem;color:var(--muted);text-align:center}
+@keyframes pop{0%{transform:scale(.96);opacity:.4}100%{transform:none;opacity:1}}
+.page{animation:pop .25s ease-out}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:420px){h2.q{font-size:1.25rem}.inner{padding:16px}}
+</style>
+
+<div class="book">
+  <header class="top">
+    <div class="brand">Lily et Téo<small>dans la Forêt des Murmures</small></div>
+    <div class="leaves" id="leaves" aria-label="Progression"></div>
+  </header>
+  <main id="app"></main>
+  <footer>Quiz du livre « Lily et Téo dans la Forêt des Murmures » · Maîtresse Christèle</footer>
+</div>
+
+<script>
+const IMG = {"chenilles": "m/a1.jpg", "trio": "m/a2.jpg", "graine": "m/a3.jpg", "jardin": "m/a4.jpg", "arbre": "m/a5.jpg", "poisson": "m/a6.jpg", "lecture": "m/a7.jpg", "ruisseau": "m/a8.jpg", "papillon": "m/a9.jpg", "germination": "m/a10.jpg", "couverture": "m/a11.jpg", "chrysalide": "m/a12.jpg", "bob": "m/a13.jpg", "racines": "m/a14.jpg", "categories": "m/a15.jpg"};
+const WHO = {lily:["Lily","L"],teo:["Téo","T"],zigzag:["M. Zigzag","Z"]};
+const Q = [
+ {ch:"Chapitre 1 · Vivant ou non vivant ?",img:"trio",who:"zigzag",
+  q:"Combien de caractéristiques permettent de reconnaître un être vivant ?",
+  a:["5, comme les doigts de la main","3, comme les côtés d'un triangle","10, comme tous les doigts"],
+  e:"Un être vivant naît, se nourrit, grandit, respire et se reproduit. Ça fait 5, comme les doigts de la main !"},
+ {ch:"Chapitre 1 · Vivant ou non vivant ?",img:"racines",who:"lily",
+  q:"Les plantes n'ont pas de bouche. Avec quoi boivent-elles et mangent-elles ?",
+  a:["Avec leurs racines","Avec leurs fleurs","Avec leur écorce"],
+  e:"Les racines sont comme des pailles : elles aspirent l'eau et les nutriments qui sont dans le sol."},
+ {ch:"Chapitre 1 · Vivant ou non vivant ?",img:"arbre",who:"teo",
+  q:"Sans nez et sans bouche, comment les arbres respirent-ils ?",
+  a:["Par leurs feuilles","Par leurs racines","Ils ne respirent pas"],
+  e:"Monsieur Zigzag l'a dit : c'est par leurs feuilles que les végétaux respirent, tout simplement."},
+ {ch:"Chapitre 1 · Vivant ou non vivant ?",img:"graine",who:"zigzag",
+  q:"Comment les végétaux font-ils des « bébés » ?",
+  a:["Avec des graines ou des noyaux","Ils pondent des œufs","Ils se coupent en deux"],
+  e:"Les graines et les noyaux tombent, germent dans le sol et deviennent de nouveaux végétaux."},
+ {ch:"Chapitre 1 · Vivant ou non vivant ?",img:"categories",who:"teo",
+  q:"Dans quelle catégorie les scientifiques ont-ils classé les humains ?",
+  a:["Les animaux","Les végétaux","Les minéraux"],
+  e:"Comme les animaux, nous sommes vivants et nous pouvons nous déplacer seuls."},
+ {ch:"Chapitre 1 · Vivant ou non vivant ?",img:"categories",who:"lily",
+  q:"Lequel de ces éléments est un minéral, donc pas vivant ?",
+  a:["Un caillou","Une fougère","Un écureuil"],
+  e:"Les rochers, les cailloux, le sable, la terre, l'eau et les métaux sont des minéraux. Ils ne sont pas vivants."},
+ {ch:"Chapitre 2 · La vie des papillons",img:"papillon",who:"lily",
+  q:"Comment s'appelle le bébé du papillon ?",
+  a:["La chenille","La chrysalide","Le papillonneau"],
+  e:"Quand les œufs éclosent, ce sont des chenilles qui naissent. La chenille est le bébé du papillon."},
+ {ch:"Chapitre 2 · La vie des papillons",img:"chenilles",who:"teo",
+  q:"Avec quoi la chenille fabrique-t-elle sa soie ?",
+  a:["Avec sa bouche","Avec ses pattes","Avec ses poils"],
+  e:"La chenille fabrique de la soie avec sa bouche : un fil très fin et très solide."},
+ {ch:"Chapitre 2 · La vie des papillons",img:"chrysalide",who:"zigzag",
+  q:"Quel est le bon ordre de la vie du papillon ?",
+  a:["Œuf → chenille → chrysalide → papillon","Chenille → œuf → papillon → chrysalide","Chrysalide → chenille → œuf → papillon"],
+  e:"La femelle pond des œufs, la chenille naît, elle s'enferme dans sa chrysalide, puis le papillon en sort. C'est la métamorphose !"},
+ {ch:"Chapitre 3 · Bob, le poisson du ruisseau",img:"ruisseau",who:"teo",
+  q:"Comment les poissons respirent-ils sous l'eau ?",
+  a:["Grâce à leurs branchies","Grâce à leurs nageoires","Ils remontent respirer à la surface"],
+  e:"Les branchies captent l'oxygène qui se trouve dans l'eau."},
+ {ch:"Chapitre 3 · Bob, le poisson du ruisseau",img:"bob",who:"lily",
+  q:"Comment s'appelle la queue du poisson ?",
+  a:["La nageoire caudale","La branchie arrière","L'écaille géante"],
+  e:"La queue est une nageoire : la nageoire caudale. Elle aide Bob à avancer."},
+ {ch:"Chapitre 3 · Bob, le poisson du ruisseau",img:"poisson",who:"teo",
+  q:"Qu'est-ce qui fait briller Bob comme des paillettes ?",
+  a:["Ses écailles","Ses branchies","Ses nageoires"],
+  e:"Les écailles recouvrent tout son corps. Elles le protègent et reflètent la lumière."},
+ {ch:"Chapitre 4 · De la graine à la plante",img:"germination",who:"zigzag",
+  q:"Grâce à quoi la graine se réveille-t-elle pour germer ?",
+  a:["Grâce à l'eau","Grâce au froid","Grâce au noir complet"],
+  e:"La germination commence quand la graine reçoit de l'eau. Pas trop, juste assez pour que la terre soit humide !"},
+ {ch:"Chapitre 4 · De la graine à la plante",img:"jardin",who:"lily",
+  q:"Qu'est-ce que les plantes transforment en énergie pour grandir ?",
+  a:["La lumière du soleil","La lumière de la lune","Le bruit du vent"],
+  e:"Les plantes utilisent la lumière du soleil, l'air, l'eau et les nutriments du sol. C'est pour ça qu'on a mis les pots au soleil."}
+];
+const GOOD=["Bravo, explorateur !","Super, tu as l'œil !","Exactement !","Bien joué !","Génial !","Tu as tout compris !"];
+const BAD=["Presque !","Pas tout à fait…","Oups, essaie de t'en souvenir !"];
+const app=document.getElementById('app'), leavesEl=document.getElementById('leaves');
+let order=[],i=0,res=[];
+
+function shuffle(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+function speak(t){try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';u.rate=.92;
+  const v=s.getVoices().find(v=>v.lang&&v.lang.startsWith('fr'));if(v)u.voice=v;s.speak(u)}catch(e){}}
+function leaves(){leavesEl.innerHTML=Q.map((_,k)=>`<span class="leaf ${res[k]===true?'ok':res[k]===false?'ko':''} ${k===i&&res.length<Q.length&&order.length?'now':''}"></span>`).join('')}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+function start(){
+  order=[];res=[];i=0;leaves();
+  app.innerHTML=`<section class="page start">
+   <div class="pic cover"><img src="${IMG.couverture}" alt="Couverture du livre Lily et Téo dans la Forêt des Murmures"></div>
+   <div class="inner">
+    <h1>Deviens explorateur de la Forêt des Murmures !</h1>
+    <p>Lily, Téo et Monsieur Zigzag te posent ${Q.length} questions sur leurs aventures. Chaque bonne réponse fait pousser une feuille en haut de l'écran.</p>
+    <div class="levels"><span class="tag">Sciences du vivant</span><span class="tag">14 questions</span></div>
+    <button class="go" id="go">C'est parti !</button>
+   </div></section>`;
+  document.getElementById('go').onclick=()=>{order=Q.map(()=>null);show()};
+}
+
+function show(){
+  leaves();
+  const it=Q[i], ans=shuffle(it.a.map((t,k)=>({t,ok:k===0}))), w=WHO[it.who];
+  app.innerHTML=`<section class="page">
+   <div class="pic"><img src="${IMG[it.img]}" alt=""><span class="chap">${esc(it.ch)}</span></div>
+   <div class="inner">
+    <div class="who ${it.who}"><span class="dot">${w[1]}</span>${w[0]} te demande · question ${i+1} sur ${Q.length}</div>
+    <h2 class="q">${esc(it.q)}</h2>
+    <button class="listen" id="listen">🔊 Écouter la question</button>
+    <div class="answers">${ans.map((a,k)=>`<button class="ans" data-ok="${a.ok}"><span class="k">${'ABC'[k]}</span><span>${esc(a.t)}</span></button>`).join('')}</div>
+    <div id="after"></div>
+   </div></section>`;
+  document.getElementById('listen').onclick=()=>speak(it.q+' '+ans.map((a,k)=>'ABC'[k]+' : '+a.t).join('. '));
+  app.querySelectorAll('.ans').forEach(b=>b.onclick=()=>pick(b,it));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function pick(b,it){
+  try{speechSynthesis.cancel()}catch(e){}
+  const ok=b.dataset.ok==='true';res[i]=ok;
+  app.querySelectorAll('.ans').forEach(x=>{x.disabled=true;
+    if(x.dataset.ok==='true')x.classList.add('right');else if(x===b)x.classList.add('wrong');else x.classList.add('dim')});
+  const t=ok?GOOD[Math.floor(Math.random()*GOOD.length)]:BAD[Math.floor(Math.random()*BAD.length)];
+  const right=it.a[0];
+  document.getElementById('after').innerHTML=`<div class="fb ${ok?'good':'bad'}"><strong>${t}</strong>${ok?'':`La bonne réponse : ${esc(right)}. `}${esc(it.e)}</div>
+    <div class="row" style="margin-top:14px"><button class="next" id="next">${i<Q.length-1?'Question suivante':'Voir mon score'}</button></div>`;
+  leaves();
+  const n=document.getElementById('next');n.focus({preventScroll:true});
+  n.onclick=()=>{i++; i<Q.length?show():end()};
+}
+
+function end(){
+  const s=res.filter(Boolean).length, n=Q.length;
+  const [title,msg]= s===n?["Explorateur expert !","Monsieur Zigzag est fier de toi : tu connais tous les secrets de la forêt."]
+    : s>=n*0.7?["Grand explorateur !","Tu as très bien observé. Encore un petit effort pour tout savoir !"]
+    : s>=n*0.4?["Explorateur en herbe","Relis les aventures de Lily et Téo, puis rejoue pour faire pousser plus de feuilles."]
+    : ["Apprenti explorateur","Chaque explorateur commence quelque part ! Relis le livre et retente ta chance."];
+  leaves();
+  app.innerHTML=`<section class="page end">
+   <div class="pic"><img src="${IMG.lecture}" alt="Lily et Téo relisent leurs carnets"></div>
+   <div class="inner">
+    <h1>${title}</h1>
+    <div class="badge"><div class="medal">${s}</div><div><div class="score">${s} / ${n}</div>${msg}</div></div>
+    <ul class="recap">${Q.map((q,k)=>`<li><span class="m ${res[k]?'ok':'ko'}">${res[k]?'✓':'✗'}</span><span>${esc(q.q)}</span></li>`).join('')}</ul>
+    <div class="buy"><img src="${IMG.couverture}" alt="Couverture du livre"><div class="t">
+      <p><strong>Retrouve toutes les aventures de Lily et Téo</strong> dans le livre « Dans la Forêt des Murmures », disponible sur Amazon.</p>
+      <a href="https://www.amazon.fr/dp/B0D8BVZ36F" target="_blank" rel="noopener">Découvrir le livre sur Amazon</a></div></div>
+    <div class="row"><button class="ghost" id="again">Rejouer</button></div>
+   </div></section>`;
+  document.getElementById('again').onclick=start;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+start();
+</script>
+
+<section class="cq-info"><h2>Quiz « La Forêt des Murmures » : pour les parents et les enseignants</h2>
+<p><strong>Ce que l'enfant révise.</strong> Le vivant et le non-vivant, la vie du papillon, la graine qui pousse. Un bouton lit chaque question à voix haute.</p>
+<p><strong>À la maison ou en classe.</strong> Le quiz est gratuit et sans inscription. Il fonctionne sur téléphone, tablette, ordinateur ou tableau numérique, et chaque réponse est expliquée.</p>
+<p class="cq-liens"><a href="/livres/foret-des-murmures.html">Découvrir le livre et les activités</a><a href="/quiz/">Voir tous les quiz gratuits</a><a href="/#enseignants">Pistes pour la classe</a></p></section>
+<script src="/quiz/partage.js" data-titre="La Forêt des Murmures" data-slug="foret-des-murmures" data-image="https://lecoindescurieux.eu/covers/B0D8BVZ36F.jpg" data-url="https://lecoindescurieux.eu/quiz/foret-des-murmures/" defer></script>
+<script data-goatcounter="https://lecoindescurieux.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>(function(){var L={"B0D8BVZ36F":"La Forêt des Murmures","B0FX6BSLJP":"La classification des animaux","B0DMT1QX3R":"Le corps et les 5 sens","B0DF5TTQTD":"Le cycle de l'eau","B0FX6Q8M94":"La gravité","B0DWLNX1PJ":"Mission climat","B0DCSX6PPF":"La préhistoire","B0DKJNB688":"Rome et les Romains","B0DV3SR37H":"Le tour du monde","B0D9C14T4W":"Les métiers","B0F4MWLZY4":"Contre le harcèlement","B0DLBVXS27":"Lily et Téo sauvent Noël","B0G6Z4HQQ7":"Coloriage animaux du monde","B0DJ3R165T":"Contes de la forêt","B0DS8L5WXB":"20 histoires vraies","B0FHL1MT2D":"L'Univers à la portée de tous","B0GZF3FF1W":"Les trous noirs à la portée de tous","B0GNN53Q3K":"La physique quantique à la portée de tous","B0GVYJKSJF":"Le cerveau à la portée de tous","B0FVLH7M4H":"Nouvelles mystérieuses — Tome 1","B0FVLSBX71":"Nouvelles mystérieuses — Tome 2","B0HSYJGJKV":"La gravité à la portée de tous","B0HVZ2BBCL":"Le temps à la portée de tous"};document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="amazon."]');if(!a||!window.goatcounter||!goatcounter.count)return;var h=a.href,m=h.match(/\/dp\/([A-Z0-9]{10})/),p,t;if(m){p='amazon/'+m[1];t='Amazon : '+(L[m[1]]||m[1]);}else if(/stores\/author\/B0GZL1WYBG/.test(h)){p='amazon/page-auteur-maitresse-christele';t='Amazon : page auteur Maîtresse Christèle';}else if(/stores\/author/.test(h)){p='amazon/page-auteur-christele-gierden';t='Amazon : page auteur Christèle Gierden';}else{p='amazon/recherche';t='Amazon : recherche';}var mk=(h.match(/amazon\.(com|ca)\//)||[])[1];if(mk){p+='/'+(mk=='com'?'us':'ca');t+=' ('+(mk=='com'?'États-Unis':'Canada')+')';}goatcounter.count({path:p,title:t,event:true});});})();</script>
+</body></html>

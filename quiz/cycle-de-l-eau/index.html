@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&family=Andika:wght@400;700&display=swap">
+<style>
+/* VOICE: joyeux, simple, pour enfants de 7 à 10 ans
+   IDEA: le carnet d'explorateur de Lily et Téo, une question par page
+   PICTURE: l'illustration du livre ou de la vidéo en haut de chaque question
+   COLOUR and TYPE: bleu rivière, vert forêt, jaune soleil ; Grandstander + Andika (comme les autres quiz)
+   LAYOUT: une colonne de 640px, grosses réponses tactiles, deux parcours (vidéo / livre) */
+:root{color-scheme:light dark;
+  --bg:light-dark(#dff1fa,#0f2230);--paper:light-dark(#fffefb,#16303f);--ink:light-dark(#173042,#e8f4fa);
+  --muted:light-dark(#4f6878,#a6c2d1);--main:light-dark(#1f6fa8,#7cc4f2);--sun:light-dark(#f2c230,#f5cf52);
+  --green:light-dark(#3f8f3a,#86d27e);--good:light-dark(#2e8b4a,#7fd497);--good-bg:light-dark(#dff3e3,#1f3a26);
+  --bad:light-dark(#c4532f,#f19a7a);--bad-bg:light-dark(#fbe5dc,#3d2219);--line:light-dark(#c6e0ee,#2a4a5c);
+  --display:"Grandstander","Trebuchet MS",system-ui,sans-serif;--body:"Andika","Trebuchet MS",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.15rem/1.5 var(--body);padding:20px max(16px,4vw) 32px;overflow-x:clip}
+.book{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-weight:800;color:var(--main);font-size:1.05rem}
+.brand small{display:block;font-family:var(--body);font-weight:400;color:var(--muted);font-size:.85rem}
+.drops{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.drop{width:16px;height:20px;background:var(--line);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;clip-path:polygon(50% 0,100% 62%,92% 85%,70% 100%,30% 100%,8% 85%,0 62%);transition:background .3s}
+.drop.ok{background:var(--main)}.drop.ko{background:var(--muted);opacity:.4}.drop.now{background:var(--sun)}
+.page{background:var(--paper);border-radius:18px;border:2px solid var(--line);overflow:hidden;box-shadow:0 10px 30px -18px rgba(20,60,90,.5);animation:pop .25s ease-out}
+.pic{aspect-ratio:4/3;background:var(--line);overflow:hidden;position:relative}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.chap{position:absolute;left:12px;top:12px;background:var(--paper);color:var(--main);font-family:var(--display);font-weight:600;font-size:.85rem;padding:4px 12px;border-radius:999px}
+.inner{padding:20px 20px 24px;display:flex;flex-direction:column;gap:16px}
+.who{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:600;font-size:1rem;color:var(--green)}
+.who .dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--green)}
+.who.lily{color:#c25576}.who.lily .dot{background:#d9708f}
+.who.gouttine{color:var(--main)}.who.gouttine .dot{background:var(--main)}
+h1,h2{font-family:var(--display);font-weight:800;line-height:1.2;text-wrap:balance;margin:0}
+h2{font-size:1.45rem}
+.listen{align-self:flex-start;font:inherit;font-size:.95rem;border:2px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:6px 14px;cursor:pointer;min-height:40px}
+.answers{display:grid;gap:10px}
+.ans{font:inherit;text-align:left;padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;display:flex;gap:12px;align-items:center;min-height:56px;transition:transform .12s,border-color .12s}
+.ans:hover:not(:disabled){border-color:var(--sun);transform:translateY(-2px)}
+.ans .k{flex:none;width:30px;height:30px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-family:var(--display);font-weight:800;color:var(--main)}
+.ans:disabled{cursor:default}
+.ans.right{border-color:var(--good);background:var(--good-bg)}.ans.right .k{background:var(--good);color:#fff}
+.ans.wrong{border-color:var(--bad);background:var(--bad-bg)}.ans.wrong .k{background:var(--bad);color:#fff}
+.ans.dim{opacity:.5}
+.fb{border-radius:14px;padding:14px 16px;border:2px dashed var(--line)}
+.fb strong{font-family:var(--display);font-size:1.15rem;display:block;margin-bottom:4px}
+.fb.good strong{color:var(--good)}.fb.bad strong{color:var(--bad)}
+.go{font-family:var(--display);font-weight:800;font-size:1.2rem;border:none;border-radius:999px;padding:14px 26px;background:var(--main);color:var(--paper);cursor:pointer;align-self:flex-end;min-height:48px}
+.ghost{font:inherit;font-weight:700;border:2px solid var(--main);background:transparent;color:var(--main);border-radius:999px;padding:12px 22px;cursor:pointer;min-height:48px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.start h1{font-size:2rem;color:var(--main)}.start p{margin:0}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.path{font:inherit;cursor:pointer;border:3px solid var(--line);background:var(--paper);color:var(--ink);border-radius:16px;padding:0;overflow:hidden;display:flex;flex-direction:column;text-align:left;transition:transform .12s,border-color .12s}
+.path:hover{border-color:var(--sun);transform:translateY(-3px)}
+.path img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.path span{padding:12px 14px 14px;font-family:var(--display);font-weight:800;font-size:1.15rem;color:var(--main);line-height:1.2}
+.path small{display:block;font-family:var(--body);font-weight:400;font-size:.9rem;color:var(--muted);margin-top:4px}
+.score{font-family:var(--display);font-weight:800;font-size:3.2rem;color:var(--main);line-height:1}
+.recap{display:grid;gap:6px;font-size:1rem;margin:0;padding:0;list-style:none}
+.recap li{display:flex;gap:8px}.recap .m{flex:none;font-weight:700;width:22px}
+.recap .m.ok{color:var(--good)}.recap .m.ko{color:var(--bad)}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.buy{display:flex;gap:16px;align-items:center;border:2px solid var(--sun);border-radius:16px;padding:14px;flex-wrap:wrap}
+.buy img{width:96px;border-radius:8px;flex:none;box-shadow:0 6px 14px -8px rgba(0,0,0,.5)}
+.buy .t{flex:1 1 200px;display:flex;flex-direction:column;gap:10px}
+.buy p{margin:0;font-size:1.05rem}
+.buy a{align-self:flex-start;font-family:var(--display);font-weight:800;text-decoration:none;background:var(--sun);color:#3d2a00;border-radius:999px;padding:10px 20px}
+footer{font-size:.85rem;color:var(--muted);text-align:center}
+@keyframes pop{0%{transform:scale(.97);opacity:.4}100%{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:420px){h2{font-size:1.25rem}.inner{padding:16px}.paths{grid-template-columns:minmax(0,1fr)}}
+</style>
+<title>Quiz sur le cycle de l&#x27;eau (CE1, CE2, CM1), gratuit</title>
+<meta name="description" content="Quiz gratuit sur le cycle de l&#x27;eau pour les 7-10 ans : évaporation, condensation, nuages, pluie, neige, grêle. En ligne, sans inscription.">
+<link rel="canonical" href="https://lecoindescurieux.eu/quiz/cycle-de-l-eau/">
+<link rel="icon" type="image/png" href="/logo.png">
+<meta property="og:title" content="Quiz : Le cycle de l&#x27;eau"><meta property="og:description" content="Quiz gratuit sur le cycle de l&#x27;eau pour les 7-10 ans : évaporation, condensation, nuages, pluie, neige, grêle. En ligne, sans inscription."><meta property="og:image" content="https://lecoindescurieux.eu/covers/B0DF5TTQTD.jpg"><meta property="og:url" content="https://lecoindescurieux.eu/quiz/cycle-de-l-eau/"><meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="Le coin des curieux"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/quiz/quiz.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["Quiz", "LearningResource"], "name": "Quiz : Le cycle de l'eau", "url": "https://lecoindescurieux.eu/quiz/cycle-de-l-eau/", "description": "Quiz gratuit sur le cycle de l'eau pour les 7-10 ans : évaporation, condensation, nuages, pluie, neige, grêle. En ligne, sans inscription.", "inLanguage": "fr", "isAccessibleForFree": true, "learningResourceType": "Quiz", "about": "L'évaporation, la condensation, les nuages, la pluie, la neige, la grêle, et le trajet de l'eau du ruisseau à la mer", "author": {"@type": "Person", "@id": "https://lecoindescurieux.eu/#autrice", "name": "Maîtresse Christèle"}, "educationalLevel": "Cycles 2–3 · 7–10 ans"}</script>
+</head>
+<body>
+<nav class="cq-haut" aria-label="Le coin des curieux"><a href="/"><img src="/logo.png" alt="" width="16" height="23">Le coin des curieux</a><a href="/quiz/">Tous les quiz</a></nav>
+
+<div class="book">
+  <header>
+    <div class="brand">Lily et Téo<small>Le cycle de l'eau</small></div>
+    <div class="drops" id="drops" aria-label="Progression"></div>
+  </header>
+  <main id="app"></main>
+  <footer>Quiz de la vidéo et du livre « Lily et Téo, le cycle de l'eau » · Maîtresse Christèle</footer>
+</div>
+<script>
+{
+const QV=[
+ {img:"v-pluie",chap:"Vidéo",who:"lily",q:"Lily s'est transformée en goutte d'eau et tombe du ciel. Comment s'appelle cette eau qui tombe ?",a:["La vapeur","La pluie","La glace"],c:1,e:"C'est la pluie ! L'eau qui tombe des nuages, comme la pluie ou la neige, s'appelle une précipitation."},
+ {img:"v-ruisseau",chap:"Vidéo",who:"teo",q:"Après la pluie, où arrive la petite goutte Lily ?",a:["Dans un petit ruisseau","Dans un nuage","Dans un glaçon"],c:0,e:"La pluie ruisselle sur le sol et rejoint un petit ruisseau qui coule dans la forêt."},
+ {img:"v-riviere",chap:"Vidéo",who:"lily",q:"Dans quel ordre Lily voyage-t-elle ?",a:["Fleuve, puis ruisseau, puis rivière","Rivière, puis ruisseau, puis fleuve","Ruisseau, puis rivière, puis fleuve"],c:2,e:"Du ruisseau, Lily va à la rivière, puis au fleuve. L'eau grossit en chemin !"},
+ {img:"v-ocean",chap:"Vidéo",who:"teo",q:"Où se termine le voyage de Lily sur la terre ?",a:["Dans l'océan","Dans une flaque","Au sommet d'une montagne"],c:0,e:"Le fleuve se jette dans la mer : Lily arrive jusqu'à l'océan !"},
+ {img:"v-soleil",chap:"Vidéo",who:"lily",q:"Qui chauffe l'eau pour que Lily devienne légère et s'envole ?",a:["Le vent","La lune","Le soleil"],c:2,e:"Le soleil chauffe l'eau. Elle devient de la vapeur, si légère qu'elle monte dans l'air."},
+ {img:"v-evaporation",chap:"Vidéo",who:"teo",q:"Comment s'appelle ce moment où l'eau chauffée s'envole dans l'air ?",a:["La condensation","L'évaporation","La solidification"],c:1,e:"C'est l'évaporation : l'eau passe de l'état liquide à l'état de vapeur."},
+ {img:"v-nuage",chap:"Vidéo",who:"lily",q:"Dans l'air froid, Lily redevient liquide. Que forme-t-elle avec les autres gouttelettes ?",a:["Les nuages","Les étoiles","Les vagues"],c:0,e:"Les minuscules gouttelettes se rassemblent et forment les nuages. C'est la condensation !"},
+ {img:"v-flocon",chap:"Vidéo",who:"teo",q:"Quand il fait encore plus froid, en quoi Lily se transforme-t-elle ?",a:["En bulle de savon","En flocon de neige","En arc-en-ciel"],c:1,e:"Lily gèle et redescend en flocon de neige. Et le voyage de l'eau recommence !"}
+];
+const QB=[
+ {img:"grotte",chap:"Chapitre 1",who:"lily",q:"Où Lily et Téo découvrent-ils la grotte magique ?",a:["Derrière une cascade","Sous un pont","Au sommet d'une montagne"],c:0,e:"Ils se glissent derrière le rideau d'eau de la cascade chantante et y découvrent une grande grotte."},
+ {img:"gouttes-ciel",chap:"Chapitre 2",who:"teo",q:"Comment s'appelle la petite goutte d'eau qui guide Lily et Téo ?",a:["Perline","Gouttine","Nuagette"],c:1,e:"C'est Gouttine ! Elle les rassure et reste avec eux pendant tout le voyage."},
+ {img:"infiltration",chap:"Chapitre 2",who:"lily",q:"Quand la pluie tombe sur la forêt, où vont les gouttes ?",a:["Elles restent sur les feuilles pour toujours","Elles remontent tout de suite dans le nuage","Elles s'infiltrent dans la terre jusqu'à la nappe d'eau souterraine"],c:2,e:"Les gouttes s'infiltrent doucement dans le sol et arrivent dans la nappe d'eau souterraine. Un petit ruisseau les ramène ensuite à la lumière."},
+ {img:"riviere",chap:"Chapitre 2",who:"teo",q:"Dans quel ordre l'eau voyage-t-elle ?",a:["Ruisseau, puis rivière, puis fleuve","Fleuve, puis ruisseau, puis rivière","Rivière, puis fleuve, puis ruisseau"],c:0,e:"Les petits ruisseaux se rejoignent et grossissent. Ils forment une rivière, qui rejoint un fleuve."},
+ {img:"lac",chap:"Chapitre 3",who:"gouttine",q:"Au lac, le soleil chauffe l'eau. Que se passe-t-il ?",a:["L'eau gèle","L'eau devient de la vapeur et monte dans le ciel","L'eau devient plus lourde et coule au fond"],c:1,e:"Grâce à la chaleur, l'eau passe de l'état liquide à l'état gazeux : c'est l'évaporation. C'est comme la vapeur au-dessus d'une casserole !"},
+ {img:"nuage",chap:"Chapitre 4",who:"lily",q:"De quoi sont faits les nuages ?",a:["De coton","De fumée","De milliards de minuscules gouttelettes d'eau"],c:2,e:"Quand il fait froid, les gouttelettes se collent à des poussières, des grains de sel ou de pollen. Elles sont si nombreuses qu'on les voit de loin : c'est un nuage."},
+ {img:"flocon",chap:"Chapitre 5",who:"teo",q:"Combien de branches a un flocon de neige ?",a:["Quatre","Six","Huit"],c:1,e:"Tous les flocons ont six branches, mais ils sont tous différents. Chacun est unique !"},
+ {img:"foret-neige",chap:"Chapitre 5",who:"gouttine",q:"Quand l'eau devient-elle solide ?",a:["Quand la température passe en dessous de zéro degré","Quand il fait très chaud","Quand il y a beaucoup de vent"],c:0,e:"En dessous de zéro degré, l'eau devient de la glace : de l'eau solide. Pense aux glaçons !"},
+ {img:"grele",chap:"Chapitre 6",who:"lily",q:"Comment s'appellent les boules de glace qui tombent des nuages d'orage ?",a:["Des flocons","Des glaçons","Des grêlons"],c:2,e:"Dans le cumulonimbus, le nuage d'orage, les gouttes montent et descendent et se couvrent de glace. Ces grêlons tombent si vite qu'ils n'ont pas le temps de fondre. C'est la grêle."},
+ {img:"cumulonimbus",chap:"Chapitre 6",who:"teo",q:"Pourquoi la grêle est-elle une catastrophe pour les agriculteurs ?",a:["Elle abîme les fruits et les légumes des champs","Elle fait trop pousser les plantes","Elle rend l'eau des rivières salée"],c:0,e:"Les grêlons abîment les récoltes. Ils peuvent aussi casser des fenêtres et cabosser les voitures."},
+ {img:"cycle",chap:"Chapitre 7",who:"gouttine",q:"Au printemps, la neige fond et redevient liquide. Comment s'appelle ce phénomène ?",a:["L'évaporation","La fusion","La précipitation"],c:1,e:"Sous l'effet de la chaleur, la glace redevient liquide : c'est la fusion. L'eau rejoint alors les ruisseaux, les rivières et la mer."},
+ {img:"depart",chap:"Chapitre 7",who:"lily",q:"À la fin de l'aventure, que décident Lily et Téo ?",a:["De ne plus jamais boire d'eau","De prendre soin de l'eau et de ne pas la gaspiller","De retourner vivre dans la grotte"],c:1,e:"L'eau permet la vie sur Terre, pour les plantes, les animaux et nous. Lily et Téo veulent aider Gouttine dans sa mission !"}
+];
+const WHO={lily:["L","Lily demande"],teo:["T","Téo demande"],gouttine:["G","Gouttine demande"]};
+const AMZ="https://www.amazon.fr/dp/B0DF5TTQTD";
+const app=document.getElementById('app'),drops=document.getElementById('drops');
+let Q=QB,mode="livre",i=0,res=[];
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function bar(){drops.innerHTML=mode?Q.map((_,k)=>`<span class="drop ${k<res.length?(res[k]?'ok':'ko'):(k===i&&res.length===i?'now':'')}"></span>`).join(''):''}
+function choose(){mode="";bar();
+ app.innerHTML=`<section class="page start"><div class="inner"><h1>Le grand quiz du cycle de l'eau</h1>
+ <p>Avec Lily et Téo, suis le voyage d'une goutte d'eau ! Choisis ton quiz :</p>
+ <div class="paths">
+  <button class="path" id="pv"><img src="img/v-lily.jpg" alt=""><span>J'ai regardé la vidéo<small>${QV.length} questions</small></span></button>
+  <button class="path" id="pb"><img src="img/couverture.jpg" alt=""><span>J'ai lu le livre<small>${QB.length} questions</small></span></button>
+ </div></div></section>`;
+ document.getElementById('pv').onclick=()=>go("video");
+ document.getElementById('pb').onclick=()=>go("livre")}
+function go(m){mode=m;Q=m==="video"?QV:QB;res=[];i=0;
+ try{history.replaceState(null,'',m==="video"?'#video':'#livre')}catch(e){}
+ ask()}
+function ask(){bar();const q=Q[i],w=WHO[q.who];
+ app.innerHTML=`<section class="page"><div class="pic"><img src="img/${q.img}.jpg" alt=""><span class="chap">${q.chap}</span></div>
+ <div class="inner"><div class="who ${q.who}"><span class="dot">${w[0]}</span>${w[1]}</div>
+ <h2>${esc(q.q)}</h2><button class="listen" id="ls">🔊 Écouter la question</button>
+ <div class="answers">${q.a.map((t,k)=>`<button class="ans" data-k="${k}"><span class="k">${'ABC'[k]}</span>${esc(t)}</button>`).join('')}</div>
+ <div id="after"></div></div></section>`;
+ document.getElementById('ls').onclick=()=>say(q.q+' '+q.a.map((t,k)=>'ABC'[k]+' : '+t).join('. '));
+ app.querySelectorAll('.ans').forEach(b=>b.onclick=()=>pick(+b.dataset.k));
+ window.scrollTo({top:0,behavior:'smooth'})}
+function pick(k){const q=Q[i],ok=k===q.c;res.push(ok);bar();
+ app.querySelectorAll('.ans').forEach(b=>{const n=+b.dataset.k;b.disabled=true;if(n===q.c)b.classList.add('right');else if(n===k)b.classList.add('wrong');else b.classList.add('dim')});
+ const last=i===Q.length-1;
+ document.getElementById('after').innerHTML=`<div class="fb ${ok?'good':'bad'}"><strong>${ok?'Bravo !':'Pas tout à fait…'}</strong>${esc(q.e)}</div>
+ <div class="row" style="margin-top:12px"><button class="go" id="nx">${last?'Voir mon score':'Question suivante'}</button></div>`;
+ document.getElementById('nx').onclick=()=>{i++;last?end():ask()}}
+function end(){bar();const s=res.filter(Boolean).length,n=Q.length,v=mode==="video";
+ const again=v?"Regarde encore la vidéo et retente ta chance !":"Relis l'aventure de Lily et Téo, puis retente ta chance !";
+ const msg=s===n?"Parfait ! Tu es un vrai expert du cycle de l'eau !":s>=n*.7?"Très bien ! Tu as presque tout retenu.":s>=n*.4?(v?"Pas mal ! Revois la vidéo et réessaie.":"Pas mal ! Relis quelques chapitres et réessaie."):again;
+ const buyTxt=v?"Le livre cache encore plein de secrets : Gouttine, la goutte qui guide Lily et Téo, la nappe d'eau souterraine, la grêle… Retrouve toute l'aventure !":"Tu n'as pas encore le livre ? Retrouve toute l'aventure de Lily, Téo et Gouttine.";
+ app.innerHTML=`<section class="page end"><div class="inner"><h1>Ton score</h1><div class="score">${s} / ${n}</div><p>${msg}</p>
+ <ul class="recap">${Q.map((q,k)=>`<li><span class="m ${res[k]?'ok':'ko'}">${res[k]?'✓':'✗'}</span>${esc(q.q)}</li>`).join('')}</ul>
+ <div class="buy"><img src="img/couverture.jpg" alt="Couverture du livre"><div class="t"><p>${buyTxt}</p><a href="${AMZ}" target="_blank" rel="noopener">Voir le livre sur Amazon</a></div></div>
+ <div class="row"><button class="ghost" id="other">${v?"J'ai le livre : quiz du livre":"Quiz de la vidéo"}</button><button class="ghost" id="again">Recommencer</button></div>
+ </div></section>`;
+ document.getElementById('again').onclick=()=>go(mode);
+ document.getElementById('other').onclick=()=>go(v?"livre":"video")}
+const h=location.hash.slice(1);
+if(h==="video")go("video");else if(h==="livre")go("livre");else choose();
+}
+</script>
+<section class="cq-info"><h2>Quiz « Le cycle de l&#x27;eau » : pour les parents et les enseignants</h2>
+<p class="cq-niv">Cycles 2–3 · 7–10 ans</p><p><strong>Ce que l'enfant révise.</strong> L&#x27;évaporation, la condensation, les nuages, la pluie, la neige, la grêle, et le trajet de l&#x27;eau du ruisseau à la mer.</p>
+<p><strong>À la maison ou en classe.</strong> Le quiz est gratuit et sans inscription. Il fonctionne sur téléphone, tablette, ordinateur ou tableau numérique, et chaque réponse est expliquée.</p>
+<p class="cq-liens"><a href="/livres/cycle-de-l-eau.html">Découvrir le livre et les activités</a><a href="/quiz/">Voir tous les quiz gratuits</a><a href="/#enseignants">Pistes pour la classe</a></p></section>
+<script src="/quiz/partage.js" data-titre="Le cycle de l&#x27;eau" data-slug="cycle-de-l-eau" data-image="https://lecoindescurieux.eu/covers/B0DF5TTQTD.jpg" data-url="https://lecoindescurieux.eu/quiz/cycle-de-l-eau/" defer></script>
+<script data-goatcounter="https://lecoindescurieux.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>(function(){var L={"B0D8BVZ36F":"La Forêt des Murmures","B0FX6BSLJP":"La classification des animaux","B0DMT1QX3R":"Le corps et les 5 sens","B0DF5TTQTD":"Le cycle de l'eau","B0FX6Q8M94":"La gravité","B0DWLNX1PJ":"Mission climat","B0DCSX6PPF":"La préhistoire","B0DKJNB688":"Rome et les Romains","B0DV3SR37H":"Le tour du monde","B0D9C14T4W":"Les métiers","B0F4MWLZY4":"Contre le harcèlement","B0DLBVXS27":"Lily et Téo sauvent Noël","B0G6Z4HQQ7":"Coloriage animaux du monde","B0DJ3R165T":"Contes de la forêt","B0DS8L5WXB":"20 histoires vraies","B0FHL1MT2D":"L'Univers à la portée de tous","B0GZF3FF1W":"Les trous noirs à la portée de tous","B0GNN53Q3K":"La physique quantique à la portée de tous","B0GVYJKSJF":"Le cerveau à la portée de tous","B0FVLH7M4H":"Nouvelles mystérieuses — Tome 1","B0FVLSBX71":"Nouvelles mystérieuses — Tome 2","B0HSYJGJKV":"La gravité à la portée de tous","B0HVZ2BBCL":"Le temps à la portée de tous"};document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="amazon."]');if(!a||!window.goatcounter||!goatcounter.count)return;var h=a.href,m=h.match(/\/dp\/([A-Z0-9]{10})/),p,t;if(m){p='amazon/'+m[1];t='Amazon : '+(L[m[1]]||m[1]);}else if(/stores\/author\/B0GZL1WYBG/.test(h)){p='amazon/page-auteur-maitresse-christele';t='Amazon : page auteur Maîtresse Christèle';}else if(/stores\/author/.test(h)){p='amazon/page-auteur-christele-gierden';t='Amazon : page auteur Christèle Gierden';}else{p='amazon/recherche';t='Amazon : recherche';}var mk=(h.match(/amazon\.(com|ca)\//)||[])[1];if(mk){p+='/'+(mk=='com'?'us':'ca');t+=' ('+(mk=='com'?'États-Unis':'Canada')+')';}goatcounter.count({path:p,title:t,event:true});});})();</script>
+</body>
+</html>

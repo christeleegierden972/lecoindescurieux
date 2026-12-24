@@ -1,0 +1,18 @@
+/* Habillage commun des quiz : retour au site, partage, informations */
+.cq-haut{max-width:640px;margin:0 auto 14px;display:flex;justify-content:space-between;gap:12px;font-size:.95rem}
+.cq-haut a{display:inline-flex;align-items:center;gap:8px;min-height:40px;color:var(--ink);font-weight:700;text-decoration:none}
+.cq-haut a:hover{text-decoration:underline}
+.cq-partage{border:2px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.cq-partage p{margin:0}
+.cq-boutons{display:flex;flex-wrap:wrap;gap:10px}
+.cq-b{font:inherit;font-weight:700;font-size:1rem;display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:9px 18px;border-radius:999px;border:2px solid var(--line);background:var(--paper);color:var(--ink);text-decoration:none;cursor:pointer}
+.cq-b.wa{background:#137a4b;border-color:#137a4b;color:#fff}
+.cq-b svg{width:20px;height:20px;flex:none}
+.cq-b:hover{filter:brightness(1.06)}
+.cq-b:focus-visible,.cq-haut a:focus-visible,.cq-info a:focus-visible{outline:3px solid #e5a913;outline-offset:3px}
+.cq-info{max-width:640px;margin:36px auto 0;padding-top:22px;border-top:2px solid var(--line);font-size:1rem;color:var(--ink)}
+.cq-info h2{font-size:1.2rem;line-height:1.3;margin:0 0 10px}
+.cq-info p{margin:0 0 10px}
+.cq-niv{font-weight:700;color:var(--muted)}
+.cq-liens{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.cq-liens a{color:var(--ink);font-weight:700;padding:6px 0}

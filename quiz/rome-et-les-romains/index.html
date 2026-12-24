@@ -1,0 +1,528 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Quiz sur Rome et les Romains (CM1), gratuit</title>
+<meta name="description" content="Quiz gratuit sur la Rome antique pour les 8-11 ans : Romulus et Rémus, Alésia, la vie des Romains. En ligne, sans inscription.">
+<link rel="canonical" href="https://lecoindescurieux.eu/quiz/rome-et-les-romains/">
+<link rel="icon" type="image/png" href="/logo.png">
+<meta property="og:title" content="Quiz : Rome et les Romains"><meta property="og:description" content="Quiz gratuit sur la Rome antique pour les 8-11 ans : Romulus et Rémus, Alésia, la vie des Romains. En ligne, sans inscription."><meta property="og:image" content="https://lecoindescurieux.eu/covers/B0DKJNB688.jpg"><meta property="og:url" content="https://lecoindescurieux.eu/quiz/rome-et-les-romains/"><meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="Le coin des curieux"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/quiz/quiz.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["Quiz", "LearningResource"], "name": "Quiz : Rome et les Romains", "url": "https://lecoindescurieux.eu/quiz/rome-et-les-romains/", "description": "Quiz gratuit sur la Rome antique pour les 8-11 ans : Romulus et Rémus, Alésia, la vie des Romains. En ligne, sans inscription.", "inLanguage": "fr", "isAccessibleForFree": true, "learningResourceType": "Quiz", "about": "L'histoire de Rome, de la légende de Romulus et Rémus jusqu'à la chute de l'Empire romain d'Occident", "author": {"@type": "Person", "@id": "https://lecoindescurieux.eu/#autrice", "name": "Maîtresse Christèle"}, "educationalLevel": "Cycles 2–3 · 8–11 ans"}</script>
+</head><body>
+<nav class="cq-haut" aria-label="Le coin des curieux"><a href="/"><img src="/logo.png" alt="" width="16" height="23">Le coin des curieux</a><a href="/quiz/">Tous les quiz</a></nav>
+
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&family=Andika:wght@400;700&display=swap">
+<style>
+/* Layout : un carnet d'explorateur à une colonne — une question par page, illustration du livre en haut, réponses en grosses étiquettes */
+:root{
+  --bg:#f2e7d3;          /* sable de Rome */
+  --paper:#fffaf1;       /* papyrus */
+  --ink:#2b1d14;         /* texte */
+  --muted:#6e5a48;
+  --forest:#9a3412;      /* rouge pompéien, accent principal */
+  --sun:#e0a526;         /* or des lauriers */
+  --sky:#1f7a6b;         /* vert-turquoise du tourbillon */
+  --good:#2e8b4a; --good-bg:#dff3e3;
+  --bad:#c4532f;  --bad-bg:#fbe5dc;
+  --line:#e6d6bd;
+  --display:"Grandstander","Comic Sans MS","Trebuchet MS",system-ui,sans-serif;
+  --body:"Andika","Trebuchet MS",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1d1510;--paper:#2a1f17;--ink:#f6ece0;--muted:#c4ae96;--forest:#f0936b;--sun:#f2c14e;--sky:#5fc4b2;
+  --good:#7fd497;--good-bg:#1f3a26;--bad:#f19a7a;--bad-bg:#3d2219;--line:#4a3a2c;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1d1510;--paper:#2a1f17;--ink:#f6ece0;--muted:#c4ae96;--forest:#f0936b;--sun:#f2c14e;--sky:#5fc4b2;
+  --good:#7fd497;--good-bg:#1f3a26;--bad:#f19a7a;--bad-bg:#3d2219;--line:#4a3a2c;color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1.15rem;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 32px}
+.book{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-weight:800;color:var(--forest);font-size:1.05rem;letter-spacing:.01em}
+.brand small{display:block;font-family:var(--body);font-weight:400;color:var(--muted);font-size:.85rem}
+.leaves{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.leaf{width:20px;height:20px;background:var(--line);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);transition:background .3s}
+.leaf.ok{background:var(--sun)} .leaf.ko{background:var(--muted);opacity:.45} .leaf.now{background:var(--sky)}
+
+.page{background:var(--paper);border-radius:18px;border:2px solid var(--line);overflow:hidden;box-shadow:0 10px 30px -18px rgba(80,40,10,.45)}
+.pic{position:relative;aspect-ratio:4/3;max-width:100%;background:var(--line);overflow:hidden}
+.pic.cover{aspect-ratio:1/1.03}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.chap{position:absolute;left:12px;top:12px;background:var(--paper);color:var(--forest);font-family:var(--display);font-weight:600;font-size:.85rem;padding:4px 12px;border-radius:999px}
+.inner{padding:20px 20px 24px;display:flex;flex-direction:column;gap:16px}
+.who{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:600;color:var(--sky);font-size:1rem}
+.who .dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--paper);background:var(--sky);font-size:.95rem}
+.who.lily .dot{background:#d9708f} .who.lily{color:#c25576}
+.who.vieux .dot{background:var(--forest)} .who.vieux{color:var(--forest)}
+h1,h2{font-family:var(--display);font-weight:800;line-height:1.2;text-wrap:balance;margin:0}
+h2.q{font-size:1.45rem}
+.listen{align-self:flex-start;font:inherit;font-size:.95rem;border:2px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:4px 14px;cursor:pointer}
+.listen:hover{border-color:var(--sky);color:var(--sky)}
+.answers{display:grid;gap:10px}
+.ans{font:inherit;font-size:1.15rem;text-align:left;padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;display:flex;gap:12px;align-items:center;min-height:56px;transition:transform .12s,border-color .12s}
+.ans:hover:not(:disabled){border-color:var(--sun);transform:translateY(-2px)}
+.ans .k{flex:none;width:30px;height:30px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:.95rem;color:var(--forest)}
+.ans:disabled{cursor:default}
+.ans.right{border-color:var(--good);background:var(--good-bg)} .ans.right .k{background:var(--good);color:var(--paper)}
+.ans.wrong{border-color:var(--bad);background:var(--bad-bg)} .ans.wrong .k{background:var(--bad);color:var(--paper)}
+.ans.dim{opacity:.5}
+.fb{border-radius:14px;padding:14px 16px;border:2px dashed var(--line)}
+.fb strong{font-family:var(--display);font-size:1.15rem;display:block;margin-bottom:4px}
+.fb.good strong{color:var(--good)} .fb.bad strong{color:var(--bad)}
+.next,.go{font-family:var(--display);font-weight:800;font-size:1.2rem;border:none;border-radius:999px;padding:14px 26px;background:var(--forest);color:var(--paper);cursor:pointer;align-self:flex-end}
+.next:hover,.go:hover{filter:brightness(1.08)}
+button:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.start h1{font-size:2rem;color:var(--forest)}
+.start p{margin:0}
+.levels{display:flex;gap:8px;flex-wrap:wrap}
+.choices{display:grid;gap:12px}
+.choice{font:inherit;text-align:left;display:flex;flex-direction:column;gap:2px;padding:16px 18px;border-radius:16px;border:2px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;transition:transform .12s,border-color .12s}
+.choice:hover{border-color:var(--sun);transform:translateY(-2px)}
+.choice b{font-family:var(--display);font-weight:800;font-size:1.25rem;color:var(--forest)}
+.choice span{color:var(--muted);font-size:1rem}
+.more{border:2px dashed var(--sun);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.more p{margin:0}
+.tag{font-size:.9rem;background:var(--bg);border-radius:999px;padding:4px 12px;color:var(--muted)}
+.end h1{font-size:1.9rem;color:var(--forest)}
+.score{font-family:var(--display);font-weight:800;font-size:3.2rem;color:var(--sun);line-height:1;font-variant-numeric:tabular-nums}
+.badge{display:flex;gap:14px;align-items:center;background:var(--bg);border-radius:16px;padding:14px}
+.badge .medal{flex:none;width:64px;height:64px;border-radius:50%;background:var(--sun);display:grid;place-items:center;font-family:var(--display);font-weight:800;color:#5a3d00;font-size:1.6rem;border:4px solid var(--paper);box-shadow:0 0 0 3px var(--sun)}
+.recap{display:grid;gap:6px;font-size:1rem;margin:0;padding:0;list-style:none}
+.recap li{display:flex;gap:8px}
+.recap .m{flex:none;font-weight:700;width:22px}
+.recap .m.ok{color:var(--good)} .recap .m.ko{color:var(--bad)}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.ghost{font:inherit;font-weight:700;border:2px solid var(--forest);background:transparent;color:var(--forest);border-radius:999px;padding:12px 22px;cursor:pointer}
+.buy{display:flex;gap:16px;align-items:center;border:2px solid var(--sun);border-radius:16px;padding:14px;flex-wrap:wrap}
+.buy img{width:96px;height:auto;border-radius:8px;flex:none;box-shadow:0 6px 14px -8px rgba(0,0,0,.5)}
+.buy .t{flex:1 1 200px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.buy p{margin:0;font-size:1.05rem}
+.buy a{align-self:flex-start;font-family:var(--display);font-weight:800;text-decoration:none;background:var(--sun);color:#3d2a00;border-radius:999px;padding:10px 20px}
+.buy a:hover{filter:brightness(1.05)}
+.buy a:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+footer{font-size:.85rem;color:var(--muted);text-align:center}
+@keyframes pop{0%{transform:scale(.96);opacity:.4}100%{transform:none;opacity:1}}
+.page{animation:pop .25s ease-out}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:420px){h2.q{font-size:1.25rem}.inner{padding:16px}}
+</style>
+
+<div class="book">
+  <header class="top">
+    <div class="brand">Lily et Téo<small>L'Histoire de Rome et les Romains</small></div>
+    <div class="leaves" id="leaves" aria-label="Progression"></div>
+  </header>
+  <main id="app"></main>
+  <footer>Quiz du livre « Lily et Téo, L'Histoire de Rome et les Romains » · Maîtresse Christèle</footer>
+</div>
+
+<script>
+const IMG = {"musee": "m/a1.jpg", "vieux": "m/a2.jpg", "panier": "m/a3.jpg", "tarquin": "m/a4.jpg", "forum": "m/a5.jpg", "camp": "m/a6.jpg", "elephants": "m/a7.jpg", "zama": "m/a8.jpg", "vercingetorix": "m/a9.jpg", "rubicon": "m/a10.jpg", "triomphe": "m/a11.jpg", "senateurs": "m/a12.jpg", "actium": "m/a13.jpg", "auguste": "m/a14.jpg", "pontdugard": "m/a15.jpg", "thermes": "m/a16.jpg", "colisee": "m/a17.jpg", "gladiateurs": "m/a18.jpg", "huns": "m/a19.jpg", "present": "m/a20.jpg", "ecole": "m/a21.jpg", "retour": "m/a22.jpg", "couverture": "m/a23.jpg"};
+const WHO = {lily:["Lily","L"],teo:["Téo","T"],vieux:["Le vieil homme","V"]};
+const ALL = [
+ {
+  "v": 1,
+  "b": 0,
+  "ch": "La fondation de Rome",
+  "img": "musee",
+  "who": "lily",
+  "q": "Selon la légende, quel animal a sauvé Romulus et Rémus ?",
+  "a": [
+   "Une louve",
+   "Une ourse",
+   "Un aigle"
+  ],
+  "e": "Une louve a recueilli les deux bébés et les a nourris. Plus tard, Romulus a fondé Rome."
+ },
+ {
+  "v": 0,
+  "b": 1,
+  "ch": "La fondation de Rome",
+  "img": "panier",
+  "who": "vieux",
+  "q": "Où la servante a-t-elle déposé les jumeaux pour les sauver ?",
+  "a": [
+   "Dans un panier sur le fleuve",
+   "Dans une grotte de la montagne",
+   "Dans un grand coffre en bois"
+  ],
+  "e": "La servante a eu pitié des bébés : elle les a déposés dans un panier qui a dérivé sur le Tibre jusqu'au pied des 7 collines. Là, une louve les a recueillis."
+ },
+ {
+  "v": 0,
+  "b": 1,
+  "ch": "La fondation de Rome",
+  "img": "vieux",
+  "who": "teo",
+  "q": "Selon la légende, qui est le premier roi de Rome ?",
+  "a": [
+   "Romulus",
+   "Rémus",
+   "Jules César"
+  ],
+  "e": "Romulus et Rémus n'étaient pas d'accord sur la colline où construire la ville. Romulus est devenu le seul premier roi de Rome, en 754 avant Jésus-Christ selon le livre."
+ },
+ {
+  "v": 1,
+  "b": 0,
+  "ch": "La naissance de la République",
+  "img": "tarquin",
+  "who": "lily",
+  "q": "Que s'est-il passé à Rome en 509 avant Jésus-Christ ?",
+  "a": [
+   "Les Romains ont chassé leur dernier roi",
+   "Rome a été construite",
+   "Les Romains ont découvert l'Amérique"
+  ],
+  "e": "Les Romains ont chassé leur dernier roi. C'est la naissance de la République : le peuple a son mot à dire."
+ },
+ {
+  "v": 0,
+  "b": 1,
+  "ch": "La naissance de la République",
+  "img": "tarquin",
+  "who": "vieux",
+  "q": "Comment s'appelait le dernier roi de Rome, chassé par le peuple ?",
+  "a": [
+   "Tarquin le Superbe",
+   "Romulus le Grand",
+   "Auguste le Sage"
+  ],
+  "e": "Tarquin le Superbe était un roi cruel qui ne se souciait pas de son peuple. Les Romains l'ont chassé en 509 avant Jésus-Christ et ont décidé de ne plus jamais avoir de roi."
+ },
+ {
+  "v": 1,
+  "b": 1,
+  "ch": "La naissance de la République",
+  "img": "forum",
+  "who": "teo",
+  "q": "Dans la République romaine, combien de consuls les citoyens élisent-ils chaque année ?",
+  "a": [
+   "Deux",
+   "Un seul",
+   "Dix"
+  ],
+  "e": "Chaque année, les citoyens élisent deux consuls pour gouverner. Le Sénat les conseille."
+ },
+ {
+  "v": 1,
+  "b": 0,
+  "ch": "Les guerres Puniques",
+  "img": "elephants",
+  "who": "lily",
+  "q": "Avec quels animaux Hannibal a-t-il traversé les Alpes ?",
+  "a": [
+   "Des éléphants",
+   "Des chameaux",
+   "Des lions"
+  ],
+  "e": "Hannibal, le grand ennemi de Rome, a traversé les montagnes des Alpes avec des éléphants de guerre ! Personne ne pensait que c'était possible."
+ },
+ {
+  "v": 0,
+  "b": 1,
+  "ch": "Les guerres Puniques",
+  "img": "camp",
+  "who": "teo",
+  "q": "Carthage, la grande rivale de Rome, se trouvait dans quel pays d'aujourd'hui ?",
+  "a": [
+   "La Tunisie",
+   "L'Espagne",
+   "L'Égypte"
+  ],
+  "e": "Carthage était une ville très puissante d'Afrique du Nord, là où se trouve la Tunisie aujourd'hui. Rome et Carthage se sont battues pour dominer la Méditerranée."
+ },
+ {
+  "v": 0,
+  "b": 1,
+  "ch": "Les guerres Puniques",
+  "img": "elephants",
+  "who": "vieux",
+  "q": "Quel général romain a vaincu Hannibal à la bataille de Zama ?",
+  "a": [
+   "Scipion l'Africain",
+   "Jules César",
+   "Pompée"
+  ],
+  "e": "Scipion l'Africain a eu une idée de génie : attaquer Carthage en Afrique. Hannibal a dû rentrer défendre sa ville, et il a été vaincu à Zama en 202 avant Jésus-Christ."
+ },
+ {
+  "v": 1,
+  "b": 1,
+  "ch": "Jules César le conquérant",
+  "img": "vercingetorix",
+  "who": "teo",
+  "q": "Jules César a conquis la Gaule. Comment appelle-t-on ce pays aujourd'hui ?",
+  "a": [
+   "La France",
+   "L'Italie",
+   "L'Angleterre"
+  ],
+  "e": "La Gaule, c'est l'ancien nom de notre France. Jules César l'a conquise après des années de batailles."
+ },
+ {
+  "v": 1,
+  "b": 1,
+  "ch": "Jules César le conquérant",
+  "img": "vercingetorix",
+  "who": "lily",
+  "q": "Quel chef gaulois a dû se rendre à Jules César ?",
+  "a": [
+   "Vercingétorix",
+   "Astérix",
+   "Charlemagne"
+  ],
+  "e": "Vercingétorix était un jeune chef gaulois courageux. Encerclé dans la ville d'Alésia, il s'est rendu à César pour sauver son peuple, en 52 avant Jésus-Christ."
+ },
+ {
+  "v": 0,
+  "b": 1,
+  "ch": "Le passage du Rubicon",
+  "img": "rubicon",
+  "who": "vieux",
+  "q": "Que veut dire « Alea jacta est », la phrase célèbre de César ?",
+  "a": [
+   "Les dés sont jetés",
+   "Je suis venu, j'ai vu",
+   "Vive Rome !"
+  ],
+  "e": "En traversant le Rubicon, César savait qu'il ne pourrait plus faire marche arrière : les dés étaient jetés. Ce fut le début de la guerre civile."
+ },
+ {
+  "v": 1,
+  "b": 0,
+  "ch": "César, maître de Rome",
+  "img": "senateurs",
+  "who": "teo",
+  "q": "Pourquoi des sénateurs ont-ils tué César ?",
+  "a": [
+   "Il était devenu trop puissant",
+   "Il avait perdu une bataille",
+   "Il voulait quitter Rome"
+  ],
+  "e": "César était devenu le maître de Rome, beaucoup trop puissant. Alors, des sénateurs l'ont tué. Dans le livre, tu découvriras pourquoi son pouvoir leur faisait si peur !"
+ },
+ {
+  "v": 0,
+  "b": 1,
+  "ch": "César dictateur de Rome",
+  "img": "senateurs",
+  "who": "lily",
+  "q": "Quel ami proche de César a participé au complot contre lui ?",
+  "a": [
+   "Brutus",
+   "Auguste",
+   "Scipion"
+  ],
+  "e": "Brutus était l'un des amis proches de César, mais il voulait que Rome reste une république. César a été assassiné aux Ides de mars, le 15 mars 44 avant Jésus-Christ."
+ },
+ {
+  "v": 0,
+  "b": 1,
+  "ch": "Octavien contre Marc-Antoine",
+  "img": "actium",
+  "who": "teo",
+  "q": "Comment s'est déroulée la bataille d'Actium ?",
+  "a": [
+   "Sur l'eau, avec des bateaux",
+   "Dans les montagnes",
+   "Dans une arène"
+  ],
+  "e": "C'était une bataille navale ! Les petits navires rapides d'Octavien ont battu la grosse flotte de Marc-Antoine et de la reine Cléopâtre."
+ },
+ {
+  "v": 1,
+  "b": 1,
+  "ch": "Le premier empereur",
+  "img": "auguste",
+  "who": "vieux",
+  "q": "Après César, que devient Rome ?",
+  "a": [
+   "Un immense empire",
+   "Un petit village",
+   "Une île"
+  ],
+  "e": "Octavien, le neveu de César, prend le nom d'Auguste et devient le premier empereur romain, en 27 avant Jésus-Christ. C'est le début de l'Empire romain."
+ },
+ {
+  "v": 0,
+  "b": 1,
+  "ch": "La Pax Romana",
+  "img": "pontdugard",
+  "who": "lily",
+  "q": "Que veut dire « Pax Romana » ?",
+  "a": [
+   "La paix romaine",
+   "La pâte romaine",
+   "Le pain des Romains"
+  ],
+  "e": "Sous l'empereur Auguste commence une longue période de paix de plus de 200 ans. Les Romains construisent des routes, des villes et des aqueducs, comme le pont du Gard près de Nîmes."
+ },
+ {
+  "v": 0,
+  "b": 1,
+  "ch": "La Pax Romana",
+  "img": "thermes",
+  "who": "teo",
+  "q": "Dans les thermes, comment s'appelle la salle du bain froid ?",
+  "a": [
+   "Le frigidarium",
+   "Le caldarium",
+   "Le Colisée"
+  ],
+  "e": "Brrr ! Le frigidarium, c'est le bain froid. Le tepidarium est tiède et le caldarium est chaud."
+ },
+ {
+  "v": 0,
+  "b": 1,
+  "ch": "La Pax Romana",
+  "img": "colisee",
+  "who": "lily",
+  "q": "Combien de spectateurs le Colisée pouvait-il accueillir ?",
+  "a": [
+   "80 000",
+   "800",
+   "8"
+  ],
+  "e": "Le Colisée est aussi haut qu'un immeuble de 15 étages et peut accueillir 80 000 personnes. On y regardait des combats de gladiateurs."
+ },
+ {
+  "v": 0,
+  "b": 1,
+  "ch": "Les invasions barbares",
+  "img": "huns",
+  "who": "vieux",
+  "q": "Comment s'appelait le redoutable chef des Huns ?",
+  "a": [
+   "Attila",
+   "Odoacre",
+   "Vercingétorix"
+  ],
+  "e": "Attila était craint dans toute l'Europe. Ses guerriers étaient si rapides à cheval que l'on ne savait jamais où ils allaient attaquer."
+ },
+ {
+  "v": 0,
+  "b": 1,
+  "ch": "L'héritage de Rome",
+  "img": "ecole",
+  "who": "teo",
+  "q": "De quelle langue des Romains vient notre français ?",
+  "a": [
+   "Le latin",
+   "Le grec",
+   "L'anglais"
+  ],
+  "e": "Les Romains parlaient latin. Le français, l'italien, l'espagnol et le portugais viennent du latin : on parle un peu latin sans le savoir !"
+ },
+ {
+  "v": 0,
+  "b": 1,
+  "ch": "L'héritage de Rome",
+  "img": "present",
+  "who": "lily",
+  "q": "À la fin du livre, qui est vraiment le mystérieux vieil homme ?",
+  "a": [
+   "Rome elle-même",
+   "Jules César",
+   "Le gardien du musée"
+  ],
+  "e": "« Je suis Rome », dit-il avant de disparaître. Il est l'esprit de Rome, qui transmet son histoire à travers le temps."
+ }
+];
+const VQ = ALL.filter(q=>q.v), BQ = ALL.filter(q=>q.b);
+const GOOD=["Bravo, petit historien !","Super, tu as l'œil !","Exactement !","Bien joué !","Ave, champion !","Tu as tout compris !"];
+const BAD=["Presque !","Pas tout à fait…","Oups, essaie de t'en souvenir !"];
+const app=document.getElementById('app'), leavesEl=document.getElementById('leaves');
+let i=0,res=[],mode='livre',QS=BQ,started=false;
+
+function shuffle(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+function speak(t){try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';u.rate=.92;
+  const v=s.getVoices().find(v=>v.lang&&v.lang.startsWith('fr'));if(v)u.voice=v;s.speak(u)}catch(e){}}
+function leaves(){if(!started){leavesEl.innerHTML='';return}
+  leavesEl.innerHTML=QS.map((_,k)=>`<span class="leaf ${res[k]===true?'ok':res[k]===false?'ko':''} ${k===i&&res.length<QS.length?'now':''}"></span>`).join('')}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+function start(){
+  started=false;res=[];i=0;leaves();
+  app.innerHTML=`<section class="page start">
+   <div class="pic cover"><img src="${IMG.couverture}" alt="Couverture du livre Lily et Téo, L'Histoire de Rome et les Romains"></div>
+   <div class="inner">
+    <h1>Voyage au temps des Romains !</h1>
+    <p>Ave, petit curieux ! Comment as-tu découvert l'histoire de Rome avec Lily et Téo ?</p>
+    <div class="choices">
+     <button class="choice" id="cv"><b>🎬 J'ai regardé la vidéo</b><span>Le quiz de la vidéo de Lily · ${VQ.length} questions</span></button>
+     <button class="choice" id="cl"><b>📖 J'ai lu le livre</b><span>Le grand quiz du livre · ${BQ.length} questions</span></button>
+    </div>
+   </div></section>`;
+  document.getElementById('cv').onclick=()=>begin('video');
+  document.getElementById('cl').onclick=()=>begin('livre');
+}
+function begin(m){mode=m;QS=m==='video'?VQ:BQ;res=[];i=0;started=true;show()}
+
+function show(){
+  leaves();
+  const it=QS[i], ans=shuffle(it.a.map((t,k)=>({t,ok:k===0}))), w=WHO[it.who];
+  app.innerHTML=`<section class="page">
+   <div class="pic"><img src="${IMG[it.img]}" alt=""><span class="chap">${esc(mode==='video'?'La vidéo de Lily · Rome':it.ch)}</span></div>
+   <div class="inner">
+    <div class="who ${it.who}"><span class="dot">${w[1]}</span>${w[0]} te demande · question ${i+1} sur ${QS.length}</div>
+    <h2 class="q">${esc(it.q)}</h2>
+    <button class="listen" id="listen">🔊 Écouter la question</button>
+    <div class="answers">${ans.map((a,k)=>`<button class="ans" data-ok="${a.ok}"><span class="k">${'ABC'[k]}</span><span>${esc(a.t)}</span></button>`).join('')}</div>
+    <div id="after"></div>
+   </div></section>`;
+  document.getElementById('listen').onclick=()=>speak(it.q+' '+ans.map((a,k)=>'ABC'[k]+' : '+a.t).join('. '));
+  app.querySelectorAll('.ans').forEach(b=>b.onclick=()=>pick(b,it));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function pick(b,it){
+  try{speechSynthesis.cancel()}catch(e){}
+  const ok=b.dataset.ok==='true';res[i]=ok;
+  app.querySelectorAll('.ans').forEach(x=>{x.disabled=true;
+    if(x.dataset.ok==='true')x.classList.add('right');else if(x===b)x.classList.add('wrong');else x.classList.add('dim')});
+  const t=ok?GOOD[Math.floor(Math.random()*GOOD.length)]:BAD[Math.floor(Math.random()*BAD.length)];
+  document.getElementById('after').innerHTML=`<div class="fb ${ok?'good':'bad'}"><strong>${t}</strong>${ok?'':`La bonne réponse : ${esc(it.a[0])}. `}${esc(it.e)}</div>
+    <div class="row" style="margin-top:14px"><button class="next" id="next">${i<QS.length-1?'Question suivante':'Voir mon score'}</button></div>`;
+  leaves();
+  const n=document.getElementById('next');n.focus({preventScroll:true});
+  n.onclick=()=>{i++; i<QS.length?show():end()};
+}
+
+function end(){
+  const s=res.filter(Boolean).length, n=QS.length, V=mode==='video';
+  const [title,msg]= s===n?["Grand historien !",V?"Lily est fière de toi : tu as tout retenu de la vidéo !":"Le vieil homme est fier de toi : tu connais toute l'histoire de Rome."]
+    : s>=n*0.7?["Consul de l'histoire !",V?"Tu as très bien écouté Lily. Encore un petit effort pour tout savoir !":"Tu as très bien suivi le voyage. Encore un petit effort pour tout savoir !"]
+    : s>=n*0.4?["Jeune Romain",V?"Revois la vidéo de Lily, puis rejoue pour gagner plus d'étoiles.":"Relis l'aventure de Lily et Téo, puis rejoue pour gagner plus d'étoiles."]
+    : ["Apprenti historien",V?"Chaque historien commence quelque part ! Revois la vidéo et retente ta chance.":"Chaque historien commence quelque part ! Relis le livre et retente ta chance."];
+  leaves();
+  app.innerHTML=`<section class="page end">
+   <div class="pic"><img src="${IMG.retour}" alt="Lily et Téo de retour au musée avec leurs camarades"></div>
+   <div class="inner">
+    <h1>${title}</h1>
+    <div class="badge"><div class="medal">${s}</div><div><div class="score">${s} / ${n}</div>${msg}</div></div>
+    <ul class="recap">${QS.map((q,k)=>`<li><span class="m ${res[k]?'ok':'ko'}">${res[k]?'✓':'✗'}</span><span>${esc(q.q)}</span></li>`).join('')}</ul>
+    ${V?`<div class="more"><p><strong>Tu veux aller plus loin ?</strong> Sais-tu ce qu'est le frigidarium, qui était Attila, ou qui se cache derrière le mystérieux vieil homme ? Lily et Téo t'emmènent bien plus loin dans leur livre, jusqu'à la chute de l'Empire romain, avec un grand quiz de ${BQ.length} questions.</p><button class="ghost" id="tolivre" style="align-self:flex-start">📖 Essayer le grand quiz du livre</button></div>`:''}
+    <div class="buy"><img src="${IMG.couverture}" alt="Couverture du livre"><div class="t">
+      <p><strong>Retrouve tout le voyage de Lily et Téo</strong> dans le livre « L'Histoire de Rome et les Romains », disponible sur Amazon.</p>
+      <a href="https://www.amazon.fr/dp/B0DKJNB688" target="_blank" rel="noopener">Découvrir le livre sur Amazon</a></div></div>
+    <div class="row"><button class="ghost" id="again">Rejouer</button></div>
+   </div></section>`;
+  document.getElementById('again').onclick=start;
+  const tl=document.getElementById('tolivre'); if(tl) tl.onclick=()=>begin('livre');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+start();
+</script>
+
+<section class="cq-info"><h2>Quiz « Rome et les Romains » : pour les parents et les enseignants</h2>
+<p class="cq-niv">Cycles 2–3 · 8–11 ans</p><p><strong>Ce que l'enfant révise.</strong> L&#x27;histoire de Rome, de la légende de Romulus et Rémus jusqu&#x27;à la chute de l&#x27;Empire romain d&#x27;Occident.</p>
+<p><strong>À la maison ou en classe.</strong> Le quiz est gratuit et sans inscription. Il fonctionne sur téléphone, tablette, ordinateur ou tableau numérique, et chaque réponse est expliquée.</p>
+<p class="cq-liens"><a href="/livres/rome-et-les-romains.html">Découvrir le livre et les activités</a><a href="/quiz/">Voir tous les quiz gratuits</a><a href="/#enseignants">Pistes pour la classe</a></p></section>
+<script src="/quiz/partage.js" data-titre="Rome et les Romains" data-slug="rome-et-les-romains" data-image="https://lecoindescurieux.eu/covers/B0DKJNB688.jpg" data-url="https://lecoindescurieux.eu/quiz/rome-et-les-romains/" defer></script>
+<script data-goatcounter="https://lecoindescurieux.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>(function(){var L={"B0D8BVZ36F":"La Forêt des Murmures","B0FX6BSLJP":"La classification des animaux","B0DMT1QX3R":"Le corps et les 5 sens","B0DF5TTQTD":"Le cycle de l'eau","B0FX6Q8M94":"La gravité","B0DWLNX1PJ":"Mission climat","B0DCSX6PPF":"La préhistoire","B0DKJNB688":"Rome et les Romains","B0DV3SR37H":"Le tour du monde","B0D9C14T4W":"Les métiers","B0F4MWLZY4":"Contre le harcèlement","B0DLBVXS27":"Lily et Téo sauvent Noël","B0G6Z4HQQ7":"Coloriage animaux du monde","B0DJ3R165T":"Contes de la forêt","B0DS8L5WXB":"20 histoires vraies","B0FHL1MT2D":"L'Univers à la portée de tous","B0GZF3FF1W":"Les trous noirs à la portée de tous","B0GNN53Q3K":"La physique quantique à la portée de tous","B0GVYJKSJF":"Le cerveau à la portée de tous","B0FVLH7M4H":"Nouvelles mystérieuses — Tome 1","B0FVLSBX71":"Nouvelles mystérieuses — Tome 2","B0HSYJGJKV":"La gravité à la portée de tous","B0HVZ2BBCL":"Le temps à la portée de tous"};document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="amazon."]');if(!a||!window.goatcounter||!goatcounter.count)return;var h=a.href,m=h.match(/\/dp\/([A-Z0-9]{10})/),p,t;if(m){p='amazon/'+m[1];t='Amazon : '+(L[m[1]]||m[1]);}else if(/stores\/author\/B0GZL1WYBG/.test(h)){p='amazon/page-auteur-maitresse-christele';t='Amazon : page auteur Maîtresse Christèle';}else if(/stores\/author/.test(h)){p='amazon/page-auteur-christele-gierden';t='Amazon : page auteur Christèle Gierden';}else{p='amazon/recherche';t='Amazon : recherche';}var mk=(h.match(/amazon\.(com|ca)\//)||[])[1];if(mk){p+='/'+(mk=='com'?'us':'ca');t+=' ('+(mk=='com'?'États-Unis':'Canada')+')';}goatcounter.count({path:p,title:t,event:true});});})();</script>
+</body></html>

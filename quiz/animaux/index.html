@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&family=Andika:wght@400;700&display=swap">
+<style>
+/* VOICE : joyeux, simple, pour les 6-10 ans
+   IDEA : le carnet d'explorateur de Téo — une page par question
+   PICTURE : l'illustration du livre en haut de chaque page
+   COLOUR and TYPE : vert jungle, or du soleil, turquoise de l'océan ; Grandstander + Andika
+   LAYOUT : une colonne, grosses étiquettes de réponse */
+:root{
+  --bg:#e7f0dc;--paper:#fffdf6;--ink:#1f2a1a;--muted:#5d6b52;
+  --forest:#2f6b2f;--sun:#e0a526;--sky:#1d8a96;
+  --good:#2e8b4a;--good-bg:#dff3e3;--bad:#c4532f;--bad-bg:#fbe5dc;--line:#d6e2c6;
+  --display:"Grandstander","Comic Sans MS","Trebuchet MS",system-ui,sans-serif;
+  --body:"Andika","Trebuchet MS",system-ui,sans-serif;color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12190f;--paper:#1c2618;--ink:#eef4e6;--muted:#a9b89c;--forest:#8fd18a;--sun:#f2c14e;--sky:#5fc4cf;
+  --good:#7fd497;--good-bg:#1f3a26;--bad:#f19a7a;--bad-bg:#3d2219;--line:#33432b;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12190f;--paper:#1c2618;--ink:#eef4e6;--muted:#a9b89c;--forest:#8fd18a;--sun:#f2c14e;--sky:#5fc4cf;
+  --good:#7fd497;--good-bg:#1f3a26;--bad:#f19a7a;--bad-bg:#3d2219;--line:#33432b;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1.15rem;line-height:1.5;overflow-x:clip;
+  padding:max(20px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(32px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.book{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-weight:800;color:var(--forest);font-size:1.05rem}
+.brand small{display:block;font-family:var(--body);font-weight:400;color:var(--muted);font-size:.85rem}
+.leaves{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.leaf{width:18px;height:18px;background:var(--line);border-radius:0 70% 0 70%;transition:background .3s}
+.leaf.ok{background:var(--forest)} .leaf.ko{background:var(--muted);opacity:.45} .leaf.now{background:var(--sun)}
+.page{background:var(--paper);border-radius:18px;border:2px solid var(--line);overflow:hidden;box-shadow:0 10px 30px -18px rgba(30,60,20,.45);animation:pop .25s ease-out}
+.pic{position:relative;aspect-ratio:4/3;background:var(--line);overflow:hidden}
+.pic.cover{aspect-ratio:1/1}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.chap{position:absolute;left:12px;top:12px;background:var(--paper);color:var(--forest);font-family:var(--display);font-weight:600;font-size:.85rem;padding:4px 12px;border-radius:999px}
+.inner{padding:20px 20px 24px;display:flex;flex-direction:column;gap:16px}
+.who{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:600;color:var(--sky);font-size:1rem}
+.who .dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--sky);font-size:.95rem}
+.who.lily .dot{background:#d9708f} .who.lily{color:#c25576}
+h1,h2{font-family:var(--display);font-weight:800;line-height:1.2;text-wrap:balance;margin:0}
+h2.q{font-size:1.45rem}
+.answers{display:grid;gap:10px}
+.ans{font:inherit;font-size:1.15rem;text-align:left;padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;display:flex;gap:12px;align-items:center;min-height:56px;transition:transform .12s,border-color .12s}
+.ans:hover:not(:disabled){border-color:var(--sun);transform:translateY(-2px)}
+.ans .k{flex:none;width:30px;height:30px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:.95rem;color:var(--forest)}
+.ans:disabled{cursor:default}
+.ans.right{border-color:var(--good);background:var(--good-bg)} .ans.right .k{background:var(--good);color:#fff}
+.ans.wrong{border-color:var(--bad);background:var(--bad-bg)} .ans.wrong .k{background:var(--bad);color:#fff}
+.ans.dim{opacity:.5}
+.fb{border-radius:14px;padding:14px 16px;border:2px dashed var(--line)}
+.fb strong{font-family:var(--display);font-size:1.15rem;display:block;margin-bottom:4px}
+.fb.good strong{color:var(--good)} .fb.bad strong{color:var(--bad)}
+.next{font-family:var(--display);font-weight:800;font-size:1.2rem;border:none;border-radius:999px;padding:14px 26px;background:var(--forest);color:var(--paper);cursor:pointer;align-self:flex-end;min-height:48px}
+.next:hover{filter:brightness(1.08)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.start h1{font-size:2rem;color:var(--forest)}
+.start p{margin:0}
+.choices{display:grid;gap:12px}
+.choice{font:inherit;text-align:left;display:flex;flex-direction:column;gap:2px;padding:16px 18px;border-radius:16px;border:2px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;transition:transform .12s,border-color .12s}
+.choice:hover{border-color:var(--sun);transform:translateY(-2px)}
+.choice b{font-family:var(--display);font-weight:800;font-size:1.25rem;color:var(--forest)}
+.choice span{color:var(--muted);font-size:1rem}
+.more{border:2px dashed var(--sun);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.more p{margin:0}
+.end h1{font-size:1.9rem;color:var(--forest)}
+.score{flex:none;white-space:nowrap;font-family:var(--display);font-weight:800;font-size:clamp(2.2rem,9vw,3rem);color:var(--sun);line-height:1;font-variant-numeric:tabular-nums}
+.badge{display:flex;gap:14px;align-items:center;background:var(--bg);border-radius:16px;padding:14px}
+.recap{display:grid;gap:6px;font-size:1rem;margin:0;padding:0;list-style:none}
+.recap li{display:flex;gap:8px}
+.recap .m{flex:none;font-weight:700;width:22px}
+.recap .m.ok{color:var(--good)} .recap .m.ko{color:var(--bad)}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.ghost{font:inherit;font-weight:700;border:2px solid var(--forest);background:transparent;color:var(--forest);border-radius:999px;padding:12px 22px;cursor:pointer;min-height:48px}
+.buy{display:flex;gap:16px;align-items:center;border:2px solid var(--sun);border-radius:16px;padding:14px;flex-wrap:wrap}
+.buy img{width:96px;height:auto;border-radius:8px;flex:none;box-shadow:0 6px 14px -8px rgba(0,0,0,.5)}
+.buy .t{flex:1 1 200px;display:flex;flex-direction:column;gap:10px}
+.buy p{margin:0;font-size:1.05rem}
+.buy a{align-self:flex-start;font-family:var(--display);font-weight:800;text-decoration:none;background:var(--sun);color:#3d2a00;border-radius:999px;padding:10px 20px}
+footer{font-size:.85rem;color:var(--muted);text-align:center}
+@keyframes pop{0%{transform:scale(.96);opacity:.4}100%{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:420px){h2.q{font-size:1.25rem}.inner{padding:16px}.start h1{font-size:1.6rem}}
+</style><title>Quiz sur les animaux et leur classification, gratuit</title>
+<meta name="description" content="Quiz gratuit sur la classification des animaux : poissons, insectes, reptiles, oiseaux, mammifères. En ligne, sans inscription, avec Lily et Téo.">
+<link rel="canonical" href="https://lecoindescurieux.eu/quiz/animaux/">
+<link rel="icon" type="image/png" href="/logo.png">
+<meta property="og:title" content="Quiz : La Grande Légende des Animaux"><meta property="og:description" content="Quiz gratuit sur la classification des animaux : poissons, insectes, reptiles, oiseaux, mammifères. En ligne, sans inscription, avec Lily et Téo."><meta property="og:image" content="https://lecoindescurieux.eu/covers/B0FX6BSLJP.jpg"><meta property="og:url" content="https://lecoindescurieux.eu/quiz/animaux/"><meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="Le coin des curieux"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/quiz/quiz.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["Quiz", "LearningResource"], "name": "Quiz : La Grande Légende des Animaux", "url": "https://lecoindescurieux.eu/quiz/animaux/", "description": "Quiz gratuit sur la classification des animaux : poissons, insectes, reptiles, oiseaux, mammifères. En ligne, sans inscription, avec Lily et Téo.", "inLanguage": "fr", "isAccessibleForFree": true, "learningResourceType": "Quiz", "about": "Les grandes familles d'animaux : poissons, insectes, reptiles, oiseaux et mammifères", "author": {"@type": "Person", "@id": "https://lecoindescurieux.eu/#autrice", "name": "Maîtresse Christèle"}}</script>
+</head><body>
+<nav class="cq-haut" aria-label="Le coin des curieux"><a href="/"><img src="/logo.png" alt="" width="16" height="23">Le coin des curieux</a><a href="/quiz/">Tous les quiz</a></nav>
+
+<div class="book">
+  <header class="top">
+    <div class="brand">Lily et Téo<small>La Grande Légende des Animaux</small></div>
+    <div class="leaves" id="leaves" aria-label="Progression"></div>
+  </header>
+  <main id="app"></main>
+  <footer>Quiz du livre « Lily et Téo, La Grande Légende des Animaux » · Maîtresse Christèle</footer>
+</div>
+<script>
+{
+const IMG = {"livre": "m/a1.jpg", "poissons": "m/a2.jpg", "large": "m/a3.jpg", "tourbillon": "m/a4.jpg", "libellule": "m/a5.jpg", "sol": "m/a6.jpg", "insectes": "m/a7.jpg", "desert": "m/a8.jpg", "oasis": "m/a9.jpg", "aigle": "m/a10.jpg", "oiseaux": "m/a11.jpg", "carnet": "m/a12.jpg", "savane": "m/a13.jpg", "cetaces": "m/a14.jpg", "grandmonde": "m/a15.jpg", "cabane": "m/a16.jpg", "couverture": "m/a17.jpg"};
+const WHO = {teo:["Téo","T"], lily:["Lily","L"]};
+const ALL = [{"v": 1, "b": 0, "img": "livre", "q": "Dans combien de mondes le livre magique emmène-t-il Lily et Téo ?", "a": ["5", "3", "10"], "e": "Le livre magique les emmène dans 5 mondes : les poissons, les insectes, les reptiles, les oiseaux et les mammifères."}, {"v": 1, "b": 0, "img": "poissons", "q": "Grâce à quoi les poissons respirent-ils sous l'eau ?", "a": ["Leurs branchies", "Leurs poumons", "Leurs nageoires"], "e": "Les branchies captent l'oxygène qui est dans l'eau. Les nageoires, elles, servent à nager."}, {"v": 1, "b": 0, "img": "libellule", "q": "Combien de pattes ont les insectes ?", "a": ["6", "8", "4"], "e": "Tous les insectes ont 6 pattes. L'araignée en a 8 : ce n'est pas un insecte !"}, {"v": 1, "b": 0, "img": "insectes", "q": "Que font les insectes, comme les abeilles, pour les fleurs ?", "a": ["Ils les pollinisent", "Ils les arrosent", "Ils les plantent"], "e": "En allant de fleur en fleur, les abeilles transportent le pollen : c'est la pollinisation. Elle permet aux plantes de se reproduire."}, {"v": 1, "b": 0, "img": "desert", "q": "Pourquoi les lézards se mettent-ils au soleil ?", "a": ["Ils ont le sang froid et ont besoin de chaleur", "Ils veulent bronzer", "Ils ont peur de l'ombre"], "e": "Le corps des reptiles ne produit pas de chaleur. Ils se chauffent au soleil pour avoir de l'énergie et digérer."}, {"v": 1, "b": 0, "img": "oasis", "q": "Lequel de ces animaux est un reptile ?", "a": ["Le crocodile", "La grenouille", "Le dauphin"], "e": "Le crocodile a des écailles et pond des œufs : c'est un reptile. La grenouille est un amphibien et le dauphin est un mammifère."}, {"v": 1, "b": 0, "img": "aigle", "q": "À quoi reconnaît-on un oiseau ?", "a": ["À ses plumes et à son bec", "À ses écailles", "À ses six pattes"], "e": "Les oiseaux ont des plumes, un bec, des ailes et deux pattes. Et ils pondent des œufs !"}, {"v": 1, "b": 0, "img": "savane", "q": "Comment les mamans mammifères nourrissent-elles leurs petits ?", "a": ["Avec leur lait", "Avec des graines", "Avec des insectes"], "e": "Les mammifères sont les seuls animaux à nourrir leurs petits avec leur lait. Ils ont aussi des poils."}, {"v": 1, "b": 0, "img": "cetaces", "q": "La baleine est-elle un poisson ?", "a": ["Non, c'est un mammifère", "Oui, c'est un poisson", "Non, c'est un reptile"], "e": "La baleine respire l'air avec des poumons, par son évent sur le haut de la tête, et nourrit son bébé avec son lait : c'est un mammifère !"}, {"v": 1, "b": 0, "img": "grandmonde", "q": "Pourquoi chaque animal est-il important ?", "a": ["Les animaux s'aident tous : ensemble, ils gardent la nature en équilibre", "Parce qu'il est le plus fort", "Il ne l'est pas, un seul animal suffit"], "e": "Les insectes pollinisent, les oiseaux dispersent les graines, les mammifères creusent des abris… Si un seul disparaît, tous les autres sont en danger."}, {"v": 0, "b": 1, "ch": "Le livre magique", "img": "cabane", "who": "lily", "q": "Où Lily et Téo trouvent-ils le livre magique ?", "a": ["Sous une planche de leur cabane", "À la bibliothèque", "Dans le grenier de Téo"], "e": "Une planche fendue du sol de leur cabane cachait un très vieux livre en cuir épais."}, {"v": 0, "b": 1, "ch": "Le livre magique", "img": "tourbillon", "who": "teo", "q": "Comment s'appelle le génie qui sort du livre ?", "a": ["Fantanimal", "Animagic", "Génimal"], "e": "Le puissant génie Fantanimal apparaît dans un tourbillon d'étoiles et de paillettes, et raconte la Grande Légende des Animaux."}, {"v": 0, "b": 1, "ch": "Le monde des poissons", "img": "poissons", "who": "lily", "q": "Sur le dos de quel poisson Lily et Téo voyagent-ils ?", "a": ["Coral, un poisson perroquet", "Un requin", "Une raie manta"], "e": "Coral, le gros poisson perroquet, leur fait visiter les récifs de corail."}, {"v": 0, "b": 1, "ch": "Le monde des poissons", "img": "large", "who": "teo", "q": "Quel poisson porte une sorte d'épée ?", "a": ["L'espadon", "La sole", "Le poisson-clown"], "e": "L'espadon a un long rostre en forme d'épée. La sole, elle, est toute plate et se cache dans le sable."}, {"v": 0, "b": 1, "ch": "Le monde des poissons", "img": "large", "who": "lily", "q": "Qu'est-ce qui recouvre le corps des poissons pour les protéger ?", "a": ["Des écailles", "Des plumes", "Des poils"], "e": "Les poissons sont recouverts d'écailles. Ils ont aussi des nageoires pour nager et des branchies pour respirer."}, {"v": 0, "b": 1, "ch": "Le monde des insectes", "img": "libellule", "who": "teo", "q": "Comment s'appelle la libellule qui guide les enfants ?", "a": ["Bellu", "Bella", "Coco"], "e": "Bellu, la jolie libellule aux ailes transparentes, leur fait visiter le jardin des insectes."}, {"v": 0, "b": 1, "ch": "Le monde des insectes", "img": "insectes", "who": "lily", "q": "À quoi servent les antennes des insectes ?", "a": ["À sentir ce qui les entoure", "À voler", "À creuser"], "e": "Grâce à leurs antennes, les insectes sentent et perçoivent à leur façon le monde qui les entoure."}, {"v": 0, "b": 1, "ch": "Le monde des insectes", "img": "sol", "who": "teo", "q": "Pourquoi dit-on que certains insectes sont les nettoyeurs de la nature ?", "a": ["Ils mangent les déchets et en font de la nourriture pour les plantes", "Ils lavent les fleurs", "Ils rangent les feuilles en tas"], "e": "Les scarabées et d'autres insectes mangent les branches mortes et les déchets. Ils les transforment en nourriture pour les plantes."}, {"v": 0, "b": 1, "ch": "Le monde des reptiles", "img": "desert", "who": "lily", "q": "Qui est le guide du monde des reptiles ?", "a": ["Léon, un grand lézard vert", "Rex, un crocodile", "Titi, une tortue"], "e": "Léon, le grand lézard vert à la grosse voix enjouée, leur fait traverser le désert."}, {"v": 0, "b": 1, "ch": "Le monde des reptiles", "img": "oasis", "who": "teo", "q": "Comment s'appelle l'endroit vert, avec de l'eau, au milieu du désert ?", "a": ["Une oasis", "Une savane", "Une banquise"], "e": "Dans une oasis, il y a de l'eau, donc des plantes. Crocodiles, tortues, caméléons et iguanes y vivent."}, {"v": 0, "b": 1, "ch": "Le jeu des erreurs", "img": "oasis", "who": "lily", "q": "Sur cette image du monde des reptiles, quelle erreur se cache ?", "a": ["Il y a des oiseaux dans le ciel", "Il y a un poisson dans l'arbre", "Il y a un éléphant"], "e": "Bien vu ! C'est le monde des reptiles, mais des oiseaux volent dans le ciel."}, {"v": 0, "b": 1, "ch": "Le monde des oiseaux", "img": "aigle", "who": "teo", "q": "Sur quel oiseau Lily et Téo s'envolent-ils ?", "a": ["Aria, un aigle majestueux", "Un perroquet", "Un flamant rose"], "e": "Aria, le roi des oiseaux, les emmène au-dessus des nuages et des montagnes."}, {"v": 0, "b": 1, "ch": "Le monde des oiseaux", "img": "oiseaux", "who": "lily", "q": "Pourquoi les oiseaux ont-ils des becs de formes différentes ?", "a": ["Selon ce qu'ils aiment manger", "Pour chanter plus fort", "Pour être plus beaux"], "e": "Un bec crochu pour la viande, un bec fin pour le nectar, un bec solide pour les graines : chaque bec est adapté à la nourriture de l'oiseau."}, {"v": 0, "b": 1, "ch": "Le monde des oiseaux", "img": "oiseaux", "who": "teo", "q": "Dans le monde des oiseaux, lesquels savent polliniser les fleurs ?", "a": ["Les colibris", "Les aigles", "Les autruches"], "e": "Les minuscules colibris butinent les fleurs, mais ils ne sont pas assez nombreux pour toutes les polliniser."}, {"v": 0, "b": 1, "ch": "Le monde des mammifères", "img": "savane", "who": "lily", "q": "Comment s'appelle l'éléphante qui guide les enfants ?", "a": ["Éléonore", "Léonie", "Ella"], "e": "Éléonore, l'énorme éléphante à la voix grave et douce, leur fait visiter le monde des mammifères."}, {"v": 0, "b": 1, "ch": "Le monde des mammifères", "img": "cetaces", "who": "teo", "q": "Comment appelle-t-on les narines des baleines, sur le haut de leur tête ?", "a": ["Les évents", "Les branchies", "Les antennes"], "e": "Les baleines et les dauphins remontent à la surface pour respirer l'air par leurs évents."}, {"v": 0, "b": 1, "ch": "Le monde des mammifères", "img": "cetaces", "who": "lily", "q": "Comment appelle-t-on les mammifères qui naissent et vivent dans l'eau ?", "a": ["Les cétacés", "Les crustacés", "Les reptiles"], "e": "Baleines, dauphins, orques, cachalots, bélugas et narvals sont des cétacés."}, {"v": 0, "b": 1, "ch": "La dernière page", "img": "grandmonde", "who": "teo", "q": "Dans le Grand Monde, qui creuse des abris où les reptiles pondent leurs œufs ?", "a": ["Les mammifères", "Les poissons", "Les oiseaux"], "e": "Les mammifères creusent des abris, et les reptiles peuvent s'y protéger et pondre leurs œufs en toute sécurité."}, {"v": 0, "b": 1, "ch": "La dernière page", "img": "cabane", "who": "lily", "q": "À la fin, que comprend Téo en regardant par la fenêtre de la cabane ?", "a": ["Le Grand Monde de Fantanimal, c'est notre monde", "Le génie habite dans le jardin", "Les animaux vont tous partir"], "e": "Écureuils, oiseaux, abeilles, fourmis, lézards : tous vivent ensemble autour de la cabane. La nature est un grand puzzle où chacun a sa place."}];
+const VQ = ALL.filter(q=>q.v), BQ = ALL.filter(q=>q.b);
+const GOOD=["Bravo, petit explorateur !","Super, tu as l'œil !","Exactement !","Bien joué !","Tu as tout compris !","Génial !"];
+const BAD=["Presque !","Pas tout à fait…","Oups, essaie de t'en souvenir !"];
+const app=document.getElementById('app'), leavesEl=document.getElementById('leaves');
+let i=0,res=[],mode='livre',QS=BQ,started=false;
+
+function shuffle(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function leaves(){if(!started){leavesEl.innerHTML='';return}
+  leavesEl.innerHTML=QS.map((_,k)=>`<span class="leaf ${res[k]===true?'ok':res[k]===false?'ko':''} ${k===i&&res.length<QS.length?'now':''}"></span>`).join('')}
+
+function start(){
+  started=false;res=[];i=0;leaves();
+  app.innerHTML=`<section class="page start">
+   <div class="pic cover"><img src="${IMG.couverture}" alt="Couverture du livre Lily et Téo, La Grande Légende des Animaux"></div>
+   <div class="inner">
+    <h1>Connais-tu les familles d'animaux ?</h1>
+    <p>Bonjour, petit curieux ! Comment as-tu découvert la Grande Légende des Animaux avec Lily et Téo ?</p>
+    <div class="choices">
+     <button class="choice" id="cv"><b>🎬 J'ai regardé la vidéo</b><span>Le quiz de la vidéo de Téo · ${VQ.length} questions</span></button>
+     <button class="choice" id="cl"><b>📖 J'ai lu le livre</b><span>Le grand quiz du livre · ${BQ.length} questions</span></button>
+    </div>
+   </div></section>`;
+  document.getElementById('cv').onclick=()=>begin('video');
+  document.getElementById('cl').onclick=()=>begin('livre');
+}
+function begin(m){mode=m;QS=m==='video'?VQ:BQ;res=[];i=0;started=true;show()}
+
+function show(){
+  leaves();
+  const it=QS[i], ans=shuffle(it.a.map((t,k)=>({t,ok:k===0}))), who=mode==='video'?'teo':it.who, w=WHO[who];
+  app.innerHTML=`<section class="page">
+   <div class="pic"><img src="${IMG[it.img]}" alt=""><span class="chap">${esc(mode==='video'?'La vidéo de Téo':it.ch)}</span></div>
+   <div class="inner">
+    <div class="who ${who}"><span class="dot">${w[1]}</span>${w[0]} te demande · question ${i+1} sur ${QS.length}</div>
+    <h2 class="q">${esc(it.q)}</h2>
+    <div class="answers">${ans.map((a,k)=>`<button class="ans" data-ok="${a.ok}"><span class="k">${'ABC'[k]}</span><span>${esc(a.t)}</span></button>`).join('')}</div>
+    <div id="after"></div>
+   </div></section>`;
+  app.querySelectorAll('.ans').forEach(b=>b.onclick=()=>pick(b,it));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function pick(b,it){
+  const ok=b.dataset.ok==='true';res[i]=ok;
+  app.querySelectorAll('.ans').forEach(x=>{x.disabled=true;
+    if(x.dataset.ok==='true')x.classList.add('right');else if(x===b)x.classList.add('wrong');else x.classList.add('dim')});
+  const t=ok?GOOD[Math.floor(Math.random()*GOOD.length)]:BAD[Math.floor(Math.random()*BAD.length)];
+  document.getElementById('after').innerHTML=`<div class="fb ${ok?'good':'bad'}"><strong>${t}</strong>${ok?'':`La bonne réponse : ${esc(it.a[0])}. `}${esc(it.e)}</div>
+    <div class="row" style="margin-top:14px"><button class="next" id="next">${i<QS.length-1?'Question suivante':'Voir mon score'}</button></div>`;
+  leaves();
+  const n=document.getElementById('next');n.focus({preventScroll:true});
+  n.onclick=()=>{i++; i<QS.length?show():end()};
+}
+
+function end(){
+  const s=res.filter(Boolean).length, n=QS.length, V=mode==='video';
+  const [title,msg]= s===n?["Grand explorateur !",V?"Téo est fier de toi : tu as tout retenu de la vidéo !":"Fantanimal est fier de toi : tu connais les cinq mondes par cœur."]
+    : s>=n*0.7?["Super naturaliste !",V?"Tu as très bien écouté Téo. Encore un petit effort pour tout savoir !":"Tu as très bien suivi le voyage. Encore un petit effort pour tout savoir !"]
+    : s>=n*0.4?["Jeune explorateur",V?"Revois la vidéo de Téo, puis rejoue pour gagner plus de feuilles.":"Relis l'aventure de Lily et Téo, puis rejoue pour gagner plus de feuilles."]
+    : ["Apprenti explorateur",V?"Chaque explorateur commence quelque part ! Revois la vidéo et retente ta chance.":"Chaque explorateur commence quelque part ! Relis le livre et retente ta chance."];
+  leaves();
+  app.innerHTML=`<section class="page end">
+   <div class="pic"><img src="${IMG.cabane}" alt="La cabane de Lily et Téo dans les arbres"></div>
+   <div class="inner">
+    <h1>${title}</h1>
+    <div class="badge"><div class="score">${s} / ${n}</div><div>${msg}</div></div>
+    <ul class="recap">${QS.map((q,k)=>`<li><span class="m ${res[k]?'ok':'ko'}">${res[k]?'✓':'✗'}</span><span>${esc(q.q)}</span></li>`).join('')}</ul>
+    ${V?`<div class="more"><p><strong>Tu veux aller plus loin ?</strong> Sais-tu comment s'appelle le génie du livre magique, quel poisson porte une épée, ou quelle erreur se cache dans le monde des reptiles ? Lily et Téo t'en racontent bien plus dans leur livre, avec un grand quiz de ${BQ.length} questions.</p><button class="ghost" id="tolivre" style="align-self:flex-start">📖 Essayer le grand quiz du livre</button></div>`:''}
+    <div class="buy"><img src="${IMG.couverture}" alt="Couverture du livre"><div class="t">
+      <p><strong>Retrouve tout le voyage de Lily et Téo</strong> dans le livre « La Grande Légende des Animaux », disponible sur Amazon.</p>
+      <a href="https://www.amazon.fr/dp/B0FX6BSLJP" target="_blank" rel="noopener">Découvrir le livre sur Amazon</a></div></div>
+    <div class="row"><button class="ghost" id="again">Rejouer</button></div>
+   </div></section>`;
+  document.getElementById('again').onclick=start;
+  const tl=document.getElementById('tolivre'); if(tl) tl.onclick=()=>begin('livre');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function route(){ if(location.hash==='#video') begin('video'); else if(location.hash==='#livre') begin('livre'); else start(); }
+window.addEventListener('hashchange',route);
+route();
+}
+</script>
+<section class="cq-info"><h2>Quiz « La Grande Légende des Animaux » : pour les parents et les enseignants</h2>
+<p><strong>Ce que l'enfant révise.</strong> Les grandes familles d&#x27;animaux : poissons, insectes, reptiles, oiseaux et mammifères.</p>
+<p><strong>À la maison ou en classe.</strong> Le quiz est gratuit et sans inscription. Il fonctionne sur téléphone, tablette, ordinateur ou tableau numérique, et chaque réponse est expliquée.</p>
+<p class="cq-liens"><a href="/livres/classification-des-animaux.html">Découvrir le livre et les activités</a><a href="/quiz/">Voir tous les quiz gratuits</a><a href="/#enseignants">Pistes pour la classe</a></p></section>
+<script src="/quiz/partage.js" data-titre="La Grande Légende des Animaux" data-slug="animaux" data-image="https://lecoindescurieux.eu/covers/B0FX6BSLJP.jpg" data-url="https://lecoindescurieux.eu/quiz/animaux/" defer></script>
+<script data-goatcounter="https://lecoindescurieux.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>(function(){var L={"B0D8BVZ36F":"La Forêt des Murmures","B0FX6BSLJP":"La classification des animaux","B0DMT1QX3R":"Le corps et les 5 sens","B0DF5TTQTD":"Le cycle de l'eau","B0FX6Q8M94":"La gravité","B0DWLNX1PJ":"Mission climat","B0DCSX6PPF":"La préhistoire","B0DKJNB688":"Rome et les Romains","B0DV3SR37H":"Le tour du monde","B0D9C14T4W":"Les métiers","B0F4MWLZY4":"Contre le harcèlement","B0DLBVXS27":"Lily et Téo sauvent Noël","B0G6Z4HQQ7":"Coloriage animaux du monde","B0DJ3R165T":"Contes de la forêt","B0DS8L5WXB":"20 histoires vraies","B0FHL1MT2D":"L'Univers à la portée de tous","B0GZF3FF1W":"Les trous noirs à la portée de tous","B0GNN53Q3K":"La physique quantique à la portée de tous","B0GVYJKSJF":"Le cerveau à la portée de tous","B0FVLH7M4H":"Nouvelles mystérieuses — Tome 1","B0FVLSBX71":"Nouvelles mystérieuses — Tome 2","B0HSYJGJKV":"La gravité à la portée de tous","B0HVZ2BBCL":"Le temps à la portée de tous"};document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="amazon."]');if(!a||!window.goatcounter||!goatcounter.count)return;var h=a.href,m=h.match(/\/dp\/([A-Z0-9]{10})/),p,t;if(m){p='amazon/'+m[1];t='Amazon : '+(L[m[1]]||m[1]);}else if(/stores\/author\/B0GZL1WYBG/.test(h)){p='amazon/page-auteur-maitresse-christele';t='Amazon : page auteur Maîtresse Christèle';}else if(/stores\/author/.test(h)){p='amazon/page-auteur-christele-gierden';t='Amazon : page auteur Christèle Gierden';}else{p='amazon/recherche';t='Amazon : recherche';}var mk=(h.match(/amazon\.(com|ca)\//)||[])[1];if(mk){p+='/'+(mk=='com'?'us':'ca');t+=' ('+(mk=='com'?'États-Unis':'Canada')+')';}goatcounter.count({path:p,title:t,event:true});});})();</script>
+</body></html>

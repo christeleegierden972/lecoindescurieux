@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&family=Andika:wght@400;700&display=swap">
+<style>
+/* VOICE : joyeux, pour enfants de 6 à 10 ans, une question à la fois
+   IDEA : le carnet d'explorateur de Lily et Téo, posé sur la paroi d'une grotte
+   PICTURE : une image du voyage en haut de chaque question
+   COLOUR and TYPE : ocre des peintures rupestres, terre cuite, or du tourbillon ; Grandstander + Andika
+   LAYOUT : une colonne, grosses réponses à toucher, progression en mains peintes */
+:root{color-scheme:light;
+  --bg:#f1e2c8;--paper:#fffaf0;--ink:#2b1c12;--muted:#6f5a45;--accent:#b4532a;--gold:#e0a526;--teo:#3d7a3a;--lily:#c25576;
+  --good:#2e8b4a;--good-bg:#dff3e3;--bad:#c4532f;--bad-bg:#fbe5dc;--line:#e4d0ae;
+  --display:"Grandstander","Comic Sans MS","Trebuchet MS",system-ui,sans-serif;--body:"Andika","Trebuchet MS",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1e150e;--paper:#2b2017;--ink:#f6ece0;--muted:#c8b39b;--accent:#f0936b;--gold:#f2c14e;--teo:#8fd08a;--lily:#f19ab4;--good:#7fd497;--good-bg:#1f3a26;--bad:#f19a7a;--bad-bg:#3d2219;--line:#4a3a2c}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1e150e;--paper:#2b2017;--ink:#f6ece0;--muted:#c8b39b;--accent:#f0936b;--gold:#f2c14e;--teo:#8fd08a;--lily:#f19ab4;--good:#7fd497;--good-bg:#1f3a26;--bad:#f19a7a;--bad-bg:#3d2219;--line:#4a3a2c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1.12rem;line-height:1.5;padding:20px max(16px,4vw) 32px;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<title>Quiz sur la Préhistoire pour enfants (CE2, CM1), gratuit</title>
+<meta name="description" content="Quiz gratuit sur la Préhistoire pour les 8-11 ans : des chasseurs-cueilleurs à l&#x27;invention de l&#x27;écriture. En ligne, sans inscription.">
+<link rel="canonical" href="https://lecoindescurieux.eu/quiz/prehistoire/">
+<link rel="icon" type="image/png" href="/logo.png">
+<meta property="og:title" content="Quiz : Les Hommes préhistoriques"><meta property="og:description" content="Quiz gratuit sur la Préhistoire pour les 8-11 ans : des chasseurs-cueilleurs à l&#x27;invention de l&#x27;écriture. En ligne, sans inscription."><meta property="og:image" content="https://lecoindescurieux.eu/covers/B0DCSX6PPF.jpg"><meta property="og:url" content="https://lecoindescurieux.eu/quiz/prehistoire/"><meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="Le coin des curieux"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/quiz/quiz.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["Quiz", "LearningResource"], "name": "Quiz : Les Hommes préhistoriques", "url": "https://lecoindescurieux.eu/quiz/prehistoire/", "description": "Quiz gratuit sur la Préhistoire pour les 8-11 ans : des chasseurs-cueilleurs à l'invention de l'écriture. En ligne, sans inscription.", "inLanguage": "fr", "isAccessibleForFree": true, "learningResourceType": "Quiz", "about": "La Préhistoire, des chasseurs-cueilleurs jusqu'à l'invention de l'écriture", "author": {"@type": "Person", "@id": "https://lecoindescurieux.eu/#autrice", "name": "Maîtresse Christèle"}, "educationalLevel": "Cycles 2–3 · 8–11 ans"}</script>
+</head>
+<body>
+<nav class="cq-haut" aria-label="Le coin des curieux"><a href="/"><img src="/logo.png" alt="" width="16" height="23">Le coin des curieux</a><a href="/quiz/">Tous les quiz</a></nav>
+
+<style>
+.book{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-weight:800;color:var(--accent);font-size:1.05rem}
+.brand small{display:block;font-family:var(--body);font-weight:400;color:var(--muted);font-size:.85rem}
+.prog{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.hand{width:20px;height:22px;background:var(--line);transition:background .3s;
+  clip-path:path('M4 22 C1 17 0 12 2 10 C3 9 5 10 5 12 L5 4 C5 2 8 2 8 4 L8 9 L8 2 C8 0 11 0 11 2 L11 9 L11 3 C11 1 14 1 14 3 L14 10 L14 6 C14 4 17 4 17 6 L17 14 C17 19 14 22 10 22 Z')}
+.hand.ok{background:var(--gold)}.hand.ko{background:var(--muted);opacity:.45}.hand.now{background:var(--accent)}
+.page{background:var(--paper);border-radius:18px;border:2px solid var(--line);overflow:hidden;box-shadow:0 10px 30px -18px rgba(80,40,10,.45);animation:pop .25s ease-out}
+@keyframes pop{0%{transform:scale(.97);opacity:.4}100%{transform:none;opacity:1}}
+.pic{position:relative;aspect-ratio:4/3;background:var(--line);overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.chap{position:absolute;left:12px;top:12px;background:var(--paper);color:var(--accent);font-family:var(--display);font-weight:600;font-size:.85rem;padding:4px 12px;border-radius:999px}
+.inner{padding:20px 20px 24px;display:flex;flex-direction:column;gap:16px}
+.who{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:600;font-size:1rem}
+.who .dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:.95rem}
+.who.teo{color:var(--teo)}.who.teo .dot{background:var(--teo)}.who.lily{color:var(--lily)}.who.lily .dot{background:var(--lily)}
+h1,h2{font-family:var(--display);font-weight:800;line-height:1.2;text-wrap:balance;margin:0}
+h2.q{font-size:1.45rem}
+.listen{align-self:flex-start;font:inherit;font-size:.95rem;border:2px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:6px 14px;cursor:pointer;min-height:40px}
+.listen:hover{border-color:var(--accent);color:var(--accent)}
+.answers{display:grid;gap:10px}
+.ans{font:inherit;font-size:1.12rem;text-align:left;padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;display:flex;gap:12px;align-items:center;min-height:56px;transition:transform .12s,border-color .12s}
+.ans:hover:not(:disabled){border-color:var(--gold);transform:translateY(-2px)}
+.ans .k{flex:none;width:30px;height:30px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:.95rem;color:var(--accent)}
+.ans:disabled{cursor:default}
+.ans.right{border-color:var(--good);background:var(--good-bg)}.ans.right .k{background:var(--good);color:var(--paper)}
+.ans.wrong{border-color:var(--bad);background:var(--bad-bg)}.ans.wrong .k{background:var(--bad);color:var(--paper)}
+.ans.dim{opacity:.5}
+.fb{border-radius:14px;padding:14px 16px;border:2px dashed var(--line)}
+.fb strong{font-family:var(--display);font-size:1.15rem;display:block;margin-bottom:4px}
+.fb.good strong{color:var(--good)}.fb.bad strong{color:var(--bad)}
+.next,.go{font-family:var(--display);font-weight:800;font-size:1.2rem;border:none;border-radius:999px;padding:14px 26px;background:var(--accent);color:var(--paper);cursor:pointer;align-self:flex-end;min-height:48px}
+.next:hover,.go:hover{filter:brightness(1.08)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.start h1{font-size:2rem;color:var(--accent)}
+.start p{margin:0}
+.choices{display:grid;gap:12px}
+.choice{font:inherit;text-align:left;display:flex;gap:14px;align-items:center;padding:16px 18px;border-radius:16px;border:2px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;transition:transform .12s,border-color .12s}
+.choice:hover{border-color:var(--gold);transform:translateY(-2px)}
+.choice .ic{flex:none;width:52px;height:52px;border-radius:14px;background:var(--bg);display:grid;place-items:center}
+.choice .ic svg{width:30px;height:30px;fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.choice b{display:block;font-family:var(--display);font-weight:800;font-size:1.25rem;color:var(--accent)}
+.choice span{color:var(--muted);font-size:1rem}
+.end h1{font-size:1.9rem;color:var(--accent)}
+.score{font-family:var(--display);font-weight:800;font-size:3.2rem;color:var(--gold);line-height:1;font-variant-numeric:tabular-nums}
+.badge{display:flex;gap:14px;align-items:center;background:var(--bg);border-radius:16px;padding:14px}
+.badge .medal{flex:none;width:64px;height:64px;border-radius:50%;background:var(--gold);display:grid;place-items:center;font-family:var(--display);font-weight:800;color:#5a3d00;font-size:1.4rem;border:4px solid var(--paper);box-shadow:0 0 0 3px var(--gold)}
+.badge p{margin:0}
+.recap{display:grid;gap:6px;font-size:1rem;margin:0;padding:0;list-style:none}
+.recap li{display:flex;gap:8px}
+.recap .m{flex:none;font-weight:700;width:22px}.recap .m.ok{color:var(--good)}.recap .m.ko{color:var(--bad)}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.ghost{font:inherit;font-weight:700;border:2px solid var(--accent);background:transparent;color:var(--accent);border-radius:999px;padding:12px 22px;cursor:pointer;min-height:48px}
+.buy{display:flex;gap:16px;align-items:center;border:2px solid var(--gold);border-radius:16px;padding:14px;flex-wrap:wrap}
+.buy img{width:110px;height:auto;border-radius:8px;flex:none;box-shadow:0 6px 14px -8px rgba(0,0,0,.5)}
+.buy .t{flex:1 1 200px;display:flex;flex-direction:column;gap:10px}
+.buy p{margin:0;font-size:1.02rem}
+.buy a{align-self:flex-start;font-family:var(--display);font-weight:800;text-decoration:none;background:var(--gold);color:#3d2a00;border-radius:999px;padding:10px 20px}
+footer{font-size:.85rem;color:var(--muted);text-align:center}
+@media (max-width:420px){h2.q{font-size:1.25rem}.inner{padding:16px}.start h1{font-size:1.6rem}}
+</style>
+<div class="book">
+  <header class="top">
+    <div class="brand">Lily et Téo<small>remontent le temps : les Hommes préhistoriques</small></div>
+    <div class="prog" id="prog" aria-label="Progression"></div>
+  </header>
+  <main id="app" aria-live="polite"><div class="page"><div class="inner"><h1>Chargement du quiz…</h1></div></div></main>
+  <footer>Quiz du livre « Lily et Téo remontent le temps : les Hommes préhistoriques » · Maîtresse Christèle · Le coin des curieux</footer>
+</div>
+<script>
+{
+const DATA = {"video": [{"img": "nomades", "who": "teo", "chap": "Les nomades", "q": "Comment vivaient les tout premiers hommes ?", "a": ["Ils vivaient dans des villages en pierre", "Ils étaient nomades : ils chassaient et cueillaient des fruits", "Ils achetaient leur nourriture au marché"], "r": 1, "x": "Ils se déplaçaient sans cesse pour trouver de quoi manger : ils chassaient, pêchaient et cueillaient des fruits, des baies et des racines."}, {"img": "pierre", "who": "lily", "chap": "L'âge de pierre", "q": "Avec quoi les premiers hommes fabriquaient-ils leurs outils ?", "a": ["Avec des pierres taillées", "Avec du bronze", "Avec du fer"], "r": 0, "x": "Ils frappaient des pierres les unes contre les autres pour obtenir des bords tranchants. C'est pour ça qu'on parle de l'« âge de pierre »."}, {"img": "feu", "who": "teo", "chap": "Le feu", "q": "À quoi servait le feu aux hommes préhistoriques ?", "a": ["Seulement à s'éclairer la nuit", "À faire fondre la neige pour se laver", "À se réchauffer, cuire la viande et éloigner les animaux"], "r": 2, "x": "Le feu a changé leur vie : il réchauffe, il permet de cuire les aliments et il fait peur aux animaux sauvages."}, {"img": "grotte", "who": "lily", "chap": "Les grottes", "q": "Qu'est-ce que les hommes peignaient sur les parois des grottes ?", "a": ["Des animaux… et des mains", "Des lettres et des chiffres", "Des maisons et des voitures"], "r": 0, "x": "Bisons, chevaux, cerfs, mammouths… et des mains ! On appelle ces œuvres des peintures rupestres."}, {"img": "agri", "who": "teo", "chap": "Le Néolithique", "q": "Quand les hommes se mettent à cultiver la terre et à élever des animaux, que se passe-t-il ?", "a": ["Ils partent vivre dans les arbres", "Ils s'installent dans des villages", "Ils arrêtent de manger de la viande"], "r": 1, "x": "Plus besoin de se déplacer tout le temps : ils construisent des maisons près de leurs champs et de leurs troupeaux."}, {"img": "poterie", "who": "lily", "chap": "La poterie", "q": "Avec quoi fabrique-t-on des pots ?", "a": ["Avec de la laine", "Avec du bois", "Avec de l'argile"], "r": 2, "x": "L'argile se modèle avec les mains puis durcit en cuisant. La laine, elle, sert à tisser des vêtements."}, {"img": "bronze", "who": "teo", "chap": "L'âge du bronze", "q": "Le bronze, c'est du cuivre mélangé avec…", "a": ["de l'étain", "de l'or", "du sable"], "r": 0, "x": "Cuivre + étain = bronze, un métal bien plus solide que le cuivre seul. On le fait fondre puis on le verse dans des moules."}, {"img": "irrig", "who": "lily", "chap": "L'irrigation", "q": "Qu'est-ce que l'irrigation ?", "a": ["Faire pleuvoir sur les champs", "Amener l'eau de la rivière jusqu'aux champs par des canaux", "Boire de l'eau dans des pots"], "r": 1, "x": "Grâce aux canaux creusés depuis la rivière, l'eau arrive toute seule dans les champs : on peut cultiver de plus grands champs."}, {"img": "roue", "who": "teo", "chap": "La roue", "q": "À quoi a servi la roue ?", "a": ["À transporter les récoltes et faire du commerce", "À faire tourner les moulins à vent", "À fabriquer des montres"], "r": 0, "x": "Avec des chariots à roues, on transporte facilement les récoltes jusqu'aux villages voisins pour les échanger."}, {"img": "uruk", "who": "lily", "chap": "Uruk", "q": "Quelle invention, née à Uruk, marque la fin de la préhistoire ?", "a": ["Le feu", "L'écriture", "La roue"], "r": 1, "x": "La préhistoire s'arrête avec l'invention de l'écriture, il y a environ 5 300 ans, en Mésopotamie. Après, c'est l'Histoire !"}, {"img": "tunnel", "who": "teo", "chap": "Le voyage", "q": "Laquelle de ces découvertes est arrivée en premier ?", "a": ["L'agriculture", "La roue", "Le feu"], "r": 2, "x": "D'abord le feu (il y a environ 400 000 ans), puis l'agriculture (il y a environ 10 000 ans), et enfin la roue (vers 3500 av. J.-C.)."}], "book": [{"img": "grenier", "who": "lily", "chap": "Chapitre 1", "q": "Où Lily et Téo découvrent-ils la machine à remonter le temps ?", "a": ["Dans la cave de l'école", "Dans le grenier de la grand-mère de Téo", "Dans un musée"], "r": 1, "x": "Pendant les vacances, ils explorent le grenier de la grand-mère de Téo. La machine est cachée sous un drap, tout au fond."}, {"img": "nomades", "who": "teo", "chap": "Chapitre 2", "q": "Comment s'appelle le premier homme préhistorique qu'ils rencontrent ?", "a": ["Grok", "Pronk", "Brake"], "r": 0, "x": "Grok vit avec son groupe de chasseurs-cueilleurs, au coucher du soleil, dans une grande plaine."}, {"img": "nomades", "who": "lily", "chap": "Chapitre 2", "q": "Comment le groupe de Grok attrape-t-il les petits animaux ?", "a": ["Avec des filets de pêche", "Avec des arcs et des flèches", "Avec des pièges : des trous recouverts de branches"], "r": 2, "x": "Ils creusent des trous profonds et les cachent sous des petites branches. Quand l'animal tombe dedans, ils peuvent l'attraper."}, {"img": "nomades", "who": "teo", "chap": "Chapitre 2", "q": "Avec quoi les chasseurs-cueilleurs s'habillent-ils ?", "a": ["Avec des peaux de bêtes séchées au soleil", "Avec des tissus en coton", "Avec des feuilles cousues"], "r": 0, "x": "Ils grattent la peau des animaux qu'ils ont mangés, la font sécher au soleil, et s'en servent pour se protéger et avoir chaud."}, {"img": "pierre", "who": "lily", "chap": "Chapitre 3", "q": "Comment s'appelle la période où les hommes inventent leurs premiers outils en pierre ?", "a": ["Le Néolithique", "Le Paléolithique", "Le Moyen Âge"], "r": 1, "x": "Le Paléolithique, qu'on appelle aussi l'« âge de pierre ». Les hommes sont encore nomades."}, {"img": "pierre", "who": "teo", "chap": "Chapitre 3", "q": "À quoi sert un grattoir ?", "a": ["À allumer le feu", "À préparer les peaux de bêtes", "À peindre dans les grottes"], "r": 1, "x": "Larka l'explique : le grattoir sert à préparer les peaux. Les bifaces, eux, servent à découper la viande."}, {"img": "feu", "who": "lily", "chap": "Chapitre 4", "q": "Comment s'appelle le petit garçon Homo erectus qui les invite près du feu ?", "a": ["Tulp", "Grok", "Moar"], "r": 0, "x": "Tulp leur propose de venir se réchauffer autour du feu, et il leur fait même goûter la viande qu'il vient de cuire."}, {"img": "feu", "who": "teo", "chap": "Chapitre 4", "q": "Quelle viande Tulp leur fait-il goûter ?", "a": ["Du poisson", "Du poulet", "Du mammouth"], "r": 2, "x": "Du mammouth ! À cette époque, les hommes préhistoriques chassaient ces grands animaux laineux."}, {"img": "feu", "who": "lily", "chap": "Chapitre 4", "q": "D'après Téo, les hommes maîtrisent le feu depuis environ…", "a": ["4 000 ans", "400 000 ans", "40 millions d'années"], "r": 1, "x": "Environ 400 000 ans avant notre ère. C'est l'une des découvertes les plus importantes de la préhistoire."}, {"img": "grotte", "who": "teo", "chap": "Chapitre 5", "q": "Moar et son groupe sont des Homo sapiens. Et nous, que sommes-nous ?", "a": ["Des Homo habilis", "Des Homo erectus", "Des Homo sapiens, nous aussi"], "r": 2, "x": "Les Homo sapiens sont les hommes modernes : comme le dit Lily, nous aussi, nous sommes des Homo sapiens !"}, {"img": "grotte", "who": "lily", "chap": "Chapitre 5", "q": "Avec quoi l'homme peint-il son bison sur la paroi ?", "a": ["Avec ses doigts et un bâton, et de la terre mélangée à de l'eau", "Avec un pinceau en plastique et de la gouache", "Avec un crayon de couleur"], "r": 0, "x": "Il peint avec ses doigts et un bâton en guise de pinceau. Sa peinture, c'est de la terre mélangée à de l'eau."}, {"img": "agri", "who": "teo", "chap": "Chapitre 6", "q": "Avec quoi Pronk et son village construisent-ils les murs de leurs maisons ?", "a": ["Avec du béton", "Avec des briques de boue", "Avec de la glace"], "r": 1, "x": "Les murs sont en briques de boue, et les toits en branchages et en feuillage."}, {"img": "agri", "who": "lily", "chap": "Chapitre 6", "q": "Pourquoi le village de Pronk élève-t-il des moutons et des chèvres ?", "a": ["Pour leur viande et leur lait", "Pour les faire courir", "Pour garder les maisons"], "r": 0, "x": "Grâce à l'élevage et aux cultures, ils peuvent manger même quand la chasse est mauvaise."}, {"img": "bronze", "who": "teo", "chap": "Chapitre 8", "q": "À quoi sert la faucille fabriquée par le forgeron ?", "a": ["À couper les cheveux", "À récolter le blé", "À sculpter la pierre"], "r": 1, "x": "La faucille sert à récolter le blé. Avec le bronze, le forgeron fabrique aussi des houes, des marteaux, des aiguilles…"}, {"img": "irrig", "who": "lily", "chap": "Chapitre 9", "q": "Quels animaux tirent les houes dans le village de fermiers ?", "a": ["Des chiens", "Des éléphants", "Des bœufs"], "r": 2, "x": "Les bœufs tirent les houes, et les bœufs et les chevaux portent aussi les gros sacs de récolte."}, {"img": "roue", "who": "teo", "chap": "Chapitre 10", "q": "Que va faire Brake au village voisin avec son chariot ?", "a": ["Vendre ses céréales", "Rendre visite à sa sœur", "Acheter un cheval"], "r": 0, "x": "Brake va vendre ses céréales. Au marché, Lily et Téo l'aident à les échanger contre de la viande, des fruits, des poteries…"}, {"img": "uruk", "who": "lily", "chap": "Chapitre 11", "q": "Dans quelle région se trouve la grande cité d'Uruk ?", "a": ["En Égypte", "En Mésopotamie", "En Gaule"], "r": 1, "x": "Uruk est la plus grande cité de Mésopotamie, entourée de deux fleuves qui permettent d'irriguer les champs."}, {"img": "retour", "who": "teo", "chap": "Chapitre 11", "q": "Jusqu'à quand dure la préhistoire ?", "a": ["Jusqu'à l'invention de la roue", "Jusqu'à la découverte du feu", "Jusqu'à l'invention de l'écriture"], "r": 2, "x": "Comme le rappelle Lily, la préhistoire va jusqu'à l'invention de l'écriture. Après, on parle d'Histoire."}]};
+const IMG = {"grenier": "m/a1.jpg", "machine": "m/a2.jpg", "nomades": "m/a3.jpg", "pierre": "m/a4.jpg", "feu": "m/a5.jpg", "grotte": "m/a6.jpg", "agri": "m/a7.jpg", "poterie": "m/a8.jpg", "bronze": "m/a9.jpg", "irrig": "m/a10.jpg", "roue": "m/a11.jpg", "uruk": "m/a12.jpg", "retour": "m/a13.jpg", "tunnel": "m/a14.jpg", "cover": "m/a15.jpg"};
+const AMAZON = "https://www.amazon.fr/dp/B0DCSX6PPF";
+const app = document.getElementById("app"), prog = document.getElementById("prog");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const NAMES = {teo:"Téo", lily:"Lily"};
+let mode = null, i = 0, res = [];
+
+function speak(t){
+  try{ const s = window.speechSynthesis; if(!s) return; s.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = "fr-FR"; u.rate = .92; s.speak(u); }catch(e){}
+}
+function drawProg(){
+  if(!mode){ prog.innerHTML = ""; return; }
+  prog.innerHTML = DATA[mode].map((_, k) => `<span class="hand ${k < res.length ? (res[k] ? "ok" : "ko") : (k === i ? "now" : "")}"></span>`).join("");
+}
+function start(){
+  mode = null; i = 0; res = []; drawProg();
+  app.innerHTML = `<div class="page start">
+    <div class="pic"><img src="${IMG.tunnel}" alt="Lily et Téo sur la machine à remonter le temps, dans un tourbillon de lumière dorée"></div>
+    <div class="inner">
+      <h1>Le grand quiz de la préhistoire</h1>
+      <p>Monte sur la machine à remonter le temps avec Lily et Téo ! Choisis ton parcours :</p>
+      <div class="choices">
+        <button class="choice" data-m="video"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg></span><span><b>J'ai vu la vidéo</b><span>${DATA.video.length} questions sur le voyage de Lily et Téo</span></span></button>
+        <button class="choice" data-m="book"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 5c3-1 6-1 8 1v14c-2-2-5-2-8-1z"/><path d="M20 5c-3-1-6-1-8 1v14c2-2 5-2 8-1z"/></svg></span><span><b>J'ai lu le livre</b><span>${DATA.book.length} questions, chapitre par chapitre</span></span></button>
+      </div>
+    </div></div>`;
+  app.querySelectorAll(".choice").forEach(b => b.addEventListener("click", () => begin(b.dataset.m)));
+}
+function begin(m){
+  mode = m; i = 0; res = [];
+  try{ history.replaceState(null, "", "#" + (m === "video" ? "video" : "livre")); }catch(e){}
+  ask();
+}
+function ask(){
+  drawProg();
+  const q = DATA[mode][i];
+  app.innerHTML = `<div class="page">
+    <div class="pic"><img src="${IMG[q.img]}" alt=""><span class="chap">${esc(q.chap)} · ${i + 1}/${DATA[mode].length}</span></div>
+    <div class="inner">
+      <div class="who ${q.who}"><span class="dot">${NAMES[q.who][0]}</span>${NAMES[q.who]} te demande :</div>
+      <h2 class="q">${esc(q.q)}</h2>
+      <button class="listen" type="button">Écouter la question</button>
+      <div class="answers">${q.a.map((a, k) => `<button class="ans" data-k="${k}"><span class="k">${"ABC"[k]}</span><span>${esc(a)}</span></button>`).join("")}</div>
+      <div id="fb"></div>
+    </div></div>`;
+  app.querySelector(".listen").addEventListener("click", () => speak(q.q + " " + q.a.map((a, k) => "ABC"[k] + " : " + a).join(". ")));
+  app.querySelectorAll(".ans").forEach(b => b.addEventListener("click", () => answer(+b.dataset.k)));
+  window.scrollTo({top: 0});
+}
+const YES = ["Bravo !", "Exactement !", "Super, explorateur !", "Tu as tout compris !", "Bien joué !"];
+const NO = ["Pas tout à fait…", "Presque !", "Oups, ce n'est pas ça.", "Bien essayé !"];
+function answer(k){
+  const q = DATA[mode][i], ok = k === q.r;
+  res.push(ok);
+  app.querySelectorAll(".ans").forEach(b => {
+    const kk = +b.dataset.k; b.disabled = true;
+    if(kk === q.r) b.classList.add("right"); else if(kk === k) b.classList.add("wrong"); else b.classList.add("dim");
+  });
+  const last = i === DATA[mode].length - 1;
+  const fb = document.getElementById("fb");
+  fb.innerHTML = `<div class="fb ${ok ? "good" : "bad"}"><strong>${ok ? YES[i % YES.length] : NO[i % NO.length]}</strong>${esc(q.x)}</div>
+    <div class="row" style="margin-top:14px"><button class="next">${last ? "Voir mon score" : "Question suivante"}</button></div>`;
+  drawProg();
+  fb.querySelector(".next").addEventListener("click", () => { if(last) end(); else { i++; ask(); } });
+  fb.querySelector(".next").focus({preventScroll: true});
+  fb.scrollIntoView({behavior: "smooth", block: "nearest"});
+}
+function end(){
+  i = DATA[mode].length; drawProg();
+  const n = res.filter(Boolean).length, t = res.length, r = n / t;
+  const [medal, msg] = r === 1 ? ["Or", "Parfait ! Tu es un véritable explorateur de la préhistoire !"]
+    : r >= .7 ? ["Argent", "Très bien ! Tu connais presque tous les secrets des hommes préhistoriques."]
+    : r >= .4 ? ["Bronze", "Bien joué ! Encore un petit voyage dans le temps et tu seras incollable."]
+    : ["Silex", "Chaque explorateur commence quelque part ! Rejoue pour découvrir les bonnes réponses."];
+  const other = mode === "video" ? "book" : "video";
+  app.innerHTML = `<div class="page end"><div class="inner">
+    <h1>Ton score</h1>
+    <div class="score">${n} / ${t}</div>
+    <div class="badge"><span class="medal">${medal[0]}</span><p><b>Médaille ${({Or:"d'or",Argent:"d'argent",Bronze:"de bronze",Silex:"de silex"})[medal]}</b><br>${msg}</p></div>
+    <ul class="recap">${DATA[mode].map((q, k) => `<li><span class="m ${res[k] ? "ok" : "ko"}">${res[k] ? "✓" : "✗"}</span><span>${esc(q.q)} <b>${esc(q.a[q.r])}</b></span></li>`).join("")}</ul>
+    <div class="buy"><img src="${IMG.cover}" alt="Couverture du livre Lily et Téo remontent le temps : les Hommes préhistoriques">
+      <div class="t"><p>${mode === "video" ? "Envie de vivre toute l'aventure ? Dans le livre, Lily et Téo rencontrent Grok, Tulp, Moar et bien d'autres !" : "Merci d'avoir lu le livre ! Si tu l'as aimé, demande à un adulte de laisser un avis sur Amazon : pour une autrice indépendante, chaque avis compte énormément."}</p>
+      <a href="${AMAZON}" target="_blank" rel="noopener">Voir le livre sur Amazon</a></div></div>
+    <div class="row"><button class="ghost" id="other">${other === "book" ? "Essayer le parcours du livre" : "Essayer le parcours de la vidéo"}</button><button class="go" id="again">Rejouer</button></div>
+  </div></div>`;
+  document.getElementById("again").addEventListener("click", () => begin(mode));
+  document.getElementById("other").addEventListener("click", () => begin(other));
+  window.scrollTo({top: 0});
+}
+function route(){
+  const h = (location.hash || "").slice(1);
+  if(h === "video") begin("video"); else if(h === "livre") begin("book"); else start();
+}
+route();
+}
+</script>
+<section class="cq-info"><h2>Quiz « Les Hommes préhistoriques » : pour les parents et les enseignants</h2>
+<p class="cq-niv">Cycles 2–3 · 8–11 ans</p><p><strong>Ce que l'enfant révise.</strong> La Préhistoire, des chasseurs-cueilleurs jusqu&#x27;à l&#x27;invention de l&#x27;écriture.</p>
+<p><strong>À la maison ou en classe.</strong> Le quiz est gratuit et sans inscription. Il fonctionne sur téléphone, tablette, ordinateur ou tableau numérique, et chaque réponse est expliquée.</p>
+<p class="cq-liens"><a href="/livres/prehistoire.html">Découvrir le livre et les activités</a><a href="/quiz/">Voir tous les quiz gratuits</a><a href="/#enseignants">Pistes pour la classe</a></p></section>
+<script src="/quiz/partage.js" data-titre="Les Hommes préhistoriques" data-slug="prehistoire" data-image="https://lecoindescurieux.eu/covers/B0DCSX6PPF.jpg" data-url="https://lecoindescurieux.eu/quiz/prehistoire/" defer></script>
+<script data-goatcounter="https://lecoindescurieux.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>(function(){var L={"B0D8BVZ36F":"La Forêt des Murmures","B0FX6BSLJP":"La classification des animaux","B0DMT1QX3R":"Le corps et les 5 sens","B0DF5TTQTD":"Le cycle de l'eau","B0FX6Q8M94":"La gravité","B0DWLNX1PJ":"Mission climat","B0DCSX6PPF":"La préhistoire","B0DKJNB688":"Rome et les Romains","B0DV3SR37H":"Le tour du monde","B0D9C14T4W":"Les métiers","B0F4MWLZY4":"Contre le harcèlement","B0DLBVXS27":"Lily et Téo sauvent Noël","B0G6Z4HQQ7":"Coloriage animaux du monde","B0DJ3R165T":"Contes de la forêt","B0DS8L5WXB":"20 histoires vraies","B0FHL1MT2D":"L'Univers à la portée de tous","B0GZF3FF1W":"Les trous noirs à la portée de tous","B0GNN53Q3K":"La physique quantique à la portée de tous","B0GVYJKSJF":"Le cerveau à la portée de tous","B0FVLH7M4H":"Nouvelles mystérieuses — Tome 1","B0FVLSBX71":"Nouvelles mystérieuses — Tome 2","B0HSYJGJKV":"La gravité à la portée de tous","B0HVZ2BBCL":"Le temps à la portée de tous"};document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="amazon."]');if(!a||!window.goatcounter||!goatcounter.count)return;var h=a.href,m=h.match(/\/dp\/([A-Z0-9]{10})/),p,t;if(m){p='amazon/'+m[1];t='Amazon : '+(L[m[1]]||m[1]);}else if(/stores\/author\/B0GZL1WYBG/.test(h)){p='amazon/page-auteur-maitresse-christele';t='Amazon : page auteur Maîtresse Christèle';}else if(/stores\/author/.test(h)){p='amazon/page-auteur-christele-gierden';t='Amazon : page auteur Christèle Gierden';}else{p='amazon/recherche';t='Amazon : recherche';}var mk=(h.match(/amazon\.(com|ca)\//)||[])[1];if(mk){p+='/'+(mk=='com'?'us':'ca');t+=' ('+(mk=='com'?'États-Unis':'Canada')+')';}goatcounter.count({path:p,title:t,event:true});});})();</script>
+</body>
+</html>

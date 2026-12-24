@@ -1,0 +1,235 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Quiz sur les volcans pour enfants, gratuit</title>
+<meta name="description" content="Quiz gratuit sur les volcans pour les enfants, à faire avec la vidéo de Téo. En ligne, sans inscription, à la maison ou en classe.">
+<link rel="canonical" href="https://lecoindescurieux.eu/quiz/volcans/">
+<link rel="icon" type="image/png" href="/logo.png">
+<meta property="og:title" content="Quiz : Les volcans"><meta property="og:description" content="Quiz gratuit sur les volcans pour les enfants, à faire avec la vidéo de Téo. En ligne, sans inscription, à la maison ou en classe."><meta property="og:image" content="https://lecoindescurieux.eu/og.jpg"><meta property="og:url" content="https://lecoindescurieux.eu/quiz/volcans/"><meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="Le coin des curieux"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/quiz/quiz.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["Quiz", "LearningResource"], "name": "Quiz : Les volcans", "url": "https://lecoindescurieux.eu/quiz/volcans/", "description": "Quiz gratuit sur les volcans pour les enfants, à faire avec la vidéo de Téo. En ligne, sans inscription, à la maison ou en classe.", "inLanguage": "fr", "isAccessibleForFree": true, "learningResourceType": "Quiz", "about": "Les volcans, à partir de la vidéo de Téo sur la chaîne YouTube « Le coin des curieux »", "author": {"@type": "Person", "@id": "https://lecoindescurieux.eu/#autrice", "name": "Maîtresse Christèle"}}</script>
+</head><body>
+<nav class="cq-haut" aria-label="Le coin des curieux"><a href="/"><img src="/logo.png" alt="" width="16" height="23">Le coin des curieux</a><a href="/quiz/">Tous les quiz</a></nav>
+
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&family=Andika:wght@400;700&display=swap">
+<style>
+/* Concept : un carnet de terrain de volcanologue, ardoise de basalte et orange de lave, une question par page avec une image de la vidéo de Téo */
+:root{
+  --bg:#e8ecf0;          /* ciel de cendre */
+  --paper:#fbfcfd;       /* page du carnet */
+  --ink:#1c2430;         /* basalte */
+  --muted:#525d6c;
+  --lava:#c2410c;        /* lave, accent principal */
+  --lava-ink:#ffffff;
+  --sky:#1d6f8a;         /* bleu du ciel, accent secondaire */
+  --ember:#f59e0b;       /* braise */
+  --good:#1f7a3d; --good-bg:#def3e4;
+  --bad:#b42318;  --bad-bg:#fde7e4;
+  --line:#cfd6de;
+  --display:"Grandstander","Trebuchet MS",system-ui,sans-serif;
+  --body:"Andika","Trebuchet MS",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12161d;--paper:#1b2230;--ink:#eef1f5;--muted:#a7b0bd;--lava:#fb7c3c;--lava-ink:#1a0d05;--sky:#6cc3dd;--ember:#fbbf24;
+  --good:#7fd497;--good-bg:#1d3a28;--bad:#ff9d90;--bad-bg:#432019;--line:#2f394a;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12161d;--paper:#1b2230;--ink:#eef1f5;--muted:#a7b0bd;--lava:#fb7c3c;--lava-ink:#1a0d05;--sky:#6cc3dd;--ember:#fbbf24;
+  --good:#7fd497;--good-bg:#1d3a28;--bad:#ff9d90;--bad-bg:#432019;--line:#2f394a;color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1.15rem;line-height:1.5;margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 32px}
+.book{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-weight:800;color:var(--lava);font-size:1.05rem}
+.brand small{display:block;font-family:var(--body);font-weight:400;color:var(--muted);font-size:.85rem}
+.steps{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.dot{width:18px;height:18px;border-radius:50% 50% 50% 8%;transform:rotate(-45deg);background:var(--line);transition:background .3s}
+.dot.ok{background:var(--lava)} .dot.ko{background:var(--muted);opacity:.45} .dot.now{background:var(--sky)}
+
+.page{background:var(--paper);border-radius:18px;border:2px solid var(--line);overflow:hidden;box-shadow:0 10px 30px -18px rgba(20,30,50,.5)}
+.pic{position:relative;aspect-ratio:4/3;max-width:100%;background:var(--line);overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+.chap{position:absolute;left:12px;top:12px;background:var(--paper);color:var(--lava);font-family:var(--display);font-weight:600;font-size:.85rem;padding:4px 12px;border-radius:999px}
+.inner{padding:20px 20px 24px;display:flex;flex-direction:column;gap:16px}
+.who{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:600;color:var(--sky);font-size:1rem}
+.who .badge-t{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--paper);background:var(--sky);font-size:.95rem}
+h1,h2{font-family:var(--display);font-weight:800;line-height:1.2;text-wrap:balance;margin:0}
+h2.q{font-size:1.45rem}
+.listen{align-self:flex-start;font:inherit;font-size:.95rem;border:2px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:4px 14px;cursor:pointer}
+.listen:hover{border-color:var(--sky);color:var(--sky)}
+.answers{display:grid;gap:10px}
+.ans{font:inherit;font-size:1.15rem;text-align:left;padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;display:flex;gap:12px;align-items:center;min-height:56px;transition:transform .12s,border-color .12s}
+.ans:hover:not(:disabled){border-color:var(--ember);transform:translateY(-2px)}
+.ans .k{flex:none;width:30px;height:30px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:.95rem;color:var(--lava)}
+.ans:disabled{cursor:default}
+.ans.right{border-color:var(--good);background:var(--good-bg)} .ans.right .k{background:var(--good);color:var(--paper)}
+.ans.wrong{border-color:var(--bad);background:var(--bad-bg)} .ans.wrong .k{background:var(--bad);color:var(--paper)}
+.ans.dim{opacity:.5}
+.fb{border-radius:14px;padding:14px 16px;border:2px dashed var(--line)}
+.fb strong{font-family:var(--display);font-size:1.15rem;display:block;margin-bottom:4px}
+.fb.good strong{color:var(--good)} .fb.bad strong{color:var(--bad)}
+.next,.go{font-family:var(--display);font-weight:800;font-size:1.2rem;border:none;border-radius:999px;padding:14px 26px;background:var(--lava);color:var(--lava-ink);cursor:pointer;align-self:flex-end}
+.go{align-self:flex-start}
+.next:hover,.go:hover{filter:brightness(1.08)}
+button:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.start h1{font-size:2rem;color:var(--lava)}
+.start p{margin:0}
+.levels{display:flex;gap:8px;flex-wrap:wrap}
+.tag{font-size:.9rem;background:var(--bg);border-radius:999px;padding:4px 12px;color:var(--muted)}
+.end h1{font-size:1.9rem;color:var(--lava)}
+.score{font-family:var(--display);font-weight:800;font-size:3.2rem;color:var(--ember);line-height:1;font-variant-numeric:tabular-nums}
+.badge{display:flex;gap:14px;align-items:center;background:var(--bg);border-radius:16px;padding:14px}
+.badge .medal{flex:none;width:64px;height:64px;border-radius:50%;background:var(--ember);display:grid;place-items:center;font-family:var(--display);font-weight:800;color:#4a2f00;font-size:1.6rem;border:4px solid var(--paper);box-shadow:0 0 0 3px var(--ember)}
+.recap{display:grid;gap:6px;font-size:1rem;margin:0;padding:0;list-style:none}
+.recap li{display:flex;gap:8px}
+.recap .m{flex:none;font-weight:700;width:22px}
+.recap .m.ok{color:var(--good)} .recap .m.ko{color:var(--bad)}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.ghost{font:inherit;font-weight:700;border:2px solid var(--lava);background:transparent;color:var(--lava);border-radius:999px;padding:12px 22px;cursor:pointer}
+footer{font-size:.85rem;color:var(--muted);text-align:center}
+@keyframes pop{0%{transform:scale(.96);opacity:.4}100%{transform:none;opacity:1}}
+.page{animation:pop .25s ease-out}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:420px){h2.q{font-size:1.25rem}.inner{padding:16px}}
+</style>
+
+<div class="book">
+  <header class="top">
+    <div class="brand">Le coin des curieux<small>Quiz des volcans</small></div>
+    <div class="steps" id="steps" aria-label="Progression"></div>
+  </header>
+  <main id="app"></main>
+  <footer>Quiz de la vidéo « Comment se forment les volcans ? » · Le coin des curieux</footer>
+</div>
+
+<script>
+const IMG = {"accueil": "m/a1.jpg", "roches": "m/a2.jpg", "gaz": "m/a3.jpg", "eruption": "m/a4.jpg", "lave": "m/a5.jpg", "cone": "m/a6.jpg", "plaques": "m/a7.jpg", "final": "m/a8.jpg"};
+const TOTAL = 7;
+const Q = [
+ {ch:"Sous la Terre",img:"roches",
+  q:"Que devient une partie des roches très chaudes, en profondeur ?",
+  a:["Elle fond et forme du magma","Elle gèle et forme de la glace","Elle s'envole et forme des nuages"],
+  e:"En profondeur, les roches sont très chaudes. Une partie fond, et cette roche fondue s'appelle le magma."},
+ {ch:"Sous la Terre",img:"gaz",
+  q:"Que contient le magma qui monte vers la surface ?",
+  a:["Des gaz, sous forme de bulles","Du sable très fin","De l'eau glacée"],
+  e:"Le magma contient des gaz. Quand il remonte, les bulles grossissent et poussent de plus en plus fort."},
+ {ch:"Le volcan se réveille",img:"eruption",
+  q:"Que peut projeter un volcan pendant une éruption ?",
+  a:["De la lave, des gaz et des cendres","Seulement de l'eau","Seulement du vent"],
+  e:"Pendant une éruption, le volcan rejette de la lave, des gaz et des cendres qui montent dans le ciel."},
+ {ch:"Après l'éruption",img:"lave",
+  q:"Que devient la lave en refroidissant ?",
+  a:["De la roche","De l'eau","Du sable doré"],
+  e:"En refroidissant, la lave durcit et devient de la roche."},
+ {ch:"Après l'éruption",img:"cone",
+  q:"Comment la montagne d'un volcan grandit-elle ?",
+  a:["Les roches s'accumulent au fil des éruptions","Elle pousse comme une plante","Le vent y apporte des cailloux"],
+  e:"À chaque éruption, la lave refroidie et les cendres forment de nouvelles couches. Au fil du temps, la montagne grandit."},
+ {ch:"Où trouve-t-on les volcans ?",img:"plaques",
+  q:"Où se forment beaucoup de volcans ?",
+  a:["Près des limites des plaques de la Terre","Seulement au milieu des déserts","Seulement au bord des lacs"],
+  e:"La surface de la Terre est découpée en grandes plaques qui bougent très lentement. Beaucoup de volcans se forment près de leur limite."},
+ {ch:"Le défi de Téo",img:"final",
+  q:"Quelle est la différence entre le magma et la lave ?",
+  a:["Le magma est sous terre, la lave est du magma sorti à la surface","Le magma est froid, la lave est chaude","Il n'y a aucune différence"],
+  e:"Sous la Terre, on parle de magma. Dès qu'il atteint la surface, on l'appelle la lave."}
+];
+const GRADES = [
+ [7,"Volcanologue !","Tu as tout compris, bravo explorateur !"],
+ [5,"Grand explorateur","Très bien joué ! Regarde encore la vidéo pour trouver les dernières réponses."],
+ [3,"Explorateur en herbe","Bon début ! Regarde la vidéo de Téo, puis rejoue."],
+ [0,"Apprenti curieux","Chaque explorateur commence quelque part. Regarde la vidéo et retente ta chance."]
+];
+const $ = s => document.querySelector(s);
+const app = $("#app"), stepsEl = $("#steps");
+let i = 0, results = [];
+
+function drawSteps(now){
+  stepsEl.innerHTML = Q.map((_,n)=>{
+    const c = results[n]===true?"ok":results[n]===false?"ko":(n===now?"now":"");
+    return `<span class="dot ${c}"></span>`;
+  }).join("");
+}
+function start(){
+  i=0; results=[]; drawSteps(-1);
+  app.innerHTML = `<section class="page start">
+    <div class="pic"><img src="${IMG.accueil}" alt="Téo, explorateur, devant un volcan en éruption"></div>
+    <div class="inner">
+      <h1>Deviens volcanologue avec Téo !</h1>
+      <p>Téo te pose ${TOTAL} questions sur les volcans. Chaque bonne réponse allume une flamme en haut de l'écran.</p>
+      <div class="levels"><span class="tag">Sciences de la Terre</span><span class="tag">${TOTAL} questions</span></div>
+      <button class="go" id="go">C'est parti !</button>
+    </div></section>`;
+  $("#go").onclick = show;
+}
+function end(){
+  const score = results.filter(Boolean).length;
+  const g = GRADES.find(x=>score>=x[0]);
+  drawSteps(-1);
+  app.innerHTML = `<section class="page end">
+    <div class="pic"><img src="${IMG.final}" alt="Téo te félicite"></div>
+    <div class="inner">
+      <h1>${g[1]}</h1>
+      <div class="score">${score} / ${TOTAL}</div>
+      <div class="badge"><div class="medal">${score}</div><p style="margin:0">${g[2]}</p></div>
+      <ul class="recap">${Q.map((q,n)=>`<li><span class="m ${results[n]?"ok":"ko"}">${results[n]?"✓":"✗"}</span><span>${q.q}</span></li>`).join("")}</ul>
+      <p style="margin:0">Merci d'avoir joué avec Téo ! D'autres vidéos t'attendent sur la chaîne « Le coin des curieux ».</p>
+      <div class="row"><button class="ghost" id="again">Rejouer</button></div>
+    </div></section>`;
+  $("#again").onclick = start;
+}
+function speak(t){
+  try{
+    if(!("speechSynthesis" in window)) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(t); u.lang="fr-FR"; u.rate=.95;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+/* mélange l'ordre des réponses à l'affichage, la bonne reste repérée par data-right */
+function show(){
+  const q = Q[i];
+  const order = q.a.map((_,n)=>n).sort(()=>Math.random()-.5);
+  const answers = order.map(n=>({t:q.a[n],right:n===0}));
+  drawSteps(i);
+  app.innerHTML = `<section class="page">
+    <div class="pic"><img src="${IMG[q.img]}" alt=""><span class="chap">${q.ch}</span></div>
+    <div class="inner">
+      <div class="who"><span class="badge-t">T</span>Téo te demande · question ${i+1} sur ${TOTAL}</div>
+      <h2 class="q">${q.q}</h2>
+      <button class="listen" id="listen" type="button">🔊 Écouter la question</button>
+      <div class="answers" id="answers">${answers.map((a,n)=>`<button class="ans" data-n="${n}" data-right="${a.right?1:0}"><span class="k">${"ABC"[n]}</span><span>${a.t}</span></button>`).join("")}</div>
+      <div id="fb"></div>
+    </div></section>`;
+  $("#listen").onclick=()=>speak(q.q+" "+answers.map((a,n)=>"Réponse "+"ABC"[n]+" : "+a.t).join(". "));
+  document.querySelectorAll(".ans").forEach(b=>b.onclick=()=>answer(+b.dataset.n, b.dataset.right==="1"));
+}
+function answer(n, ok){
+  const q = Q[i];
+  results[i]=ok;
+  document.querySelectorAll(".ans").forEach(b=>{
+    b.disabled=true;
+    if(b.dataset.right==="1") b.classList.add("right");
+    else if(+b.dataset.n===n) b.classList.add("wrong");
+    else b.classList.add("dim");
+  });
+  drawSteps(i+1<TOTAL?i+1:-1);
+  $("#fb").innerHTML = `<div class="fb ${ok?"good":"bad"}"><strong>${ok?"Génial !":"Pas tout à fait…"}</strong>${ok?"":"La bonne réponse : "+q.a[0]+". "}${q.e}</div>
+    <div class="row" style="margin-top:12px"><button class="next" id="next">${i+1<TOTAL?"Question suivante":"Voir mon score"}</button></div>`;
+  $("#next").onclick=()=>{ if(i+1<TOTAL){i++;show();} else end(); };
+  $("#next").focus();
+}
+start();
+</script>
+
+<section class="cq-info"><h2>Quiz « Les volcans » : pour les parents et les enseignants</h2>
+<p><strong>Ce que l'enfant révise.</strong> Les volcans, à partir de la vidéo de Téo sur la chaîne YouTube « Le coin des curieux ».</p>
+<p><strong>À la maison ou en classe.</strong> Le quiz est gratuit et sans inscription. Il fonctionne sur téléphone, tablette, ordinateur ou tableau numérique, et chaque réponse est expliquée.</p>
+<p class="cq-liens"><a href="/quiz/">Voir tous les quiz gratuits</a><a href="/#enseignants">Pistes pour la classe</a></p></section>
+<script src="/quiz/partage.js" data-titre="Les volcans" data-slug="volcans" data-image="https://lecoindescurieux.eu/og.jpg" data-url="https://lecoindescurieux.eu/quiz/volcans/" defer></script>
+<script data-goatcounter="https://lecoindescurieux.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>(function(){var L={"B0D8BVZ36F":"La Forêt des Murmures","B0FX6BSLJP":"La classification des animaux","B0DMT1QX3R":"Le corps et les 5 sens","B0DF5TTQTD":"Le cycle de l'eau","B0FX6Q8M94":"La gravité","B0DWLNX1PJ":"Mission climat","B0DCSX6PPF":"La préhistoire","B0DKJNB688":"Rome et les Romains","B0DV3SR37H":"Le tour du monde","B0D9C14T4W":"Les métiers","B0F4MWLZY4":"Contre le harcèlement","B0DLBVXS27":"Lily et Téo sauvent Noël","B0G6Z4HQQ7":"Coloriage animaux du monde","B0DJ3R165T":"Contes de la forêt","B0DS8L5WXB":"20 histoires vraies","B0FHL1MT2D":"L'Univers à la portée de tous","B0GZF3FF1W":"Les trous noirs à la portée de tous","B0GNN53Q3K":"La physique quantique à la portée de tous","B0GVYJKSJF":"Le cerveau à la portée de tous","B0FVLH7M4H":"Nouvelles mystérieuses — Tome 1","B0FVLSBX71":"Nouvelles mystérieuses — Tome 2","B0HSYJGJKV":"La gravité à la portée de tous","B0HVZ2BBCL":"Le temps à la portée de tous"};document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="amazon."]');if(!a||!window.goatcounter||!goatcounter.count)return;var h=a.href,m=h.match(/\/dp\/([A-Z0-9]{10})/),p,t;if(m){p='amazon/'+m[1];t='Amazon : '+(L[m[1]]||m[1]);}else if(/stores\/author\/B0GZL1WYBG/.test(h)){p='amazon/page-auteur-maitresse-christele';t='Amazon : page auteur Maîtresse Christèle';}else if(/stores\/author/.test(h)){p='amazon/page-auteur-christele-gierden';t='Amazon : page auteur Christèle Gierden';}else{p='amazon/recherche';t='Amazon : recherche';}var mk=(h.match(/amazon\.(com|ca)\//)||[])[1];if(mk){p+='/'+(mk=='com'?'us':'ca');t+=' ('+(mk=='com'?'États-Unis':'Canada')+')';}goatcounter.count({path:p,title:t,event:true});});})();</script>
+</body></html>

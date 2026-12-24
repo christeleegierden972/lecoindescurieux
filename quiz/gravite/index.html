@@ -1,0 +1,280 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Quiz sur la gravité pour enfants (8-11 ans), gratuit</title>
+<meta name="description" content="Quiz gratuit sur la gravité pour les 8-11 ans : pourquoi les objets tombent, la Lune, les planètes. En ligne, sans inscription, avec Lily et Téo.">
+<link rel="canonical" href="https://lecoindescurieux.eu/quiz/gravite/">
+<link rel="icon" type="image/png" href="/logo.png">
+<meta property="og:title" content="Quiz : Les mystères de la gravité"><meta property="og:description" content="Quiz gratuit sur la gravité pour les 8-11 ans : pourquoi les objets tombent, la Lune, les planètes. En ligne, sans inscription, avec Lily et Téo."><meta property="og:image" content="https://lecoindescurieux.eu/covers/B0FX6Q8M94.jpg"><meta property="og:url" content="https://lecoindescurieux.eu/quiz/gravite/"><meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="Le coin des curieux"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/quiz/quiz.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["Quiz", "LearningResource"], "name": "Quiz : Les mystères de la gravité", "url": "https://lecoindescurieux.eu/quiz/gravite/", "description": "Quiz gratuit sur la gravité pour les 8-11 ans : pourquoi les objets tombent, la Lune, les planètes. En ligne, sans inscription, avec Lily et Téo.", "inLanguage": "fr", "isAccessibleForFree": true, "learningResourceType": "Quiz", "about": "Pourquoi les objets tombent, ce qui retient les planètes autour du Soleil, et bien d'autres mystères de la gravité", "author": {"@type": "Person", "@id": "https://lecoindescurieux.eu/#autrice", "name": "Maîtresse Christèle"}, "educationalLevel": "Cycles 2–3 · 8–11 ans"}</script>
+</head><body>
+<nav class="cq-haut" aria-label="Le coin des curieux"><a href="/"><img src="/logo.png" alt="" width="16" height="23">Le coin des curieux</a><a href="/quiz/">Tous les quiz</a></nav>
+
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&family=Andika:wght@400;700&display=swap">
+<style>
+/* Layout : un carnet d'explorateur à une colonne — une question par page, illustration du livre en haut, réponses en grosses étiquettes */
+:root{
+  --bg:#e7e9f6;          /* ciel du laboratoire */
+  --paper:#fffdf8;       /* page du carnet */
+  --ink:#1f2340;         /* texte */
+  --muted:#575c7d;
+  --forest:#3a3f8f;      /* bleu nuit cosmique, accent principal */
+  --sun:#f0b43a;         /* or des étoiles */
+  --sky:#2f8f9d;         /* turquoise du rayon lumineux */
+  --good:#2e8b4a; --good-bg:#dff3e3;
+  --bad:#c4532f;  --bad-bg:#fbe5dc;
+  --line:#d3d6ea;
+  --display:"Grandstander","Comic Sans MS","Trebuchet MS",system-ui,sans-serif;
+  --body:"Andika","Trebuchet MS",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12142a;--paper:#1c1f3b;--ink:#eceefa;--muted:#a9adcc;--forest:#9aa3ff;--sun:#f5c552;--sky:#6cc8d4;
+  --good:#7fd497;--good-bg:#1f3a26;--bad:#f19a7a;--bad-bg:#3d2219;--line:#2f3358;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12142a;--paper:#1c1f3b;--ink:#eceefa;--muted:#a9adcc;--forest:#9aa3ff;--sun:#f5c552;--sky:#6cc8d4;
+  --good:#7fd497;--good-bg:#1f3a26;--bad:#f19a7a;--bad-bg:#3d2219;--line:#2f3358;color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1.15rem;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 32px}
+.book{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-weight:800;color:var(--forest);font-size:1.05rem;letter-spacing:.01em}
+.brand small{display:block;font-family:var(--body);font-weight:400;color:var(--muted);font-size:.85rem}
+.leaves{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.leaf{width:20px;height:20px;background:var(--line);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);transition:background .3s}
+.leaf.ok{background:var(--sun)} .leaf.ko{background:var(--muted);opacity:.45} .leaf.now{background:var(--sky)}
+
+.page{background:var(--paper);border-radius:18px;border:2px solid var(--line);overflow:hidden;box-shadow:0 10px 30px -18px rgba(30,60,30,.45)}
+.pic{position:relative;aspect-ratio:4/3;max-width:100%;background:var(--line);overflow:hidden}
+.pic.cover{aspect-ratio:1/1.03}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.chap{position:absolute;left:12px;top:12px;background:var(--paper);color:var(--forest);font-family:var(--display);font-weight:600;font-size:.85rem;padding:4px 12px;border-radius:999px}
+.inner{padding:20px 20px 24px;display:flex;flex-direction:column;gap:16px}
+.who{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:600;color:var(--sky);font-size:1rem}
+.who .dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--paper);background:var(--sky);font-size:.95rem}
+.who.lily .dot{background:#d9708f} .who.lily{color:#c25576}
+.who.zigzag .dot{background:var(--forest)} .who.zigzag{color:var(--forest)}
+h1,h2{font-family:var(--display);font-weight:800;line-height:1.2;text-wrap:balance;margin:0}
+h2.q{font-size:1.45rem}
+.listen{align-self:flex-start;font:inherit;font-size:.95rem;border:2px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:4px 14px;cursor:pointer}
+.listen:hover{border-color:var(--sky);color:var(--sky)}
+.answers{display:grid;gap:10px}
+.ans{font:inherit;font-size:1.15rem;text-align:left;padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;display:flex;gap:12px;align-items:center;min-height:56px;transition:transform .12s,border-color .12s}
+.ans:hover:not(:disabled){border-color:var(--sun);transform:translateY(-2px)}
+.ans .k{flex:none;width:30px;height:30px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:.95rem;color:var(--forest)}
+.ans:disabled{cursor:default}
+.ans.right{border-color:var(--good);background:var(--good-bg)} .ans.right .k{background:var(--good);color:var(--paper)}
+.ans.wrong{border-color:var(--bad);background:var(--bad-bg)} .ans.wrong .k{background:var(--bad);color:var(--paper)}
+.ans.dim{opacity:.5}
+.fb{border-radius:14px;padding:14px 16px;border:2px dashed var(--line)}
+.fb strong{font-family:var(--display);font-size:1.15rem;display:block;margin-bottom:4px}
+.fb.good strong{color:var(--good)} .fb.bad strong{color:var(--bad)}
+.next,.go{font-family:var(--display);font-weight:800;font-size:1.2rem;border:none;border-radius:999px;padding:14px 26px;background:var(--forest);color:var(--paper);cursor:pointer;align-self:flex-end}
+.next:hover,.go:hover{filter:brightness(1.08)}
+button:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.start h1{font-size:2rem;color:var(--forest)}
+.start p{margin:0}
+.levels{display:flex;gap:8px;flex-wrap:wrap}
+.choices{display:grid;gap:12px}
+.choice{font:inherit;text-align:left;display:flex;flex-direction:column;gap:2px;padding:16px 18px;border-radius:16px;border:2px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;transition:transform .12s,border-color .12s}
+.choice:hover{border-color:var(--sun);transform:translateY(-2px)}
+.choice b{font-family:var(--display);font-weight:800;font-size:1.25rem;color:var(--forest)}
+.choice span{color:var(--muted);font-size:1rem}
+.more{border:2px dashed var(--sun);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.more p{margin:0}
+.tag{font-size:.9rem;background:var(--bg);border-radius:999px;padding:4px 12px;color:var(--muted)}
+.end h1{font-size:1.9rem;color:var(--forest)}
+.score{font-family:var(--display);font-weight:800;font-size:3.2rem;color:var(--sun);line-height:1;font-variant-numeric:tabular-nums}
+.badge{display:flex;gap:14px;align-items:center;background:var(--bg);border-radius:16px;padding:14px}
+.badge .medal{flex:none;width:64px;height:64px;border-radius:50%;background:var(--sun);display:grid;place-items:center;font-family:var(--display);font-weight:800;color:#5a3d00;font-size:1.6rem;border:4px solid var(--paper);box-shadow:0 0 0 3px var(--sun)}
+.recap{display:grid;gap:6px;font-size:1rem;margin:0;padding:0;list-style:none}
+.recap li{display:flex;gap:8px}
+.recap .m{flex:none;font-weight:700;width:22px}
+.recap .m.ok{color:var(--good)} .recap .m.ko{color:var(--bad)}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.ghost{font:inherit;font-weight:700;border:2px solid var(--forest);background:transparent;color:var(--forest);border-radius:999px;padding:12px 22px;cursor:pointer}
+.buy{display:flex;gap:16px;align-items:center;border:2px solid var(--sun);border-radius:16px;padding:14px;flex-wrap:wrap}
+.buy img{width:96px;height:auto;border-radius:8px;flex:none;box-shadow:0 6px 14px -8px rgba(0,0,0,.5)}
+.buy .t{flex:1 1 200px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.buy p{margin:0;font-size:1.05rem}
+.buy a{align-self:flex-start;font-family:var(--display);font-weight:800;text-decoration:none;background:var(--sun);color:#3d2a00;border-radius:999px;padding:10px 20px}
+.buy a:hover{filter:brightness(1.05)}
+.buy a:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+footer{font-size:.85rem;color:var(--muted);text-align:center}
+@keyframes pop{0%{transform:scale(.96);opacity:.4}100%{transform:none;opacity:1}}
+.page{animation:pop .25s ease-out}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:420px){h2.q{font-size:1.25rem}.inner{padding:16px}}
+</style>
+
+<div class="book">
+  <header class="top">
+    <div class="brand">Lily et Téo<small>Les mystères de la gravité</small></div>
+    <div class="leaves" id="leaves" aria-label="Progression"></div>
+  </header>
+  <main id="app"></main>
+  <footer>Quiz du livre « Lily et Téo, les mystères de la gravité » · Maîtresse Christèle</footer>
+</div>
+
+<script>
+const IMG = {"salle_galaxies": "m/a1.jpg", "galaxie": "m/a2.jpg", "etoiles": "m/a3.jpg", "gardien": "m/a4.jpg", "trampoline": "m/a5.jpg", "trou_noir2": "m/a6.jpg", "trou_noir": "m/a7.jpg", "systeme_solaire": "m/a8.jpg", "entree": "m/a9.jpg", "couverture": "m/a10.jpg", "salle_planetes": "m/a11.jpg", "sauts": "m/a12.jpg", "pomme": "m/a13.jpg", "galaxie2": "m/a14.jpg"};
+const WHO = {lily:["Lily","L"],teo:["Téo","T"],zigzag:["Le gardien","G"]};
+const Q = [
+ {ch:"Chapitre 1 · Le secret de la gravité",img:"pomme",who:"zigzag",
+  q:"Qu'est-ce que la gravité ?",
+  a:["Une force invisible qui attire les objets vers le sol","Un vent très fort qui pousse les objets","Une colle magique posée sur le sol"],
+  e:"La gravité est une force invisible. C'est elle qui attire tous les objets vers le sol."},
+ {ch:"Chapitre 1 · Le secret de la gravité",img:"gardien",who:"zigzag",
+  q:"Quel savant a découvert la loi de la gravité en regardant tomber une pomme ?",
+  a:["Newton","Pasteur","Napoléon"],
+  e:"Quand une pomme est mûre, elle tombe de l'arbre. C'est comme ça que Newton a découvert la loi de la gravité, il y a très longtemps."},
+ {ch:"Chapitre 1 · Le secret de la gravité",img:"sauts",who:"lily",
+  q:"Quand on saute sur le lit, pourquoi retombe-t-on toujours sur le matelas ?",
+  a:["À cause de la gravité","Parce qu'on est fatigué","Parce que le lit est trop mou"],
+  e:"C'est la gravité qui fait qu'on ne s'envole pas quand on saute en l'air. La Terre nous attire vers elle, comme un aimant géant."},
+ {ch:"Chapitre 1 · Le secret de la gravité",img:"trampoline",who:"teo",
+  q:"Sur le trampoline du gardien, que fait une grosse boule très lourde ?",vq:"Sur le trampoline, que fait une grosse boule très lourde ?",
+  a:["Elle creuse la toile","Elle rebondit jusqu'au plafond","Elle laisse la toile toute plate"],
+  e:"Plus la boule est lourde, plus elle creuse la toile. La Terre fait pareil avec l'espace, et les objets roulent vers le creux."},
+ {ch:"Chapitre 1 · Le secret de la gravité",img:"etoiles",who:"zigzag",
+  q:"Sur la Lune, la gravité est moins forte que sur la Terre. Comment serais-tu ?",
+  a:["Plus léger","Plus lourd","Exactement pareil"],
+  e:"Sur une planète plus petite ou sur la Lune, la gravité est moins forte : toi et les objets seriez plus légers."},
+ {ch:"Chapitre 1 · Le secret de la gravité",img:"salle_planetes",who:"teo",
+  q:"Et sur une planète beaucoup plus grosse que la Terre ?",
+  a:["La gravité est plus forte, on est plus lourd","La gravité disparaît","On flotte dans les airs"],
+  e:"Une planète plus grosse creuse un trou plus gros dans l'espace. La gravité y est plus forte, et nous serions plus lourds."},
+ {ch:"Chapitre 2 · La danse cosmique des planètes",img:"systeme_solaire",who:"lily",
+  q:"Pourquoi les planètes tournent-elles autour du Soleil ?",
+  a:["À cause de la gravité du Soleil","Parce que le vent les pousse","Parce qu'elles sont attachées par des fils"],
+  e:"Le Soleil est si gigantesque qu'il creuse un trou profond dans la toile de l'espace. Les planètes sont attirées vers lui."},
+ {ch:"Chapitre 2 · La danse cosmique des planètes",img:"salle_planetes",who:"lily",
+  q:"Pourquoi les planètes ne s'écrasent-elles pas sur le Soleil ?",
+  a:["Parce qu'elles tournent très vite autour de lui","Parce qu'elles sont trop petites","Parce que le Soleil les repousse"],
+  e:"Les planètes tournent beaucoup trop vite pour tomber. Elles restent en sécurité sur leur orbite."},
+ {ch:"Chapitre 2 · La danse cosmique des planètes",img:"systeme_solaire",who:"zigzag",
+  q:"Quelle planète tourne le plus vite autour du Soleil ?",
+  a:["Mercure, la plus proche du Soleil","Neptune, la plus éloignée","La Terre"],
+  e:"Plus une planète est proche du Soleil, plus elle doit tourner vite. Mercure virevolte, tandis que Neptune prend tout son temps."},
+ {ch:"Chapitre 3 · La valse des galaxies",img:"galaxie",who:"lily",
+  q:"Comment s'appelle notre galaxie ?",
+  a:["La Voie lactée","La Grande Ourse","La Voie du Soleil"],
+  e:"Notre système solaire se trouve dans une galaxie qui s'appelle la Voie lactée."},
+ {ch:"Chapitre 3 · La valse des galaxies",img:"salle_galaxies",who:"teo",
+  q:"Combien d'étoiles y a-t-il dans une galaxie ?",
+  a:["Des milliards","Une dizaine","Cent"],
+  e:"Il y a des milliards d'étoiles dans chaque galaxie. C'est la gravité qui les garde ensemble, comme des danseurs dans une valse."},
+ {ch:"Chapitre 3 · La valse des galaxies",img:"galaxie2",who:"teo",
+  q:"Qu'est-ce qu'une année-lumière ?",
+  a:["La distance que parcourt la lumière en 1 an","Le temps qu'il faut pour allumer une lampe","Une année passée sur la Lune"],
+  e:"Une année-lumière, c'est environ 10 000 milliards de kilomètres ! Notre Voie lactée mesure 100 000 années-lumière."},
+ {ch:"Chapitre 4 · Le mystère des trous noirs",img:"trou_noir",who:"lily",
+  q:"Pourquoi les trous noirs sont-ils noirs ?",
+  a:["Même la lumière ne peut pas en sortir","Ils sont peints en noir","Ils sont éteints la nuit"],
+  e:"La gravité d'un trou noir est si forte que rien ne peut en ressortir, pas même la lumière. C'est pour ça qu'on ne peut pas les voir."},
+ {ch:"Chapitre 4 · Le mystère des trous noirs",img:"trou_noir2",who:"teo",
+  q:"Si on ne peut pas voir un trou noir, comment sait-on qu'il est là ?",
+  a:["En observant le mouvement des étoiles autour","En l'écoutant avec un micro","En lui envoyant une lettre"],
+  e:"Quand des étoiles sont attirées par une très grande force sans qu'on voie d'où elle vient, c'est qu'il y a un trou noir."}
+];
+const GOOD=["Bravo, petit génie !","Super, tu as l'œil !","Exactement !","Bien joué !","Génial !","Tu as tout compris !"];
+const BAD=["Presque !","Pas tout à fait…","Oups, essaie de t'en souvenir !"];
+const app=document.getElementById('app'), leavesEl=document.getElementById('leaves');
+let order=[],i=0,res=[],mode='livre',QS=Q;
+const VIDEO=[0,2,3,6,7];
+function qt(it){return mode==='video'&&it.vq?it.vq:it.q}
+
+function shuffle(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+function speak(t){try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';u.rate=.92;
+  const v=s.getVoices().find(v=>v.lang&&v.lang.startsWith('fr'));if(v)u.voice=v;s.speak(u)}catch(e){}}
+function leaves(){leavesEl.innerHTML=QS.map((_,k)=>`<span class="leaf ${res[k]===true?'ok':res[k]===false?'ko':''} ${k===i&&res.length<QS.length&&order.length?'now':''}"></span>`).join('')}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+function start(){
+  order=[];res=[];i=0;QS=Q;leaves();leavesEl.innerHTML='';
+  app.innerHTML=`<section class="page start">
+   <div class="pic cover"><img src="${IMG.couverture}" alt="Couverture du livre Lily et Téo, les mystères de la gravité"></div>
+   <div class="inner">
+    <h1>Perce les mystères de la gravité !</h1>
+    <p>Bonjour, petit curieux ! Comment as-tu découvert les mystères de la gravité avec Lily et Téo ?</p>
+    <div class="choices">
+     <button class="choice" id="cv"><b>🎬 J'ai regardé la vidéo</b><span>Le quiz de la vidéo de Téo · ${VIDEO.length} questions</span></button>
+     <button class="choice" id="cl"><b>📖 J'ai lu le livre</b><span>Le grand quiz du livre · ${Q.length} questions</span></button>
+    </div>
+   </div></section>`;
+  document.getElementById('cv').onclick=()=>begin('video');
+  document.getElementById('cl').onclick=()=>begin('livre');
+}
+function begin(m){
+  mode=m;QS=m==='video'?VIDEO.map(k=>Q[k]):Q;
+  order=QS.map(()=>null);res=[];i=0;show();
+}
+
+function show(){
+  leaves();
+  const it=QS[i], ans=shuffle(it.a.map((t,k)=>({t,ok:k===0}))), w=WHO[it.who];
+  app.innerHTML=`<section class="page">
+   <div class="pic"><img src="${IMG[it.img]}" alt=""><span class="chap">${esc(mode==='video'?'La vidéo de Téo · La gravité':it.ch)}</span></div>
+   <div class="inner">
+    <div class="who ${it.who}"><span class="dot">${w[1]}</span>${w[0]} te demande · question ${i+1} sur ${QS.length}</div>
+    <h2 class="q">${esc(qt(it))}</h2>
+    <button class="listen" id="listen">🔊 Écouter la question</button>
+    <div class="answers">${ans.map((a,k)=>`<button class="ans" data-ok="${a.ok}"><span class="k">${'ABC'[k]}</span><span>${esc(a.t)}</span></button>`).join('')}</div>
+    <div id="after"></div>
+   </div></section>`;
+  document.getElementById('listen').onclick=()=>speak(qt(it)+' '+ans.map((a,k)=>'ABC'[k]+' : '+a.t).join('. '));
+  app.querySelectorAll('.ans').forEach(b=>b.onclick=()=>pick(b,it));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function pick(b,it){
+  try{speechSynthesis.cancel()}catch(e){}
+  const ok=b.dataset.ok==='true';res[i]=ok;
+  app.querySelectorAll('.ans').forEach(x=>{x.disabled=true;
+    if(x.dataset.ok==='true')x.classList.add('right');else if(x===b)x.classList.add('wrong');else x.classList.add('dim')});
+  const t=ok?GOOD[Math.floor(Math.random()*GOOD.length)]:BAD[Math.floor(Math.random()*BAD.length)];
+  const right=it.a[0];
+  document.getElementById('after').innerHTML=`<div class="fb ${ok?'good':'bad'}"><strong>${t}</strong>${ok?'':`La bonne réponse : ${esc(right)}. `}${esc(it.e)}</div>
+    <div class="row" style="margin-top:14px"><button class="next" id="next">${i<QS.length-1?'Question suivante':'Voir mon score'}</button></div>`;
+  leaves();
+  const n=document.getElementById('next');n.focus({preventScroll:true});
+  n.onclick=()=>{i++; i<QS.length?show():end()};
+}
+
+function end(){
+  const s=res.filter(Boolean).length, n=QS.length, V=mode==='video';
+  const [title,msg]= s===n?["Astronome expert !",V?"Téo est fier de toi : tu as tout compris à la vidéo !":"Le gardien est fier de toi : tu connais tous les secrets de la gravité."]
+    : s>=n*0.7?["Grand astronome !",V?"Tu as très bien écouté Téo. Encore un petit effort pour tout savoir !":"Tu as très bien écouté le gardien. Encore un petit effort pour tout savoir !"]
+    : s>=n*0.4?["Astronome en herbe",V?"Revois la vidéo de Téo, puis rejoue pour allumer plus d'étoiles.":"Relis l'aventure de Lily et Téo, puis rejoue pour allumer plus d'étoiles."]
+    : ["Apprenti astronome",V?"Chaque astronome commence quelque part ! Revois la vidéo et retente ta chance.":"Chaque astronome commence quelque part ! Relis le livre et retente ta chance."];
+  leaves();
+  app.innerHTML=`<section class="page end">
+   <div class="pic"><img src="${IMG.sauts}" alt="Lily et Téo sautent sur le trampoline du laboratoire"></div>
+   <div class="inner">
+    <h1>${title}</h1>
+    <div class="badge"><div class="medal">${s}</div><div><div class="score">${s} / ${n}</div>${msg}</div></div>
+    <ul class="recap">${QS.map((q,k)=>`<li><span class="m ${res[k]?'ok':'ko'}">${res[k]?'✓':'✗'}</span><span>${esc(qt(q))}</span></li>`).join('')}</ul>
+    ${V?`<div class="more"><p><strong>Tu veux aller plus loin ?</strong> Sais-tu ce qu'est une année-lumière, ou pourquoi les trous noirs sont noirs ? Lily et Téo t'emmènent bien plus loin dans leur livre, avec un grand quiz de ${Q.length} questions.</p><button class="ghost" id="tolivre" style="align-self:flex-start">📖 Essayer le grand quiz du livre</button></div>`:''}
+    <div class="buy"><img src="${IMG.couverture}" alt="Couverture du livre"><div class="t">
+      <p><strong>Retrouve toutes les aventures de Lily et Téo</strong> dans le livre « Les mystères de la gravité », disponible sur Amazon.</p>
+      <a href="https://www.amazon.fr/dp/B0FX6Q8M94" target="_blank" rel="noopener">Découvrir le livre sur Amazon</a></div></div>
+    <div class="row"><button class="ghost" id="again">Rejouer</button></div>
+   </div></section>`;
+  document.getElementById('again').onclick=start;
+  const tl=document.getElementById('tolivre'); if(tl) tl.onclick=()=>begin('livre');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+start();
+</script>
+
+<section class="cq-info"><h2>Quiz « Les mystères de la gravité » : pour les parents et les enseignants</h2>
+<p class="cq-niv">Cycles 2–3 · 8–11 ans</p><p><strong>Ce que l'enfant révise.</strong> Pourquoi les objets tombent, ce qui retient les planètes autour du Soleil, et bien d&#x27;autres mystères de la gravité.</p>
+<p><strong>À la maison ou en classe.</strong> Le quiz est gratuit et sans inscription. Il fonctionne sur téléphone, tablette, ordinateur ou tableau numérique, et chaque réponse est expliquée.</p>
+<p class="cq-liens"><a href="/livres/gravite.html">Découvrir le livre et les activités</a><a href="/quiz/">Voir tous les quiz gratuits</a><a href="/#enseignants">Pistes pour la classe</a></p></section>
+<script src="/quiz/partage.js" data-titre="Les mystères de la gravité" data-slug="gravite" data-image="https://lecoindescurieux.eu/covers/B0FX6Q8M94.jpg" data-url="https://lecoindescurieux.eu/quiz/gravite/" defer></script>
+<script data-goatcounter="https://lecoindescurieux.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>(function(){var L={"B0D8BVZ36F":"La Forêt des Murmures","B0FX6BSLJP":"La classification des animaux","B0DMT1QX3R":"Le corps et les 5 sens","B0DF5TTQTD":"Le cycle de l'eau","B0FX6Q8M94":"La gravité","B0DWLNX1PJ":"Mission climat","B0DCSX6PPF":"La préhistoire","B0DKJNB688":"Rome et les Romains","B0DV3SR37H":"Le tour du monde","B0D9C14T4W":"Les métiers","B0F4MWLZY4":"Contre le harcèlement","B0DLBVXS27":"Lily et Téo sauvent Noël","B0G6Z4HQQ7":"Coloriage animaux du monde","B0DJ3R165T":"Contes de la forêt","B0DS8L5WXB":"20 histoires vraies","B0FHL1MT2D":"L'Univers à la portée de tous","B0GZF3FF1W":"Les trous noirs à la portée de tous","B0GNN53Q3K":"La physique quantique à la portée de tous","B0GVYJKSJF":"Le cerveau à la portée de tous","B0FVLH7M4H":"Nouvelles mystérieuses — Tome 1","B0FVLSBX71":"Nouvelles mystérieuses — Tome 2","B0HSYJGJKV":"La gravité à la portée de tous","B0HVZ2BBCL":"Le temps à la portée de tous"};document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="amazon."]');if(!a||!window.goatcounter||!goatcounter.count)return;var h=a.href,m=h.match(/\/dp\/([A-Z0-9]{10})/),p,t;if(m){p='amazon/'+m[1];t='Amazon : '+(L[m[1]]||m[1]);}else if(/stores\/author\/B0GZL1WYBG/.test(h)){p='amazon/page-auteur-maitresse-christele';t='Amazon : page auteur Maîtresse Christèle';}else if(/stores\/author/.test(h)){p='amazon/page-auteur-christele-gierden';t='Amazon : page auteur Christèle Gierden';}else{p='amazon/recherche';t='Amazon : recherche';}var mk=(h.match(/amazon\.(com|ca)\//)||[])[1];if(mk){p+='/'+(mk=='com'?'us':'ca');t+=' ('+(mk=='com'?'États-Unis':'Canada')+')';}goatcounter.count({path:p,title:t,event:true});});})();</script>
+</body></html>

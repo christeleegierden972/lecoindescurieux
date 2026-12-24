@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&family=Andika:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#eaf3e2,#152015);--paper:light-dark(#fffdf6,#1f2b1e);--ink:light-dark(#24331f,#eef3e6);--muted:light-dark(#5c6b55,#aebaa5);
+--forest:light-dark(#2f6b3a,#7cc58a);--sun:light-dark(#f2b632,#f5c552);--sky:light-dark(#3d8fc4,#7bbbe6);
+--good:light-dark(#2e8b4a,#7fd497);--good-bg:light-dark(#dff3e3,#1f3a26);--bad:light-dark(#c4532f,#f19a7a);--line:light-dark(#d6e0cc,#34452f);
+--display:"Grandstander","Trebuchet MS",system-ui,sans-serif;--body:"Andika","Trebuchet MS",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 var(--body);padding:20px max(16px,4vw) 32px;overflow-x:clip}
+.book{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-weight:800;color:var(--forest);font-size:1.05rem}
+.brand small{display:block;font-family:var(--body);font-weight:400;color:var(--muted);font-size:.85rem}
+.stars{display:flex;gap:5px;flex-wrap:wrap}
+.star{width:20px;height:20px;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);background:var(--line);transition:background .3s}
+.star.ok{background:var(--sun)}.star.now{background:var(--sky)}
+.page{background:var(--paper);border:2px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px -18px rgba(30,60,30,.45)}
+.pic{position:relative;aspect-ratio:16/9;width:100%;overflow:hidden;background:var(--line)}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.chap{position:absolute;left:12px;top:12px;background:var(--paper);color:var(--forest);font:600 .85rem var(--display);padding:4px 12px;border-radius:999px}
+.inner{padding:18px 18px 22px;display:flex;flex-direction:column;gap:14px}
+h1,h2{font-family:var(--display);font-weight:800;line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(1.7rem,6vw,2.2rem);color:var(--forest)}h2{font-size:clamp(1.3rem,5vw,1.6rem)}
+p{margin:0}
+.listen{align-self:flex-start;font:inherit;font-size:.95rem;border:2px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:6px 16px;cursor:pointer;min-height:44px}
+.listen:hover{border-color:var(--sky);color:var(--sky)}
+.faces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.face{font:inherit;border:3px solid var(--line);border-radius:16px;background:#fff;padding:0;cursor:pointer;overflow:hidden;display:flex;flex-direction:column;transition:transform .12s,border-color .12s}
+.face img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.face span{font:700 1rem var(--body);color:#24331f;padding:6px 4px 8px;text-align:center}
+.face:hover:not(:disabled){border-color:var(--sun);transform:translateY(-3px)}
+.texts{display:grid;gap:10px}
+.txt{font:inherit;font-size:1.2rem;text-align:left;padding:14px 18px;border-radius:14px;border:3px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;min-height:58px}
+.txt:hover:not(:disabled){border-color:var(--sun)}
+.right{border-color:var(--good)!important;background:var(--good-bg)}
+.face.right{background:#dff3e3}
+.tried{opacity:.35;cursor:default}
+.fb{border-radius:14px;padding:12px 16px;border:2px dashed var(--line)}
+.fb strong{font-family:var(--display);font-size:1.2rem;display:block}
+.fb.good{border-color:var(--good)}.fb.good strong{color:var(--good)}.fb.bad strong{color:var(--bad)}
+.go{font:800 1.2rem var(--display);border:none;border-radius:999px;padding:14px 28px;background:var(--forest);color:var(--paper);cursor:pointer;align-self:flex-end;min-height:52px}
+.go:hover{filter:brightness(1.08)}
+button:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.big{font:800 3rem/1 var(--display);color:var(--sun)}
+.note{font-size:.9rem;color:var(--muted)}
+.note a{color:var(--forest)}
+@keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.05)}100%{transform:scale(1)}}
+.right{animation:pop .35s}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:420px){.face span{font-size:.85rem}}
+</style><title>Quiz de la vidéo des six émotions, avec la voix de la maîtresse</title>
+<meta name="description" content="Quiz gratuit sur les émotions pour la maternelle : colère, peur, tristesse, dégoût, surprise, joie. Avec la voix de la maîtresse, sans inscription.">
+<link rel="canonical" href="https://lecoindescurieux.eu/quiz/emotions/video.html">
+<link rel="icon" type="image/png" href="/logo.png">
+<meta property="og:title" content="Quiz : Un week-end plein d&#x27;émotions"><meta property="og:description" content="Quiz gratuit sur les émotions pour la maternelle : colère, peur, tristesse, dégoût, surprise, joie. Avec la voix de la maîtresse, sans inscription."><meta property="og:image" content="https://lecoindescurieux.eu/covers/B0HTTG21Q3.jpg"><meta property="og:url" content="https://lecoindescurieux.eu/quiz/emotions/video.html"><meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="Le coin des curieux"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/quiz/quiz.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["Quiz", "LearningResource"], "name": "Quiz : Un week-end plein d'émotions", "url": "https://lecoindescurieux.eu/quiz/emotions/video.html", "description": "Quiz gratuit sur les émotions pour la maternelle : colère, peur, tristesse, dégoût, surprise, joie. Avec la voix de la maîtresse, sans inscription.", "inLanguage": "fr", "isAccessibleForFree": true, "learningResourceType": "Quiz", "about": "Reconnaître et nommer six émotions : la colère, la peur, la tristesse, le dégoût, la surprise et la joie", "author": {"@type": "Person", "@id": "https://lecoindescurieux.eu/#autrice", "name": "Maîtresse Christèle"}, "educationalLevel": "Maternelle · PS, MS, GS"}</script>
+</head><body>
+<nav class="cq-haut" aria-label="Le coin des curieux"><a href="/"><img src="/logo.png" alt="" width="16" height="23">Le coin des curieux</a><a href="/quiz/">Tous les quiz</a></nav>
+
+<main class="book">
+<header><div class="brand">Lily et Téo<small>Le quiz de la vidéo des émotions</small></div><div class="stars" id="stars" aria-label="Progression"></div></header>
+<section class="page" id="app" aria-live="polite"></section>
+<p class="note" style="text-align:center">Maîtresse Christèle · Le coin des curieux · <a href="index.html">Quiz du livre</a></p>
+</main>
+<script>
+{
+const Q=[
+ {chap:"La colère",img:"v1.jpg",q:"Pour se calmer, que fait Téo ?",a:[{t:"Il respire doucement",ok:1},{t:"Il crie très fort"},{t:"Il tape du pied"}],good:"Téo respire doucement, puis il explique avec des mots.",bad:"Écoute bien Téo : il ferme les yeux et il…"},
+ {chap:"La peur",img:"v2.jpg",q:"La nuit, qui fait ce drôle de bruit ?",a:[{t:"Un petit hérisson",ok:1},{t:"Un loup"},{t:"Un ours"}],good:"C’était juste un petit hérisson ! Parfois, on a peur pour rien.",bad:"Regarde ce que la lampe éclaire…"},
+ {chap:"La tristesse",img:"v3.jpg",q:"Pourquoi Lily est-elle triste ?",a:[{t:"Elle a perdu son carnet",ok:1},{t:"Elle a faim"},{t:"Elle a sommeil"}],good:"Lily a perdu son carnet préféré. Heureusement, Téo le retrouve !",bad:"Que cherche Lily dans son sac ?"},
+ {chap:"Le dégoût",img:"v4.jpg",q:"Que ressent Téo devant la chenille ?",faces:1,a:[{t:"le dégoût",img:"f_degout_teo.jpg",ok:1},{t:"la joie",img:"f_joie_teo.jpg"},{t:"la tristesse",img:"f_tristesse_teo.jpg"}],good:"Beurk ! Téo n’aime pas la chenille, mais il la respecte.",bad:"Regarde la grimace de Téo…"},
+ {chap:"La surprise",img:"v5.jpg",q:"Que ressent Lily quand la biche bondit ?",faces:1,a:[{t:"la surprise",img:"f_surprise_lily.jpg",ok:1},{t:"la colère",img:"f_colere_lily.jpg"},{t:"la peur",img:"f_peur_lily.jpg"}],good:"Oh ! La biche arrive sans prévenir : c’est la surprise !",bad:"Regarde ses yeux tout ronds et sa bouche ouverte…"},
+ {chap:"La joie",img:"v6.jpg",q:"Que ressentent Lily et Téo quand ils dansent ?",faces:1,a:[{t:"la joie",img:"f_joie_lily.jpg",ok:1},{t:"la peur",img:"f_peur_lily.jpg"},{t:"le dégoût",img:"f_degout_lily.jpg"}],good:"Quel bonheur de danser tous ensemble !",bad:"Regarde leurs grands sourires…"},
+ {chap:"Les émotions",img:"v7.jpg",q:"Combien d’émotions as-tu découvertes avec Lily et Téo ?",a:[{t:"4"},{t:"6",ok:1},{t:"10"}],good:"Six émotions : la joie, la tristesse, la colère, la peur, la surprise et le dégoût !",bad:"Compte les petits visages sur l’image…"}
+];
+const app=document.getElementById('app'),starsEl=document.getElementById('stars');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let cur=null;
+function play(name){try{if(cur){cur.pause();}cur=new Audio('video/'+name+'.mp3');const p=cur.play();if(p&&p.catch)p.catch(()=>{});}catch(e){}}
+function shuffle(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]];}return a;}
+let i=0,firstTry=[];
+function stars(){starsEl.innerHTML=Q.map((_,k)=>`<span class="star ${k<i?(firstTry[k]?'ok':'ok'):''} ${k===i?'now':''}"></span>`).join('');}
+function start(){
+  i=0;firstTry=[];stars();
+  app.innerHTML=`<div class="pic"><img src="video/v6.jpg" alt="Lily et Téo dansent dans la forêt"></div>
+  <div class="inner"><h1>Le quiz de la vidéo</h1><p>Tu as regardé la vidéo des six émotions avec Lily et Téo ? Alors, à toi de jouer ! Écoute chaque question et touche la bonne réponse.</p>
+  <button class="go" id="go">C’est parti !</button></div>`;
+  document.getElementById('go').onclick=()=>{play('accueil');show();};
+}
+function show(){
+  stars();const q=Q[i];const opts=shuffle(q.a);
+  const ans=q.faces
+   ?`<div class="faces">${opts.map((a,k)=>`<button class="face" data-k="${k}"><img src="video/${a.img}" alt=""><span>${esc(a.t)}</span></button>`).join('')}</div>`
+   :`<div class="texts">${opts.map((a,k)=>`<button class="txt" data-k="${k}">${esc(a.t)}</button>`).join('')}</div>`;
+  app.innerHTML=`<div class="pic"><img src="video/${q.img}" alt=""><span class="chap">${esc(q.chap)}</span></div>
+  <div class="inner"><h2>${esc(q.q)}</h2><button class="listen" id="listen">🔊 Réécouter la question</button>${ans}<div id="fb"></div></div>`;
+  document.getElementById('listen').onclick=()=>play('q'+(i+1));
+  if(i>0)play('q'+(i+1)); else {cur&&cur.addEventListener('ended',()=>{if(i===0)play('q1');},{once:true}); if(!cur)play('q1');}
+  let tries=0;
+  app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{
+    const a=opts[+b.dataset.k],fb=document.getElementById('fb');tries++;
+    if(a.ok){
+      if(firstTry[i]===undefined)firstTry[i]=tries===1;
+      app.querySelectorAll('[data-k]').forEach(x=>x.disabled=true);b.classList.add('right');
+      fb.innerHTML=`<div class="fb good"><strong>Bravo !</strong>${esc(q.good)}</div><button class="go" id="next" style="margin-top:12px;float:right">${i<Q.length-1?'Question suivante':'Voir la fin'}</button>`;
+      play('bravo');
+      document.getElementById('next').onclick=()=>{i++;i<Q.length?show():end();window.scrollTo({top:0,behavior:'smooth'});};
+    }else{
+      if(firstTry[i]===undefined)firstTry[i]=false;
+      b.disabled=true;b.classList.add('tried');
+      fb.innerHTML=`<div class="fb bad"><strong>Presque !</strong>${esc(q.bad)}</div>`;play('presque');
+    }
+  });
+}
+function end(){
+  i=Q.length;stars();
+  app.innerHTML=`<div class="pic"><img src="video/v6.jpg" alt="Lily et Téo dansent de joie"></div>
+  <div class="inner"><div class="big">★ ★ ★</div><h1>Bravo, petit curieux !</h1>
+  <p>Tu connais maintenant les six émotions de Lily et Téo : la joie, la tristesse, la colère, la peur, la surprise et le dégoût.</p>
+  <p>L’histoire complète t’attend dans le livre <strong>« Lily et Téo – Un week-end plein d’émotions »</strong>.</p>
+  <button class="go" id="again">Rejouer</button></div>`;
+  play('fin');
+  document.getElementById('again').onclick=start;
+}
+start();
+}
+</script>
+<section class="cq-info"><h2>Quiz « Un week-end plein d&#x27;émotions » : pour les parents et les enseignants</h2>
+<p class="cq-niv">Maternelle · PS, MS, GS</p><p><strong>Ce que l'enfant révise.</strong> Reconnaître et nommer six émotions : la colère, la peur, la tristesse, le dégoût, la surprise et la joie. Les questions sont lues à voix haute, pour les enfants qui ne lisent pas encore.</p>
+<p><strong>À la maison ou en classe.</strong> Le quiz est gratuit et sans inscription. Il fonctionne sur téléphone, tablette, ordinateur ou tableau numérique, et chaque réponse est expliquée.</p>
+<p class="cq-liens"><a href="/livres/week-end-plein-d-emotions.html">Découvrir le livre et les activités</a><a href="/quiz/">Voir tous les quiz gratuits</a><a href="/#enseignants">Pistes pour la classe</a></p></section>
+<script src="/quiz/partage.js" data-titre="Un week-end plein d&#x27;émotions" data-slug="emotions" data-image="https://lecoindescurieux.eu/covers/B0HTTG21Q3.jpg" data-url="https://lecoindescurieux.eu/quiz/emotions/" defer></script>
+<script data-goatcounter="https://lecoindescurieux.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>(function(){var L={"B0D8BVZ36F":"La Forêt des Murmures","B0FX6BSLJP":"La classification des animaux","B0DMT1QX3R":"Le corps et les 5 sens","B0DF5TTQTD":"Le cycle de l'eau","B0FX6Q8M94":"La gravité","B0DWLNX1PJ":"Mission climat","B0DCSX6PPF":"La préhistoire","B0DKJNB688":"Rome et les Romains","B0DV3SR37H":"Le tour du monde","B0D9C14T4W":"Les métiers","B0F4MWLZY4":"Contre le harcèlement","B0DLBVXS27":"Lily et Téo sauvent Noël","B0G6Z4HQQ7":"Coloriage animaux du monde","B0DJ3R165T":"Contes de la forêt","B0DS8L5WXB":"20 histoires vraies","B0FHL1MT2D":"L'Univers à la portée de tous","B0GZF3FF1W":"Les trous noirs à la portée de tous","B0GNN53Q3K":"La physique quantique à la portée de tous","B0GVYJKSJF":"Le cerveau à la portée de tous","B0FVLH7M4H":"Nouvelles mystérieuses — Tome 1","B0FVLSBX71":"Nouvelles mystérieuses — Tome 2","B0HSYJGJKV":"La gravité à la portée de tous","B0HVZ2BBCL":"Le temps à la portée de tous"};document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="amazon."]');if(!a||!window.goatcounter||!goatcounter.count)return;var h=a.href,m=h.match(/\/dp\/([A-Z0-9]{10})/),p,t;if(m){p='amazon/'+m[1];t='Amazon : '+(L[m[1]]||m[1]);}else if(/stores\/author\/B0GZL1WYBG/.test(h)){p='amazon/page-auteur-maitresse-christele';t='Amazon : page auteur Maîtresse Christèle';}else if(/stores\/author/.test(h)){p='amazon/page-auteur-christele-gierden';t='Amazon : page auteur Christèle Gierden';}else{p='amazon/recherche';t='Amazon : recherche';}var mk=(h.match(/amazon\.(com|ca)\//)||[])[1];if(mk){p+='/'+(mk=='com'?'us':'ca');t+=' ('+(mk=='com'?'États-Unis':'Canada')+')';}goatcounter.count({path:p,title:t,event:true});});})();</script>
+</body></html>
