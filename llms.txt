@@ -69,3 +69,6 @@ Liste des articles : https://lecoindescurieux.eu/articles/
 - [Comment naît un trou noir ?](https://lecoindescurieux.eu/videos/naissance-trou-noir.html) : vidéo de 3 minutes, racontée par l'autrice, avec son texte complet. Une étoile géante épuise son carburant jusqu'au fer, son cœur s'effondre, elle explose en supernova, et si le cœur est assez massif, même la lumière ne peut plus s'échapper : un trou noir est né. Livre associé : Les trous noirs à la portée de tous.
 
 - [Ressources pour la classe](https://lecoindescurieux.eu/enseignants/) : organigrammes d'activités, quiz à projeter, vidéos et fiche à imprimer, gratuits et sans inscription, maternelle et primaire.
+
+## Italiano
+- [I buchi neri alla portata di tutti](https://lecoindescurieux.eu/it/) : édition italienne de « Les trous noirs à la portée de tous » (Christèle Gierden), en vente sur Amazon.it.
