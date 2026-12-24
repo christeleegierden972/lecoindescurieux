@@ -16,3 +16,5 @@
 .cq-niv{font-weight:700;color:var(--muted)}
 .cq-liens{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
 .cq-liens a{color:var(--ink);font-weight:700;padding:6px 0}
+/* Version classe (?classe) : ni lien d'achat, ni partage */
+.cq-classe .buy,.cq-classe .more,.cq-classe .cq-partage,.cq-classe .cq-info,.cq-classe #other{display:none!important}

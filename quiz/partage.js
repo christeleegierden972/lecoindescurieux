@@ -3,6 +3,14 @@
 (function () {
   var moi = document.currentScript.dataset, app = document.getElementById('app');
   if (!app) return;
+  /* Version classe, ouverte depuis la page Enseignants : ni achat, ni partage */
+  if (/[?&]classe\b/.test(location.search)) {
+    document.documentElement.classList.add('cq-classe');
+    var haut = document.querySelectorAll('.cq-haut a');
+    if (haut[0]) haut[0].href = '/enseignants/';
+    if (haut[1]) { haut[1].href = '/enseignants/'; haut[1].textContent = 'Ressources pour la classe'; }
+    return;
+  }
   function lien(ref) { return moi.url + '?ref=' + ref; }
   function compte(quoi) {
     try { goatcounter.count({ path: 'partage/' + quoi + '/' + moi.slug, title: 'Partage ' + quoi + ' : quiz ' + moi.titre, event: true }); } catch (e) {}

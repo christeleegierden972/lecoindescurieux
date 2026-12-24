@@ -267,7 +267,7 @@ function end(){
   const tl=document.getElementById('tolivre'); if(tl) tl.onclick=()=>begin('livre');
   window.scrollTo({top:0,behavior:'smooth'});
 }
-start();
+if(location.hash==='#video')begin('video');else if(location.hash==='#livre')begin('livre');else start();
 </script>
 
 <section class="cq-info"><h2>Quiz « Les mystères de la gravité » : pour les parents et les enseignants</h2>
