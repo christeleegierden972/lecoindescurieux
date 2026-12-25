@@ -167,11 +167,11 @@
   var PRECISION = {
     'B0DJ3R165T': ' · 32 € en relié',
     /* Livres qui existent aussi en ebook Kindle */
-    'B0HX66C27Q': ' · aussi en ebook Kindle', /* E=mc² */
-    'B0HVZ2BBCL': ' · aussi en ebook Kindle', /* Le temps */
-    'B0FHL1MT2D': ' · aussi en ebook Kindle', /* L'Univers */
-    'B0GZF3FF1W': ' · aussi en ebook Kindle', /* Les trous noirs */
-    'B0GVYJKSJF': ' · aussi en ebook Kindle', /* Le cerveau */
+    'B0HX66C27Q': ' · 4,99 € en ebook Kindle', /* E=mc² */
+    'B0HVZ2BBCL': ' · 4,99 € en ebook Kindle', /* Le temps */
+    'B0FHL1MT2D': ' · 4,99 € en ebook Kindle', /* L'Univers */
+    'B0GZF3FF1W': ' · 4,99 € en ebook Kindle', /* Les trous noirs */
+    'B0GVYJKSJF': ' · 4,99 € en ebook Kindle', /* Le cerveau */
     'B0FVLH7M4H': ' · aussi en ebook Kindle', /* Nouvelles mystérieuses T1 */
     'B0FVLSBX71': ' · aussi en ebook Kindle'  /* Nouvelles mystérieuses T2 */
   };
