@@ -134,6 +134,7 @@
      Pour ajouter ou changer un prix : une ligne par livre, ASIN Amazon → prix. */
   var PRIX = {
     /* Christèle Gierden */
+    'B0HX66C27Q': '14,99 €', /* E=mc² à la portée de tous */
     'B0HVZ2BBCL': '14,99 €', /* Le temps à la portée de tous */
     'B0HSYJGJKV': '14,99 €', /* La gravité à la portée de tous */
     'B0FHL1MT2D': '14,99 €', /* L'Univers à la portée de tous */
@@ -166,6 +167,7 @@
   var PRECISION = {
     'B0DJ3R165T': ' · 32 € en relié',
     /* Livres qui existent aussi en ebook Kindle */
+    'B0HX66C27Q': ' · aussi en ebook Kindle', /* E=mc² */
     'B0HVZ2BBCL': ' · aussi en ebook Kindle', /* Le temps */
     'B0FHL1MT2D': ' · aussi en ebook Kindle', /* L'Univers */
     'B0GZF3FF1W': ' · aussi en ebook Kindle', /* Les trous noirs */
