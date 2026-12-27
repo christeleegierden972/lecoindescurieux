@@ -134,6 +134,7 @@
      Pour ajouter ou changer un prix : une ligne par livre, ASIN Amazon → prix. */
   var PRIX = {
     /* Christèle Gierden */
+    'B0HXXYN8YY': '12,99 €', /* Le ciel 2027 (broché seulement) */
     'B0HX66C27Q': '14,99 €', /* E=mc² à la portée de tous */
     'B0HVZ2BBCL': '14,99 €', /* Le temps à la portée de tous */
     'B0HSYJGJKV': '14,99 €', /* La gravité à la portée de tous */
