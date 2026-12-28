@@ -37,6 +37,7 @@ nav .wrap{display:flex;align-items:center;gap:18px;height:64px}
 nav .links{margin-left:auto;display:flex;gap:22px;font-weight:700;font-size:.95rem}
 nav .links a{text-decoration:none;color:var(--muted)}
 nav .links a:hover{color:var(--green)}
+@media(min-width:821px){.sci h2{padding-right:120px}}
 @media(max-width:820px){nav .links{display:none}}
 
 /* HERO */
@@ -356,6 +357,7 @@ footer h4{color:var(--gold-l)}
 .sci::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.7;background-image:radial-gradient(1px 1px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 32% 70%,#f3e7c6 50%,transparent 51%),radial-gradient(1px 1px at 52% 12%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 70% 44%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 88% 22%,#f3e7c6 50%,transparent 51%),radial-gradient(1px 1px at 82% 80%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 20% 88%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 60% 92%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 44% 40%,#fff 50%,transparent 51%)}
 .sci>*{position:relative}
 .sci .k{color:#e9c46a}
+.sci .medal{position:absolute;right:clamp(16px,4vw,54px);top:44px;width:clamp(80px,9vw,120px);border-radius:50%;border:3px solid #e9c46a;box-shadow:0 0 28px -4px rgba(233,196,106,.55)}
 .sci h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:clamp(2.4rem,4.8vw,3.9rem);color:#fff}
 .sci h2 em{color:#e9c46a;font-style:italic}
 .sci .covs img{box-shadow:0 0 0 1px #3a4a75,0 12px 26px -10px rgba(0,0,0,.7)}
@@ -364,7 +366,7 @@ footer h4{color:var(--gold-l)}
 .kids .pts li::before{content:"● ";color:#e0702c}
 .entre{background:#fffaf0;text-align:center;padding:42px 22px 10px}
 .entre p{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.4rem;color:#5b5648;max-width:720px;margin:0 auto}
-@media(max-width:820px){.kids .k{display:block;padding-right:84px}.kids h2{padding-right:70px}.portail{grid-template-columns:1fr;min-height:0}.monde{padding:40px 24px}.kids .medal{width:72px;top:28px;right:18px}.monde .covs img{width:68px}}
+@media(max-width:820px){.kids .k{display:block;padding-right:84px}.kids h2{padding-right:70px}.sci .k{display:block;padding-right:84px}.sci h2{padding-right:70px}.sci .medal{width:72px;top:28px;right:18px}.portail{grid-template-columns:1fr;min-height:0}.monde{padding:40px 24px}.kids .medal{width:72px;top:28px;right:18px}.monde .covs img{width:68px}}
 </style>
 </head>
 <body>
@@ -381,6 +383,7 @@ footer h4{color:var(--gold-l)}
  <span class="go">Entrer chez Lily et Téo →</span>
 </a>
 <a class="monde sci" id="sciences" href="index.html#grandes-questions">
+ <img class="medal" src="galaxie-medaillon.webp" alt="" aria-hidden="true">
  <span class="k">Christèle Gierden · dès 13 ans</span>
  <h2>Les grandes questions <em>à la portée de tous</em></h2>
  <p class="d">L'Univers, les trous noirs, le temps, la gravité, la physique quantique… expliqués simplement, sans équation.</p>
